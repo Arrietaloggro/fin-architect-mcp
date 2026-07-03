@@ -184,6 +184,16 @@ footer{max-width:1400px;margin:0 auto;padding:24px 20px 60px;color:var(--muted);
       <div class="kpi-label">Conversaciones escaladas (por FIN)</div><div class="kpi-value">44</div>
       <div class="kpi-sub">7.9% del total · bot Fin → Angie</div>
       <div class="kpi-note">Ver metodología de escalamiento abajo</div></div>
+    <div class="kpi-card"><div class="bar" style="background:var(--good)"></div>
+      <div class="kpi-label">Cumplimiento de SLA</div><div class="kpi-value">92.07%</div>
+      <div class="kpi-sub">453 hit / 492 con SLA aplicado</div>
+      <div class="kpi-note">Fuente: sla_applied, Conversations API</div></div>
+    <div class="kpi-card"><div class="bar" style="background:var(--critical)"></div>
+      <div class="kpi-label">SLA incumplidos</div><div class="kpi-value">39</div>
+      <div class="kpi-sub">7.9% de las conversaciones con SLA</div></div>
+    <div class="kpi-card"><div class="bar" style="background:var(--muted)"></div>
+      <div class="kpi-label">Sin SLA aplicado</div><div class="kpi-value">62</div>
+      <div class="kpi-sub">11.2% del total de junio</div></div>
   </div>
 </section>
 
@@ -315,9 +325,39 @@ footer{max-width:1400px;margin:0 auto;padding:24px 20px 60px;color:var(--muted);
   </div>
 </section>
 
-<!-- ============ 7. STACKED BAR PRIORIDAD ============ -->
+<!-- ============ 7. SLA ============ -->
 <section class="block">
-  <div class="block-head"><h2>7. Conversaciones por prioridad</h2><span class="tag">Stacked Bar</span></div>
+  <div class="block-head"><h2>7. Cumplimiento de SLA</h2><span class="tag">Doughnut · Bar</span></div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>SLA cumplido vs. incumplido</h3><div class="desc">492 de 554 conversaciones tuvieron un SLA aplicado (88.8%) · campo real "sla_applied" de Intercom</div>
+      <div class="chart-wrap short"><canvas id="doughnutSLA"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Cumplimiento de SLA por semana</h3><div class="desc">% hit sobre (hit + missed) de esa semana</div>
+      <div class="chart-wrap short"><canvas id="barSLASemanal"></canvas></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;">
+    <h3>Detalle exacto</h3>
+    <ul class="ranklist">
+      <li><span class="rank-label">SLA cumplido ("hit")</span><div class="rank-bar-track"><div class="rank-bar-fill" style="width:100%;background:#0ca30c"></div></div><span class="rank-val">453</span></li>
+      <li><span class="rank-label">SLA incumplido ("missed")</span><div class="rank-bar-track"><div class="rank-bar-fill" style="width:8.6%;background:#d03b3b"></div></div><span class="rank-val">39</span></li>
+      <li><span class="rank-label">Sin SLA aplicado</span><div class="rank-bar-track"><div class="rank-bar-fill" style="width:13.7%;background:#c3c2b7"></div></div><span class="rank-val">62</span></li>
+    </ul>
+    <div class="small-note">SLA aplicados por nombre: Restobar SLA (471), Pymes SLA (19), Alojamientos SLA (1), Diagnostico (1). No se encontraron estados "cancelled" ni "active" en los registros de junio — solo "hit" y "missed".</div>
+  </div>
+  <div class="analysis">
+    <b>Qué representa:</b> el % de conversaciones que cumplieron el tiempo de resolución comprometido por el SLA de Intercom asignado a cada una (campo <code>sla_applied.sla_status</code>).
+    <b>Tendencia:</b> cumplimiento global de <b>92.07%</b> (453/492 con SLA aplicado), pero con caída notable en la semana 4 (<b>87.98%</b>, 22 incumplidos) — justo la semana de mayor volumen (190 conversaciones) y la que también mostró el pico de tiempo de respuesta del 23 de junio.
+    <b>Fortaleza:</b> semanas 1 a 3 se mantienen entre 93.2% y 95.3% de cumplimiento, un nivel sólido y estable.
+    <b>Oportunidad de mejora:</b> la correlación entre la semana de mayor volumen (semana 4) y el menor cumplimiento de SLA (87.98%) sugiere que la capacidad de Angie —o la asignación de carga hacia ella— se satura por encima de cierto umbral de conversaciones/semana; vale la pena definir ese umbral y planificar refuerzos cuando se prevea un pico similar. Adicionalmente, 62 conversaciones (11.2%) no tuvieron ningún SLA aplicado — confirmar si eso es intencional (ej. conversaciones fuera de alcance del SLA) o un vacío de configuración.
+  </div>
+</section>
+
+<!-- ============ 8. STACKED BAR PRIORIDAD ============ -->
+<section class="block">
+  <div class="block-head"><h2>8. Conversaciones por prioridad</h2><span class="tag">Stacked Bar</span></div>
   <div class="card">
     <h3>Distribución por prioridad — junio 2026</h3><div class="desc">Campo real "priority" de Intercom (valores: priority / not_priority)</div>
     <div class="chart-wrap short"><canvas id="stackedPrioridad"></canvas></div>
@@ -332,7 +372,7 @@ footer{max-width:1400px;margin:0 auto;padding:24px 20px 60px;color:var(--muted);
 
 <!-- ============ 8. RANKING TOP MOTIVOS ============ -->
 <section class="block">
-  <div class="block-head"><h2>8. Top motivos de contacto gestionados</h2><span class="tag">Ranking</span></div>
+  <div class="block-head"><h2>9. Top motivos de contacto gestionados</h2><span class="tag">Ranking</span></div>
   <div class="card">
     <h3>Motivos más frecuentes (campo "AI Title")</h3><div class="desc">Texto libre generado automáticamente por conversación — ver advertencia de calidad de dato abajo</div>
     <ul class="ranklist" id="rankingMotivos"></ul>
@@ -352,7 +392,7 @@ footer{max-width:1400px;margin:0 auto;padding:24px 20px 60px;color:var(--muted);
     <h2>🎯 Conclusión Ejecutiva — Junio 2026</h2>
 
     <h4>Resumen del rendimiento</h4>
-    <p>Angie Paola Casallas Ortiz gestionó <b>554 conversaciones reales</b> durante junio de 2026, con una tasa de cierre del 99.8% (553 resueltas) y un <b>CSAT del 92.68%</b> sobre 123 respuestas recibidas — un resultado sólido y estable semana a semana (rango 4.33–4.76 sobre 5). El tiempo mediano de primera respuesta (1.62 minutos) refleja un comportamiento típico muy ágil, aunque el promedio (9.64 minutos) se ve afectado por dos picos puntuales el 12 y 23 de junio. El 7.9% de su carga (44 conversaciones) llegó por escalamiento directo del bot FIN.</p>
+    <p>Angie Paola Casallas Ortiz gestionó <b>554 conversaciones reales</b> durante junio de 2026, con una tasa de cierre del 99.8% (553 resueltas), un <b>CSAT del 92.68%</b> sobre 123 respuestas recibidas y un <b>cumplimiento de SLA del 92.07%</b> (453 de 492 conversaciones con SLA aplicado) — resultados sólidos y estables semana a semana. El tiempo mediano de primera respuesta (1.62 minutos) refleja un comportamiento típico muy ágil, aunque el promedio (9.64 minutos) se ve afectado por dos picos puntuales el 12 y 23 de junio, coincidiendo con la única semana donde el SLA cae por debajo del 90% (semana 4: 87.98%). El 7.9% de su carga (44 conversaciones) llegó por escalamiento directo del bot FIN.</p>
 
     <div class="conclusion-grid">
       <div>
@@ -363,6 +403,7 @@ footer{max-width:1400px;margin:0 auto;padding:24px 20px 60px;color:var(--muted);
           <li>Tasa de cierre casi total (99.8%) — prácticamente sin conversaciones sin resolver.</li>
           <li>Capacidad de absorber picos de volumen (semana 4: 190 casos) sin degradar el cierre.</li>
           <li>Cobertura transversal de 4 productos y 15+ categorías temáticas distintas.</li>
+          <li>Cumplimiento de SLA superior al 93% en 3 de las 4 semanas del mes (semanas 1-3).</li>
         </ul>
       </div>
       <div>
@@ -370,8 +411,10 @@ footer{max-width:1400px;margin:0 auto;padding:24px 20px 60px;color:var(--muted);
         <ul>
           <li>Tasa de respuesta a encuestas CSAT baja (24.65%) — limita la confiabilidad estadística del score.</li>
           <li>Dos picos extremos de tiempo de respuesta (12 y 23 de junio) sin explicación capturada en los datos — requieren revisión puntual.</li>
+          <li>Caída de cumplimiento de SLA a 87.98% en la semana 4 (22 incumplidos de 190 casos), coincidiendo con el mayor volumen del mes.</li>
           <li>16.1% de conversaciones sin categoría asignada y 27.6% sin motivo de contacto — dificulta el análisis de causas raíz.</li>
           <li>Uso casi nulo del campo "priority" (1 de 554) — revisar si el criterio de priorización se aplica consistentemente.</li>
+          <li>62 conversaciones (11.2%) sin ningún SLA aplicado — confirmar si es intencional o un vacío de configuración.</li>
         </ul>
       </div>
     </div>
@@ -379,9 +422,10 @@ footer{max-width:1400px;margin:0 auto;padding:24px 20px 60px;color:var(--muted);
     <h4>Recomendaciones para julio 2026</h4>
     <ul>
       <li><b>Aumentar la tasa de respuesta de CSAT:</b> evaluar un segundo recordatorio de encuesta o ajustar el momento de envío — hoy solo 1 de cada 4 clientes responde.</li>
-      <li><b>Auditar los picos del 12 y 23 de junio:</b> revisar esas conversaciones puntuales para identificar causa (volumen, complejidad, disponibilidad) y prevenir recurrencia.</li>
+      <li><b>Auditar los picos del 12 y 23 de junio:</b> revisar esas conversaciones puntuales para identificar causa (volumen, complejidad, disponibilidad) y prevenir recurrencia — coinciden con la única caída de SLA del mes.</li>
+      <li><b>Definir un umbral de carga semanal:</b> dado que el SLA solo cae por debajo del 90% en la semana de mayor volumen (190 casos), establecer a partir de qué número de conversaciones/semana se debe reforzar el equipo o redistribuir carga.</li>
       <li><b>Estandarizar el etiquetado de categoría y motivo:</b> reducir el 16-28% de conversaciones sin clasificar mejoraría cualquier análisis futuro, no solo el de Angie.</li>
-      <li><b>Revisar manualmente las 6 respuestas negativas:</b> confirmar si son calificaciones accidentales o reflejan un problema real no capturado en el comentario.</li>
+      <li><b>Revisar manualmente las 6 respuestas negativas y las 39 conversaciones con SLA incumplido:</b> confirmar causas puntuales y descartar patrones sistemáticos.</li>
     </ul>
 
     <p class="small-note" style="color:rgba(255,255,255,.6);">Este dashboard cubre exclusivamente el 1–30 de junio de 2026. La comparación contra el promedio del equipo y el análisis cualitativo de conversaciones (empatía, uso de Base de Conocimiento, escalamientos evitables) no fueron solicitados en esta versión del entregable — <b>Información no disponible en este documento.</b></p>
@@ -389,7 +433,7 @@ footer{max-width:1400px;margin:0 auto;padding:24px 20px 60px;color:var(--muted);
 </section>
 
 <div class="methodology">
-  <b>Fuentes reales utilizadas:</b> Intercom Conversations API vía <code>search_conversations</code> (filtro <code>admin_assignee_id=9753945</code>, <code>created_at</code> entre el 1 y el 30 de junio de 2026 — timestamps Unix 1780272000 a 1782863999), 554 conversaciones recuperadas y verificadas de forma exhaustiva (paginación completa, sin muestreo). Campos usados: <code>state</code>, <code>priority</code>, <code>statistics.*</code>, <code>conversation_rating</code>, <code>ai_agent_participated</code>, <code>ai_agent.resolution_state</code>, <code>custom_attributes</code> ("Brand", "Etiqueta Restobar", "Sub-etiqueta Restobar", "AI Title"). Ningún valor fue estimado, simulado o extrapolado de otro periodo.
+  <b>Fuentes reales utilizadas:</b> Intercom Conversations API vía <code>search_conversations</code> (filtro <code>admin_assignee_id=9753945</code>, <code>created_at</code> entre el 1 y el 30 de junio de 2026 — timestamps Unix 1780272000 a 1782863999), 554 conversaciones recuperadas y verificadas de forma exhaustiva (paginación completa, sin muestreo). Campos usados: <code>state</code>, <code>priority</code>, <code>statistics.*</code>, <code>conversation_rating</code>, <code>sla_applied.sla_name</code>, <code>sla_applied.sla_status</code>, <code>ai_agent_participated</code>, <code>ai_agent.resolution_state</code>, <code>custom_attributes</code> ("Brand", "Etiqueta Restobar", "Sub-etiqueta Restobar", "AI Title"). Ningún valor fue estimado, simulado o extrapolado de otro periodo.
 </div>
 
 </main>
@@ -488,7 +532,26 @@ new Chart(document.getElementById('barCategorias'), {
   options: { maintainAspectRatio:false, indexAxis:'y', plugins:{legend:{display:false}}, scales:{ x:{ beginAtZero:true, grid:gridOpt, ticks:{precision:0} }, y:{ grid:{display:false} } } }
 });
 
-// ---- 7. STACKED BAR prioridad ----
+// ---- 7. SLA ----
+new Chart(document.getElementById('doughnutSLA'), {
+  type: 'doughnut',
+  data: {
+    labels: ['SLA cumplido (hit)', 'SLA incumplido (missed)', 'Sin SLA aplicado'],
+    datasets: [{ data: [453, 39, 62], backgroundColor: [C.good, C.critical, C.muted], borderColor:'#fff', borderWidth:2 }]
+  },
+  options: { maintainAspectRatio:false, plugins: { legend: { position:'bottom', labels:{boxWidth:8,font:{size:10.5}} } }, cutout:'60%' }
+});
+
+new Chart(document.getElementById('barSLASemanal'), {
+  type: 'bar',
+  data: {
+    labels: ['Semana 1 (1-7 jun)', 'Semana 2 (8-14 jun)', 'Semana 3 (15-21 jun)', 'Semana 4 (22-30 jun)'],
+    datasets: [{ label: '% cumplimiento SLA', data: [95.04, 93.20, 95.29, 87.98], backgroundColor: [C.good, C.good, C.good, C.warning] }]
+  },
+  options: { maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:(ctx)=>ctx.raw+'% de cumplimiento'}}}, scales:{ y:{ beginAtZero:true, max:100, grid:gridOpt, ticks:{callback:(v)=>v+'%'} }, x:{ grid:{display:false} } } }
+});
+
+// ---- 8. STACKED BAR prioridad ----
 new Chart(document.getElementById('stackedPrioridad'), {
   type: 'bar',
   data: {
