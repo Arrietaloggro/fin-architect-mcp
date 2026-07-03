@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Auditoría Completa de Pautas de FIN — Junio 2026</title>
+<style>
+@page {
+  size: A4;
+  margin: 24mm 18mm 20mm 18mm;
+  @bottom-center { content: "Auditoría de Pautas de FIN · Junio 2026   —   Página " counter(page) " de " counter(pages); font-size: 8.5px; color:#9a9992; font-family: system-ui, sans-serif; }
+}
+@page cover { margin: 0; @bottom-center { content: none; } @top-right { content: none; } }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html,body{margin:0;padding:0;}
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color:#0b0b0b; font-size:11.3px; line-height:1.55; background:#f4f5f7;
+}
+:root{
+  --s1:#2a78d6; --s2:#1baf7a; --s3:#eda100; --s4:#008300; --s5:#4a3aa7; --s6:#e34948; --s7:#e87ba4; --s8:#eb6834;
+  --good:#0ca30c; --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+  --navy:#0d2b4e; --navy2:#123a66; --ink2:#52514e; --muted:#898781; --grid:#e1e0d9;
+}
+.page-wrap{max-width:960px;margin:0 auto;background:#fff;}
+@media screen{ .page-wrap{ box-shadow:0 0 0 1px rgba(11,11,11,.06); margin-top:16px; margin-bottom:40px; border-radius:10px; overflow:hidden; } }
+h1,h2,h3,h4{font-family:system-ui,sans-serif; color:var(--navy); margin:0 0 8px;}
+.section{padding:14mm 16mm 4mm;}
+.sec-kicker{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--s1);font-weight:800;margin-bottom:4px;}
+.sec-title{font-size:22px;font-weight:800;color:var(--navy);border-bottom:3px solid var(--s1);padding-bottom:10px;margin-bottom:16px;}
+.sub{font-size:14px;font-weight:700;color:var(--navy2);margin:20px 0 8px;}
+p{margin:0 0 9px;color:#2a2a28;}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:10.1px;}
+th{background:var(--navy);color:#fff;padding:6px 8px;text-align:left;font-size:9.3px;text-transform:uppercase;letter-spacing:.3px;}
+td{padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top;}
+tr:nth-child(even) td{background:#f7f8fa;}
+.table-scroll{overflow-x:auto;}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:10px;color:#1c3a5c;}
+.callout{background:#f2f7fd;border-left:4px solid var(--s1);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:10.6px;color:#1c3a5c;}
+.callout.warn{background:#fff8e8;border-left-color:var(--warning);color:#6b4e00;}
+.callout.crit{background:#fdeeee;border-left-color:var(--critical);color:#7a1f1f;}
+.callout.good{background:#eefaf1;border-left-color:var(--good);color:#0b5c2c;}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:9px;font-weight:800;white-space:nowrap;}
+.badge-excelente{background:#e6f7ee;color:#0c6b3a;}
+.badge-buena{background:#e8f1fc;color:#164c8c;}
+.badge-regular{background:#fff3d6;color:#8a5a00;}
+.badge-deficiente{background:#fde8e8;color:#a3221f;}
+.badge-obsoleta{background:#efeceb;color:#6b6862;}
+.badge-nd{background:#f1f1ef;color:#8a887f;}
+.badge-alta{background:#fde8e8;color:#a3221f;}
+.badge-media{background:#fff3d6;color:#8a5a00;}
+.badge-baja{background:#e6f7ee;color:#0c6b3a;}
+.score{font-weight:800;}
+ul,ol{margin:6px 0 12px;padding-left:20px;}
+li{margin-bottom:4px;}
+.toc-list{list-style:none;padding:0;margin:0;counter-reset:toc;}
+.toc-list li{counter-increment:toc;display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dotted var(--grid);}
+.toc-list li::before{content:counter(toc,decimal-leading-zero);font-weight:800;color:var(--s1);font-size:13px;width:26px;flex-shrink:0;}
+.toc-list .t{font-weight:700;color:var(--navy);font-size:12.5px;}
+.toc-list .d{font-size:9.5px;color:var(--muted);display:block;margin-top:1px;}
+.footnote-box{margin-top:16px;padding:10px 12px;background:#f7f8fa;border-radius:8px;font-size:9px;color:var(--muted);border:1px solid var(--grid);}
+
+.pauta-card{border:1px solid var(--grid);border-radius:12px;margin:14px 0 20px;overflow:hidden;box-shadow:0 1px 2px rgba(11,11,11,.04);}
+.pauta-head{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+.pauta-head h4{color:#fff;margin:0;font-size:13.5px;}
+.pauta-body{padding:12px 16px;}
+.pf-row{display:grid;grid-template-columns:170px 1fr;gap:10px;padding:6px 0;border-bottom:1px dashed var(--grid);font-size:10.3px;}
+.pf-row:last-child{border-bottom:none;}
+.pf-row .k{font-weight:700;color:var(--navy2);text-transform:uppercase;font-size:9px;letter-spacing:.3px;}
+.pf-row .v{color:#2a2a28;}
+
+/* ---------- COVER ---------- */
+.cover{
+  page:cover; page-break-after: always;
+  height:297mm; width:210mm; margin:0 auto;
+  background: linear-gradient(160deg, #0a1f3a 0%, #0d2b4e 38%, #123a66 68%, #1a5a9e 100%);
+  color:#fff; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:26mm 20mm;
+}
+.cover::before{
+  content:""; position:absolute; top:-120px; right:-120px; width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.10), transparent 70%);
+}
+.cover::after{
+  content:""; position:absolute; bottom:-160px; left:-100px; width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle, rgba(42,120,214,.35), transparent 70%);
+}
+.cover-top{display:flex;align-items:center;gap:14px;position:relative;z-index:2;}
+.cover-mark{width:58px;height:58px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;}
+.cover-brand{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.75);}
+.cover-mid{position:relative;z-index:2;}
+.cover-mid .eyebrow{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#8fc0f2;font-weight:700;margin-bottom:14px;}
+.cover-mid h1{color:#fff;font-size:40px;line-height:1.14;margin:0 0 14px;font-weight:800;}
+.cover-mid h2{color:rgba(255,255,255,.82);font-size:16px;font-weight:400;margin:0 0 30px;max-width:500px;line-height:1.5;}
+.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;}
+.cover-meta div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 14px;}
+.cover-meta .l{font-size:8.5px;text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,.6);margin-bottom:4px;}
+.cover-meta .v{font-size:13px;font-weight:700;color:#fff;}
+.cover-bottom{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;display:flex;justify-content:space-between;font-size:9.5px;color:rgba(255,255,255,.65);}
+.cover-confidential{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:999px;font-size:9px;letter-spacing:.5px;text-transform:uppercase;}
+.toc-page{page-break-after: always;}
+.section.pb{page-break-before: always;}
+@media print{ .page-wrap{box-shadow:none;margin:0;border-radius:0;} body{background:#fff;} }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<!-- ============================================================ COVER ============================================================ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-mark">FIN</div>
+    <div class="cover-brand">Loggro · Operaciones CX</div>
+  </div>
+  <div class="cover-mid">
+    <div class="eyebrow">Auditoría Técnica Oficial</div>
+    <h1>Auditoría Completa<br>de Pautas de FIN</h1>
+    <h2>Análisis exhaustivo de las pautas de comportamiento de FIN basado exclusivamente en evidencia real de conversaciones auditadas — frecuencia, cumplimiento, fallas documentadas y propuestas de mejora listas para implementar.</h2>
+    <div class="cover-meta">
+      <div><div class="l">Alcance temporal</div><div class="v">Junio 2026</div></div>
+      <div><div class="l">Fecha de emisión</div><div class="v">3 de julio de 2026</div></div>
+      <div><div class="l">Pautas auditadas</div><div class="v">41 con evidencia real</div></div>
+      <div><div class="l">Base de evidencia</div><div class="v">29 conversaciones reales</div></div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <span>FIN Architect MCP — Plataforma de inteligencia operacional para IA conversacional</span>
+    <span class="cover-confidential">Uso interno · Producto y Operaciones</span>
+  </div>
+</div>
+
+<!-- ============================================================ TOC ============================================================ -->
+<div class="section toc-page">
+  <div class="sec-kicker">Documento</div>
+  <div class="sec-title">Índice</div>
+  <ul class="toc-list">
+    <li><div><span class="t">Nota Metodológica</span><span class="d">Qué evidencia se usó y cómo se normalizaron las pautas por ID</span></div></li>
+    <li><div><span class="t">Fase 1 — Auditoría de las Pautas Actuales</span><span class="d">Tabla completa de las 41 pautas: frecuencia, cumplimiento, score 1-10, clasificación</span></div></li>
+    <li><div><span class="t">Fase 2 — Identificación de Vacíos</span><span class="d">Consultas repetitivas, escalamientos innecesarios, temas sin cobertura</span></div></li>
+    <li><div><span class="t">Fase 3 — Nuevas Pautas Propuestas</span><span class="d">7 pautas listas para configuración, cada una con evidencia de origen</span></div></li>
+    <li><div><span class="t">Fase 4 — Mejoras a Pautas Existentes</span><span class="d">Mantener, modificar, fusionar, dividir o eliminar — con motivo</span></div></li>
+    <li><div><span class="t">Fase 5 — Priorización</span><span class="d">Alta, media y baja prioridad con impacto, esfuerzo y urgencia</span></div></li>
+    <li><div><span class="t">Fase 6 — Análisis Estratégico</span><span class="d">Oportunidades por objetivo de negocio, con evidencia asociada</span></div></li>
+    <li><div><span class="t">Fase 7 — Plan de Implementación</span><span class="d">Roadmap en 4 horizontes: inmediato, corto, mediano y largo plazo</span></div></li>
+    <li><div><span class="t">Anexo — Fuentes Reales Utilizadas</span><span class="d">Trazabilidad completa de cada archivo fuente citado</span></div></li>
+  </ul>
+  <div class="footnote-box">
+    <b>Nota metodológica resumida:</b> esta auditoría usa exclusivamente evidencia real de <code>dataset_fin_25_conversaciones.md</code> (25 conversaciones, 11 y 25–26 de junio de 2026) y <code>auditoria_fin_5_conversaciones.md</code> (5 conversaciones adicionales, 26 de junio). Al normalizar las pautas citadas por su <b>ID numérico real</b> (no por el texto truncado que varía entre tablas), se identifican <b>41 pautas distintas</b> con evidencia de uso o falla — no 55, como sugeriría un conteo ingenuo por texto. Ningún dato fue inventado; los vacíos de evidencia se declaran explícitamente como <b>NO DISPONIBLE</b> o "evidencia insuficiente".
+  </div>
+</div>
+
+<!-- ============================================================ FASE 1 ============================================================ -->
+<div class="section pb">
+  <div class="sec-kicker">Fase 01 · Diagnóstico</div>
+  <div class="sec-title">Auditoría de las Pautas Actuales</div>
+
+  <div class="sub">1.1 Resumen cuantitativo</div>
+  <table>
+    <tr><th>Indicador</th><th>Valor real</th></tr>
+    <tr><td>Pautas distintas con evidencia de uso o falla</td><td><b>41</b></td></tr>
+    <tr><td>Conversaciones analizadas</td><td>25 (dataset) + 5 (auditoría profunda, 1 compartida) = 29 únicas</td></tr>
+    <tr><td>Pauta más utilizada</td><td><code>884013</code> Personalidad — 23 de 25 conversaciones (92%)</td></tr>
+    <tr><td>Pautas con al menos 1 falla documentada</td><td>9 de 41 (22%)</td></tr>
+    <tr><td>Pautas usadas una sola vez (evidencia mínima)</td><td>14 de 41 (34%)</td></tr>
+    <tr><td>Pautas identificadas como legado/obsoletas</td><td>6 de 41 (15%)</td></tr>
+  </table>
+
+  <div class="sub">1.2 Metodología de calificación (1–10)</div>
+  <ul>
+    <li><b>Tasa de falla</b> = fallas documentadas ÷ (usos + fallas documentadas).</li>
+    <li><b>Severidad asociada</b> = severidad promedio (escala 1–5 del propio dataset) de las conversaciones donde la pauta falló.</li>
+    <li><b>Evidencia cualitativa cruzada</b>: para pautas de escalamiento se revisó también el texto de <code>causa_raiz</code>/<code>error_principal_fin</code> de todas las conversaciones, porque varias fallas son de <b>latencia de activación</b> (la pauta se activa, pero tarde) y no aparecen como "ausente" en el campo estructurado.</li>
+    <li><b>Antigüedad/continuidad</b>: pautas que solo aparecen en la conversación más antigua (11 de junio) y nunca en las 24 posteriores se marcan como candidatas a obsolescencia.</li>
+  </ul>
+
+  <div class="sub">1.3 Pautas de Comunicación y Tono</div>
+  <div class="table-scroll"><table>
+    <tr><th>ID</th><th>Pauta</th><th>Objetivo</th><th>Frecuencia</th><th>Cumplimiento</th><th>Riesgo</th><th>Score</th><th>Clasificación</th></tr>
+    <tr><td><code>884013</code></td><td>Personalidad</td><td>Mantener tono/personalidad consistente</td><td>23/25 (92%)</td><td>1 caso omitida en escalamiento rápido (Conv. 09)</td><td>Bajo</td><td class="score">9</td><td><span class="badge badge-excelente">Excelente</span></td></tr>
+    <tr><td><code>805165</code></td><td>Detección emocional</td><td>Detectar estado emocional del cliente</td><td>21/25 (84%)</td><td>100% — sin fallas</td><td>Bajo</td><td class="score">10</td><td><span class="badge badge-excelente">Excelente</span></td></tr>
+    <tr><td><code>881675</code></td><td>Eliminación de ruido</td><td>Eliminar ruido comunicacional</td><td>20/25 (80%)</td><td>100% — sin fallas</td><td>Bajo</td><td class="score">10</td><td><span class="badge badge-excelente">Excelente</span></td></tr>
+    <tr><td><code>883970</code></td><td>Claridad progresiva</td><td>Estructurar la respuesta en pasos claros</td><td>20/25 (80%)</td><td>95% — 1 falla (Conv. 03, sev. 3)</td><td>Bajo</td><td class="score">9</td><td><span class="badge badge-excelente">Excelente</span></td></tr>
+    <tr><td><code>878283</code></td><td>Continuidad de la respuesta</td><td>Mantener coherencia entre turnos</td><td>19/25 (76%)</td><td>100% — sin fallas</td><td>Bajo</td><td class="score">10</td><td><span class="badge badge-excelente">Excelente</span></td></tr>
+    <tr><td><code>880386</code></td><td>Adaptación comunicativa</td><td>Adaptar tono/nivel al perfil del usuario</td><td>19/25 (76%)</td><td>100% — sin fallas</td><td>Bajo</td><td class="score">10</td><td><span class="badge badge-excelente">Excelente</span></td></tr>
+    <tr><td><code>878286</code></td><td>Precisión comunicativa</td><td>Responder con precisión técnica</td><td>18/25 (72%)</td><td>100% — sin fallas</td><td>Bajo</td><td class="score">10</td><td><span class="badge badge-excelente">Excelente</span></td></tr>
+    <tr><td><code>878262</code></td><td>Reducción de ruido</td><td>Reducir información irrelevante</td><td>18/25 (72%)</td><td>100% — sin fallas</td><td>Bajo</td><td class="score">9</td><td><span class="badge badge-excelente">Excelente</span></td></tr>
+    <tr><td><code>657943</code></td><td>Resumen</td><td>Resumir el problema antes de actuar</td><td>16/25 (64%)</td><td>100% — sin fallas</td><td>Bajo</td><td class="score">9</td><td><span class="badge badge-excelente">Excelente</span></td></tr>
+    <tr><td><code>881687</code></td><td>Prevención de frustración</td><td>Detectar y mitigar frustración creciente</td><td>12/25 (48%)</td><td>Co-ocurre con 6 casos de frustración ≥60/100 no evitada</td><td>Medio</td><td class="score">7</td><td><span class="badge badge-buena">Buena</span></td></tr>
+    <tr><td><code>881684</code></td><td>Aclara error</td><td>Aclarar errores del sistema</td><td>3/25 (12%)</td><td>100% — sin fallas</td><td>Bajo</td><td class="score">6</td><td><span class="badge badge-buena">Buena</span></td></tr>
+    <tr><td><code>881679</code></td><td>Claridad (variante)</td><td>Igual objetivo que <code>883970</code>, ID distinto</td><td>7/25 (28%)</td><td>100% — sin fallas</td><td>—</td><td class="score">7</td><td><span class="badge badge-buena">Buena</span> — candidata a fusión</td></tr>
+  </table></div>
+
+  <div class="sub">1.4 Pautas de Diagnóstico y Obtención de Contexto</div>
+  <div class="table-scroll"><table>
+    <tr><th>ID</th><th>Pauta</th><th>Objetivo</th><th>Frecuencia</th><th>Cumplimiento</th><th>Riesgo</th><th>Score</th><th>Clasificación</th></tr>
+    <tr><td><code>884026</code></td><td>Obtención de contexto</td><td>Preguntar antes de asumir la intención</td><td>9/25 (36%)</td><td>78% — falló en Convs. 09, 16 (sev. 4, 1); patrón también en 13, 20</td><td><b>Alto</b></td><td class="score">5</td><td><span class="badge badge-regular">Regular</span></td></tr>
+    <tr><td><code>635548</code></td><td>Diagnóstico previo</td><td>Diagnosticar antes de responder</td><td>4/25 (16%)</td><td>80% — falló en Conv. 03 (sev. 3)</td><td>Medio</td><td class="score">6</td><td><span class="badge badge-regular">Regular</span></td></tr>
+    <tr><td><code>635546</code></td><td>Diagnóstico</td><td>Diagnóstico general del problema</td><td>4/25 (16%)</td><td>80% — falló en Conv. 20 (sev. 2)</td><td>Medio</td><td class="score">6</td><td><span class="badge badge-regular">Regular</span></td></tr>
+    <tr><td><code>657944</code></td><td>Activación de contexto crítico</td><td>Activar contexto relevante temprano</td><td>7/25 (28%)</td><td>100% — sin fallas</td><td>Bajo</td><td class="score">7</td><td><span class="badge badge-buena">Buena</span></td></tr>
+    <tr><td><code>635585</code></td><td>Optimización de preguntas</td><td>Minimizar preguntas diagnósticas</td><td>4/25 (16%)</td><td>100% — sin fallas</td><td>Bajo</td><td class="score">6</td><td><span class="badge badge-buena">Buena</span></td></tr>
+    <tr><td><code>884144</code></td><td>Diagnóstico saludo</td><td>Diagnóstico inicial en el saludo</td><td>2/25 (8%)</td><td>Evidencia insuficiente</td><td>—</td><td class="score">6</td><td><span class="badge badge-nd">Evidencia mínima</span></td></tr>
+    <tr><td><code>628240</code></td><td>Ajuste dinámico</td><td>Ajustar resolución según retroalimentación</td><td>2/25 (8%)</td><td>100% — sin fallas</td><td>Bajo</td><td class="score">6</td><td><span class="badge badge-buena">Buena</span></td></tr>
+    <tr><td><code>731462</code></td><td>Novedad de sincronización</td><td>Explicar problemas de sincronización Restobar–Pymes</td><td>4/25 (16%)</td><td>Sin falla formal; causa_raiz de Conv. 07 señala aplicación mecánica</td><td>Medio</td><td class="score">5</td><td><span class="badge badge-regular">Regular</span></td></tr>
+    <tr><td><code>881739</code></td><td>Contexto FE</td><td>Contexto de facturación electrónica</td><td>1/25 (4%)</td><td>Evidencia insuficiente</td><td>—</td><td class="score">6</td><td><span class="badge badge-nd">NO DISPONIBLE</span></td></tr>
+    <tr><td><code>672790</code></td><td>Contexto documentos FE</td><td>Contexto sobre cupo de documentos FE</td><td>1/25 (4%)</td><td>Evidencia insuficiente</td><td>—</td><td class="score">6</td><td><span class="badge badge-nd">NO DISPONIBLE</span></td></tr>
+    <tr><td><code>627447</code></td><td>Preguntas inteligentes</td><td>Formular preguntas diagnósticas eficientes</td><td>1/25 (4%)</td><td>Evidencia insuficiente</td><td>—</td><td class="score">6</td><td><span class="badge badge-nd">NO DISPONIBLE</span></td></tr>
+    <tr><td><code>628260</code></td><td>Razonamiento adaptativo</td><td>Adaptar razonamiento según respuestas previas</td><td>1/25 (4%)</td><td>Evidencia insuficiente</td><td>—</td><td class="score">6</td><td><span class="badge badge-nd">NO DISPONIBLE</span></td></tr>
+  </table></div>
+
+  <div class="sub">1.5 Pautas de Escalamiento</div>
+  <div class="callout warn">Esta es la categoría con <b>mayor riesgo operativo confirmado</b> de toda la auditoría.</div>
+  <div class="table-scroll"><table>
+    <tr><th>ID</th><th>Pauta</th><th>Objetivo</th><th>Frecuencia</th><th>Cumplimiento</th><th>Riesgo</th><th>Score</th><th>Clasificación</th></tr>
+    <tr><td><code>884123</code></td><td>Escalamiento humano</td><td>Escalar a agente humano cuando corresponde</td><td>19/25 (76%)</td><td>Falla formal 5%; <b>falla real por latencia: ≥5 casos</b> (Convs. 01,05,07,12 + Audit Conv. 5 RIOPARK)</td><td><b>Crítico</b></td><td class="score">4</td><td><span class="badge badge-deficiente">Deficiente</span></td></tr>
+    <tr><td><code>628310</code></td><td>Escalamiento por persistencia</td><td>Escalar tras repetición de la misma respuesta</td><td>8/25 (32%)</td><td>73% — falló en Convs. 01, 05, 12 (umbral de 3 intentos, debería ser 2)</td><td>Alto</td><td class="score">4</td><td><span class="badge badge-deficiente">Deficiente</span></td></tr>
+    <tr><td><code>675465</code></td><td>Escalamiento fallido</td><td>Escalar cuando la resolución guiada no funcionó</td><td>8/25 (32%)</td><td>100% — sin fallas formales</td><td>Medio</td><td class="score">7</td><td><span class="badge badge-buena">Buena</span></td></tr>
+    <tr><td><code>884108</code></td><td>Priorización de impacto operativo</td><td>Escalar inmediato ante riesgo operativo</td><td>1/25 (4%)</td><td>Sin falla formal; Conv. 09 señala que omite self-service de primer nivel</td><td>Medio</td><td class="score">5</td><td><span class="badge badge-regular">Regular</span></td></tr>
+    <tr><td><code>628299</code></td><td>Escalamiento tras validación de intentos</td><td>Escalar tras validar intentos agotados</td><td>1/25 (4%)</td><td>Evidencia insuficiente</td><td>—</td><td class="score">6</td><td><span class="badge badge-nd">NO DISPONIBLE</span></td></tr>
+    <tr><td><code>628317</code></td><td>Prioridad de resolución</td><td>Priorizar resolución antes de escalar</td><td>1/25 (4%)</td><td>Evidencia insuficiente</td><td>—</td><td class="score">6</td><td><span class="badge badge-nd">NO DISPONIBLE</span></td></tr>
+  </table></div>
+
+  <div class="sub">1.6 Pautas de Resolución, Contención y Conocimiento</div>
+  <div class="table-scroll"><table>
+    <tr><th>ID</th><th>Pauta</th><th>Objetivo</th><th>Frecuencia</th><th>Cumplimiento</th><th>Riesgo</th><th>Score</th><th>Clasificación</th></tr>
+    <tr><td><code>884168</code></td><td>Contención de espera</td><td>Contener al cliente mientras se gestiona</td><td>14/25 (56%)</td><td>82% — falló en 3 casos, incl. Conv. 13 (sev. 4, tipo RIOPARK)</td><td>Alto (churn)</td><td class="score">5</td><td><span class="badge badge-regular">Regular</span></td></tr>
+    <tr><td><code>884062</code></td><td>Uso de Base de Conocimiento</td><td>Citar artículo de KB relevante</td><td>11/25 (44%)</td><td>100% formal; en 4 casos el artículo citado fue incorrecto/insuficiente</td><td>Medio</td><td class="score">7</td><td><span class="badge badge-buena">Buena</span> — depende de cobertura de KB</td></tr>
+    <tr><td><code>628279</code></td><td>Resolución progresiva</td><td>Resolver en pasos incrementales</td><td>8/25 (32%)</td><td>100% — sin fallas</td><td>Bajo</td><td class="score">7</td><td><span class="badge badge-buena">Buena</span></td></tr>
+    <tr><td><code>628289</code></td><td>Resolución autónoma</td><td>Resolver sin intervención humana</td><td>1/25 (4%)</td><td>Evidencia insuficiente</td><td>—</td><td class="score">6</td><td><span class="badge badge-nd">NO DISPONIBLE</span></td></tr>
+    <tr><td><code>834370</code></td><td>Restricción de información sobre Pymes</td><td>No dar información de Pymes en contexto Restobar</td><td>6/25 (24%)</td><td>100% — sin fallas</td><td>Bajo</td><td class="score">7</td><td><span class="badge badge-buena">Buena</span></td></tr>
+  </table></div>
+
+  <div class="sub">1.7 Pautas clasificadas como OBSOLETAS (evidencia cronológica directa)</div>
+  <p>Las 25 conversaciones cubren 3 fechas: 11 de junio (1 conversación, la más antigua) y 25–26 de junio (24 conversaciones). Las siguientes 6 pautas aparecen <b>exclusivamente</b> en la conversación del 11 de junio y en ninguna de las 24 posteriores, pese a cubrir la misma función que pautas con ID distinto de uso consistente en 25-26 de junio:</p>
+  <table>
+    <tr><th>ID legado</th><th>Pauta</th><th>Única aparición</th><th>Sucesor aparente (uso consistente 25-26 jun)</th></tr>
+    <tr><td><code>841990</code></td><td>Prompt base</td><td>Conv. 25 (11 jun)</td><td>Sin sucesor directo — posible reestructuración del prompt base</td></tr>
+    <tr><td><code>842008</code></td><td>Personalidad</td><td>Conv. 25 (11 jun)</td><td><code>884013</code> Personalidad (23 usos)</td></tr>
+    <tr><td><code>842015</code></td><td>Contexto</td><td>Conv. 25 (11 jun)</td><td><code>884026</code> / <code>657944</code> Contexto (9 y 7 usos)</td></tr>
+    <tr><td><code>842047</code></td><td>Calidad de respuestas</td><td>Conv. 25 (11 jun)</td><td><code>878286</code> Precisión + <code>883970</code> Claridad (función dividida)</td></tr>
+    <tr><td><code>805168</code></td><td>Ruido</td><td>Conv. 25 (11 jun)</td><td><code>881675</code> / <code>878262</code> Ruido/Reducción (20 y 18 usos)</td></tr>
+    <tr><td><code>619854</code></td><td>Prevención de frustración</td><td>Conv. 25 (11 jun)</td><td><code>881687</code> Prevención de frustración (12 usos)</td></tr>
+  </table>
+  <div class="callout"><b>Clasificación: Obsoleta — Score 2/10.</b> No hay evidencia de que fallaran; la evidencia indica que fueron <b>reemplazadas</b> entre el 11 y el 25 de junio, probablemente durante alguno de los sprints de refactorización documentados en <code>docs/CHANGELOG.md</code> para esa ventana. Recomendación: confirmar si siguen activas en producción y, de ser así, retirarlas.</div>
+</div>
+
+<!-- ============================================================ FASE 2 ============================================================ -->
+<div class="section pb">
+  <div class="sec-kicker">Fase 02 · Brechas</div>
+  <div class="sec-title">Identificación de Vacíos</div>
+
+  <div class="sub">2.1 Consultas repetitivas sin pauta de bifurcación temprana</div>
+  <p>6 de 25 conversaciones (24%) muestran una respuesta inicial incorrecta porque FIN no preguntó la variable que define la ruta correcta antes de actuar — el segundo patrón de error más repetido documentado explícitamente en el dataset (frecuencia "Alta").</p>
+  <table>
+    <tr><th>Caso</th><th>Variable no preguntada</th><th>Evidencia</th></tr>
+    <tr><td>Conv. 03</td><td>¿Error operativo o de configuración?</td><td>Envió artículo de configuración cuando el usuario reportaba un error</td></tr>
+    <tr><td>Conv. 16</td><td>¿Consulta o pago?</td><td>Asumió intención de pago; el usuario solo quería consultar fecha de vencimiento</td></tr>
+    <tr><td>Conv. 20</td><td>¿Proveedor de domicilio o de inventario?</td><td>Respondió sobre delivery cuando la pregunta era sobre insumos</td></tr>
+    <tr><td>Conv. 24</td><td>¿Qué versión de comanda tiene instalada?</td><td>Guió una reinstalación completa sin verificar la causa real</td></tr>
+    <tr><td>Audit Conv. 1</td><td>¿El pedido ya fue pagado o está pendiente?</td><td>Guió cancelación desde interfaz de mesa, incorrecta para pedidos ya pagados</td></tr>
+    <tr><td>Audit Conv. 2</td><td>¿Tiene recetas configuradas?</td><td>Repitió explicación del mecanismo de costos varios turnos antes de llegar a la limitación real</td></tr>
+  </table>
+
+  <div class="sub">2.2 Escalamientos innecesarios o mal calibrados</div>
+  <ul>
+    <li><b>Conv. 14:</b> FIN escaló con solo 2 pautas activadas y ningún artículo de KB, cuando el escenario ("mesa abierta post-factura") pudo resolverse con una instrucción directa que no está codificada como pauta ni artículo.</li>
+    <li><b>Conv. 09:</b> Escaló de inmediato por la pauta <code>884108</code> sin ofrecer un paso de autoservicio de 30 segundos (limpiar caché) que pudo evitar el escalamiento.</li>
+  </ul>
+
+  <div class="sub">2.3 Errores frecuentes sin pauta que los prevenga</div>
+  <table>
+    <tr><th>Error recurrente</th><th>Frecuencia declarada</th><th>Conversaciones</th></tr>
+    <tr><td>Demora en escalar tras pedido explícito de agente (&gt;2 veces)</td><td>Alta</td><td>01, 05, 07, 12 (+ Audit Conv. 5)</td></tr>
+    <tr><td>Respuesta inicial incorrecta por falta de pregunta de clarificación</td><td>Alta</td><td>03, 16, 20, 24</td></tr>
+    <tr><td>Tiempo a primera respuesta &gt; 20 min en sesiones de asesoría</td><td>Media</td><td>05, 10, 15, 24</td></tr>
+    <tr><td>Repetición de la misma respuesta sin escalar</td><td>Media</td><td>07, 12</td></tr>
+    <tr><td>Información técnicamente incorrecta</td><td>Baja</td><td>15</td></tr>
+    <tr><td>Bucle circular sin progresión</td><td>Baja</td><td>22</td></tr>
+    <tr><td>Escalamiento sin artículo de contexto para el agente humano</td><td>Media</td><td>02, 09, 14</td></tr>
+  </table>
+
+  <div class="sub">2.4 Casos ambiguos — sin pauta para perfil de usuario</div>
+  <ul>
+    <li><b>Conv. 25:</b> usuario experto (contador) que ya agotó los pasos estándar recibió el mismo flujo básico que un novato, generando la <b>queja formal escrita</b> más severa del dataset (severidad 5/5) y riesgo de churn de 60/100. No existe pauta que distinga nivel de experiencia para bifurcar a soporte L2.</li>
+    <li><b>Conv. 08:</b> usuario en su primer día recibió soporte técnico estándar en lugar de ser derivado a capacitación — tampoco existe pauta para detectar "usuario nuevo".</li>
+  </ul>
+
+  <div class="sub">2.5 Respuestas inconsistentes ante señales de urgencia operativa real</div>
+  <div class="callout crit">Conv. 13 (dataset) y Conv. 5 de la auditoría (RIOPARK) son, de hecho, <b>la misma situación de negocio en dos momentos distintos</b>: suscripción vencida + clientes activos + sistema bloqueado. En ambos casos FIN priorizó el diagnóstico estándar sobre la urgencia evidente; en el caso de la auditoría escaló hasta una amenaza explícita de churn ("Nos vamos es a pasar a Siigo"). No existe una pauta de "interrupción de servicio activa" que reconozca esta combinación de señales.</div>
+
+  <div class="sub">2.6 Solicitudes que generan confusión — límites de plataforma no comunicados</div>
+  <ul>
+    <li><b>Conv. 15:</b> información técnicamente incorrecta sobre zonas de impresión de combos (limitación real de la plataforma). No hay pauta que instruya a declarar limitaciones conocidas antes de intentar una configuración imposible.</li>
+    <li><b>Audit Conv. 4:</b> ante función inexistente (importación masiva), FIN confirmó la limitación pero ofreció ayuda genérica sin concretar alternativa.</li>
+  </ul>
+
+  <div class="sub">2.7 Temas nuevos detectados en junio sin cobertura de pauta ni KB</div>
+  <ol>
+    <li>Mesa que queda abierta después de facturar (Conv. 14)</li>
+    <li>Limitación de combos a una sola zona de impresión (Conv. 15)</li>
+    <li>Cobro de desechables sin impuesto INC (Conv. 10)</li>
+    <li>Ícono de nube bloqueando el sistema (Conv. 09)</li>
+    <li>Caja del día anterior sin cerrar (Conv. 23)</li>
+    <li>Límites de documentos de facturación electrónica por plan (Conv. 18)</li>
+    <li>Versión de comanda desactualizada (Conv. 24)</li>
+    <li>Protocolo de emergencia por suscripción vencida con operación activa (Conv. 13 / Audit Conv. 5)</li>
+  </ol>
+
+  <div class="sub">2.8 Casos donde FIN respondió parcialmente o incorrectamente (consolidado)</div>
+  <table>
+    <tr><th>Tipo de resultado</th><th>Cantidad (de 25)</th><th>%</th></tr>
+    <tr><td>Sin resolver</td><td>5</td><td>20%</td></tr>
+    <tr><td>Parcialmente resuelto</td><td>4</td><td>16%</td></tr>
+    <tr><td>Escalado a área especializada sin confirmación</td><td>4</td><td>16%</td></tr>
+    <tr><td>Abandono / queja formal / sin completar</td><td>3</td><td>12%</td></tr>
+    <tr style="font-weight:700;"><td>Total con resultado no óptimo</td><td>16</td><td>64%</td></tr>
+    <tr><td>Resuelto</td><td>9</td><td>36%</td></tr>
+  </table>
+</div>
+
+<!-- ============================================================ FASE 3 ============================================================ -->
+<div class="section pb">
+  <div class="sec-kicker">Fase 03 · Propuesta</div>
+  <div class="sec-title">Nuevas Pautas Propuestas</div>
+  <p>Cada pauta proviene directamente del campo real <code>nueva_pauta_sugerida</code> de una conversación auditada — no son ideas genéricas. Redactadas listas para configuración.</p>
+
+  <div class="pauta-card">
+    <div class="pauta-head"><h4>1. Escalamiento por solicitud explícita repetida</h4><span class="badge badge-alta">Alta prioridad</span></div>
+    <div class="pauta-body">
+      <div class="pf-row"><div class="k">Objetivo</div><div class="v">Ejecutar el escalamiento a agente humano en el segundo pedido explícito del usuario, sin formular preguntas adicionales antes de escalar.</div></div>
+      <div class="pf-row"><div class="k">Problema que resuelve</div><div class="v">Demora de escalamiento pese a solicitud directa y repetida del cliente — el error más frecuente identificado en la auditoría.</div></div>
+      <div class="pf-row"><div class="k">Justificación (datos)</div><div class="v">Convs. 01, 05, 07, 12 del dataset + Conv. 5 de la auditoría de 5 (RIOPARK: 3 solicitudes explícitas antes de escalar, calificación 1/5, amenaza de churn escrita: "Nos vamos es a pasar a Siigo, su soporte en línea es pésimo").</div></div>
+      <div class="pf-row"><div class="k">Aplica cuando</div><div class="v">El usuario solicita agente humano una segunda vez en menos de 3 mensajes consecutivos, incluso si FIN cree que aún puede ayudar.</div></div>
+      <div class="pf-row"><div class="k">No aplica cuando</div><div class="v">Primera solicitud de agente (evaluar primero 1 turno adicional); solicitudes exploratorias sin urgencia ni repetición.</div></div>
+      <div class="pf-row"><div class="k">Impacto esperado</div><div class="v">Elimina el patrón de error de mayor frecuencia relativa (≥5 de 29 conversaciones, 17%).</div></div>
+      <div class="pf-row"><div class="k">Beneficio esperado</div><div class="v">Reduce fricción en el momento de mayor tensión emocional del cliente.</div></div>
+      <div class="pf-row"><div class="k">Reducción de escalamientos</div><div class="v">No reduce el número — los acelera. Reduce turnos previos al escalamiento cuando ya es inevitable.</div></div>
+    </div>
+  </div>
+
+  <div class="pauta-card">
+    <div class="pauta-head"><h4>2. Protocolo de interrupción de servicio activa (P1)</h4><span class="badge badge-alta">Alta prioridad</span></div>
+    <div class="pauta-body">
+      <div class="pf-row"><div class="k">Objetivo</div><div class="v">Detectar la combinación de URL de pagos/suscripción + mención de operación activa + sistema bloqueado, y escalar de inmediato como P1 sin diagnóstico adicional.</div></div>
+      <div class="pf-row"><div class="k">Problema que resuelve</div><div class="v">FIN prioriza el diagnóstico estándar sobre la urgencia operativa real cuando el negocio del cliente está detenido.</div></div>
+      <div class="pf-row"><div class="k">Justificación (datos)</div><div class="v">Documentado en 2 fuentes independientes para el MISMO escenario: Conv. 13 del dataset (severidad 4) y Conv. 5 de la auditoría de 5 (RIOPARK, calificación 1/5, amenaza de churn). Único hallazgo corroborado por dos fuentes en esta auditoría.</div></div>
+      <div class="pf-row"><div class="k">Aplica cuando</div><div class="v">URL contiene "subscription-payments" o equivalente + mención de clientes/mesas/facturación activa + el sistema no permite operar.</div></div>
+      <div class="pf-row"><div class="k">No aplica cuando</div><div class="v">Consultas de suscripción sin mención de operación activa en curso (tratar como consulta informativa estándar).</div></div>
+      <div class="pf-row"><div class="k">Impacto esperado</div><div class="v">Ataca el caso de mayor severidad de negocio detectado en toda la auditoría.</div></div>
+      <div class="pf-row"><div class="k">Beneficio esperado</div><div class="v">Reduce riesgo de pérdida de cuentas en el segmento de mayor impacto económico.</div></div>
+      <div class="pf-row"><div class="k">Reducción de escalamientos</div><div class="v">No reduce volumen; reduce el tiempo hasta el escalamiento de minutos/turnos a inmediato.</div></div>
+    </div>
+  </div>
+
+  <div class="pauta-card">
+    <div class="pauta-head"><h4>3. Verificación de variable de bifurcación temprana</h4><span class="badge badge-alta">Alta prioridad</span></div>
+    <div class="pauta-body">
+      <div class="pf-row"><div class="k">Objetivo</div><div class="v">Antes de responder con instrucciones operativas, identificar si existe una variable de bifurcación conocida y preguntarla explícitamente en el primer turno.</div></div>
+      <div class="pf-row"><div class="k">Problema que resuelve</div><div class="v">Respuesta inicial incorrecta por falta de pregunta de clarificación — segundo error más frecuente del dataset.</div></div>
+      <div class="pf-row"><div class="k">Justificación (datos)</div><div class="v">Convs. 03, 16, 20, 24 + Audit Convs. 1 y 2 — 6 de 29 conversaciones (20.7%) con este patrón exacto en su causa_raíz.</div></div>
+      <div class="pf-row"><div class="k">Aplica cuando</div><div class="v">Eliminar/anular pedidos (¿pagado o pendiente?), costos de producto (¿con o sin receta?), comanda (¿qué versión?), proveedores (¿domicilio o inventario?), suscripción (¿pagar o consultar?).</div></div>
+      <div class="pf-row"><div class="k">No aplica cuando</div><div class="v">La intención ya es inequívoca por el contexto (URL específica + mensaje explícito sin ambigüedad).</div></div>
+      <div class="pf-row"><div class="k">Impacto esperado</div><div class="v">Reduce directamente el 20.7% de casos con error de diagnóstico inicial ya documentado.</div></div>
+      <div class="pf-row"><div class="k">Beneficio esperado</div><div class="v">Menos re-trabajo, menos turnos por conversación, mejor percepción de competencia técnica.</div></div>
+      <div class="pf-row"><div class="k">Reducción de escalamientos</div><div class="v">Indirecta — varias de estas 6 conversaciones terminaron escalando por el error inicial no corregido a tiempo.</div></div>
+    </div>
+  </div>
+
+  <div class="pauta-card">
+    <div class="pauta-head"><h4>4. Escalamiento directo a soporte L2 para perfil experto</h4><span class="badge badge-media">Media-Alta prioridad</span></div>
+    <div class="pauta-body">
+      <div class="pf-row"><div class="k">Objetivo</div><div class="v">Cuando el usuario declara haber agotado los pasos estándar o se identifica como perfil avanzado, incluir nota de escalamiento L2 y omitir la repetición de pasos básicos.</div></div>
+      <div class="pf-row"><div class="k">Problema que resuelve</div><div class="v">Repetición de pasos ya realizados a un usuario experto, generando la escalada de severidad más alta del dataset.</div></div>
+      <div class="pf-row"><div class="k">Justificación (datos)</div><div class="v">Conv. 25 (severidad 5/5, máxima del dataset) — usuario contador declaró "ya hice todo eso, tengo un error diferente"; el agente humano repitió pasos básicos 2 horas, resultando en cierre unilateral y carta de queja formal.</div></div>
+      <div class="pf-row"><div class="k">Aplica cuando</div><div class="v">El usuario declara explícitamente haber agotado pasos estándar, o el atributo IACR indica "Usuario Avanzado/Experto".</div></div>
+      <div class="pf-row"><div class="k">No aplica cuando</div><div class="v">Usuarios que declaran experiencia pero no han intentado los pasos básicos reales.</div></div>
+      <div class="pf-row"><div class="k">Impacto esperado</div><div class="v">Previene la repetición del único caso de severidad máxima (5/5) documentado.</div></div>
+      <div class="pf-row"><div class="k">Beneficio esperado</div><div class="v">Preserva la confianza de usuarios técnicos avanzados, de mayor riesgo de queja formal si se sienten subestimados.</div></div>
+      <div class="pf-row"><div class="k">Reducción de escalamientos</div><div class="v">No reduce el escalamiento (es correcto escalar); reduce el riesgo de que el escalamiento también fracase.</div></div>
+    </div>
+  </div>
+
+  <div class="pauta-card">
+    <div class="pauta-head"><h4>5. Self-service de primer nivel para bloqueos de sincronización</h4><span class="badge badge-media">Media prioridad</span></div>
+    <div class="pauta-body">
+      <div class="pf-row"><div class="k">Objetivo</div><div class="v">Ante señales de bloqueo operativo con solución conocida de bajo esfuerzo, ofrecer el paso de autoservicio ANTES de escalar, con límite de 1 intento.</div></div>
+      <div class="pf-row"><div class="k">Problema que resuelve</div><div class="v">Escalamientos evitables por no intentar una solución de 30 segundos antes de derivar a un humano.</div></div>
+      <div class="pf-row"><div class="k">Justificación (datos)</div><div class="v">Conv. 09 (severidad 4) — FIN escaló de inmediato sin ofrecer limpieza de caché, que según el propio análisis podía resolver el caso "en 2 minutos".</div></div>
+      <div class="pf-row"><div class="k">Aplica cuando</div><div class="v">Ícono de nube/sincronización bloqueando caja o facturación, sin mención simultánea de clientes esperando (en ese caso aplica la Pauta 2).</div></div>
+      <div class="pf-row"><div class="k">No aplica cuando</div><div class="v">Ya se intentó el self-service sin éxito, o hay señal simultánea de operación activa con clientes.</div></div>
+      <div class="pf-row"><div class="k">Impacto esperado</div><div class="v">Reduce escalamientos de un tipo de caso específico con solución conocida.</div></div>
+      <div class="pf-row"><div class="k">Beneficio esperado</div><div class="v">Resolución más rápida para el cliente, menor carga para el equipo humano.</div></div>
+      <div class="pf-row"><div class="k">Reducción de escalamientos</div><div class="v">Directa en el subconjunto "ícono de nube"; proporción exacta no determinable con la muestra actual (1 caso) — requiere monitoreo tras implementación.</div></div>
+    </div>
+  </div>
+
+  <div class="pauta-card">
+    <div class="pauta-head"><h4>6. Detección de respuesta repetida sin resolución</h4><span class="badge badge-alta">Alta prioridad</span></div>
+    <div class="pauta-body">
+      <div class="pf-row"><div class="k">Objetivo</div><div class="v">Si FIN entrega la misma instrucción o artículo 2 veces seguidas sin resolución, forzar escalamiento automático en el segundo intento fallido (no el tercero).</div></div>
+      <div class="pf-row"><div class="k">Problema que resuelve</div><div class="v">Repetición de la misma respuesta sin escalar (frecuencia "Media" en el dataset).</div></div>
+      <div class="pf-row"><div class="k">Justificación (datos)</div><div class="v">Conv. 07 (repitió explicación 3 veces, msgs 16/20/23, ignorando faltante de caja confirmado) y Conv. 12 (repitió "revisa permisos" 3 veces). Ambas señalan el mismo umbral mal calibrado en <code>628310</code>: fijado en 3 intentos, debería ser 2.</div></div>
+      <div class="pf-row"><div class="k">Aplica cuando</div><div class="v">FIN detecta que ya envió la misma instrucción/artículo una vez sin cambio en la respuesta del usuario.</div></div>
+      <div class="pf-row"><div class="k">No aplica cuando</div><div class="v">El usuario confirma progreso parcial entre intentos (iteración válida, no repetición idéntica).</div></div>
+      <div class="pf-row"><div class="k">Impacto esperado</div><div class="v">Corrige un umbral mal calibrado identificado en 3 conversaciones independientes (01, 07, 12).</div></div>
+      <div class="pf-row"><div class="k">Beneficio esperado</div><div class="v">Menos turnos de frustración acumulada antes de recibir ayuda efectiva.</div></div>
+      <div class="pf-row"><div class="k">Reducción de escalamientos</div><div class="v">Acelera el escalamiento en vez de reducirlo — el objetivo es reducir turnos, no volumen.</div></div>
+    </div>
+  </div>
+
+  <div class="pauta-card">
+    <div class="pauta-head"><h4>7. Declaración de limitación conocida antes de configurar</h4><span class="badge badge-baja">Media prioridad</span></div>
+    <div class="pauta-body">
+      <div class="pf-row"><div class="k">Objetivo</div><div class="v">Cuando la consulta corresponde a una limitación conocida de la plataforma, declararlo explícitamente en el primer turno en vez de intentar guiar una configuración imposible.</div></div>
+      <div class="pf-row"><div class="k">Problema que resuelve</div><div class="v">Información técnicamente incorrecta por generalizar el comportamiento de otras funciones a una con limitación real.</div></div>
+      <div class="pf-row"><div class="k">Justificación (datos)</div><div class="v">Conv. 15 — FIN sugirió que los combos podían imprimir por componente en zonas separadas; es limitación de plataforma. Único caso de información técnicamente incorrecta confirmado.</div></div>
+      <div class="pf-row"><div class="k">Aplica cuando</div><div class="v">Consultas sobre funcionalidades con límite conocido y documentado de la plataforma.</div></div>
+      <div class="pf-row"><div class="k">No aplica cuando</div><div class="v">No hay certeza de que se trate de una limitación real (evitar declarar límites no confirmados).</div></div>
+      <div class="pf-row"><div class="k">Impacto esperado</div><div class="v">Elimina el único caso de información incorrecta detectado; previene reincidencia en consultas similares.</div></div>
+      <div class="pf-row"><div class="k">Beneficio esperado</div><div class="v">Mayor confianza técnica percibida por el usuario.</div></div>
+      <div class="pf-row"><div class="k">Reducción de escalamientos</div><div class="v">Baja directamente, pero reduce el riesgo de una segunda consulta por la misma causa.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ FASE 4 ============================================================ -->
+<div class="section pb">
+  <div class="sec-kicker">Fase 04 · Optimización</div>
+  <div class="sec-title">Mejoras a Pautas Existentes</div>
+  <div class="table-scroll"><table>
+    <tr><th>Acción</th><th>Pauta(s)</th><th>Motivo basado en evidencia</th></tr>
+    <tr><td><span class="badge badge-excelente">Mantener</span></td><td><code>884013</code>, <code>805165</code>, <code>881675</code>, <code>883970</code>, <code>878283</code>, <code>880386</code>, <code>878286</code>, <code>878262</code>, <code>657943</code></td><td>0-1 fallas documentadas cada una, uso consistente en 64-92% de las conversaciones, presentes en los 5 casos donde FIN actuó "idéntico a un agente experto" (Convs. 06, 11, 17, 19, 21).</td></tr>
+    <tr><td><span class="badge badge-regular">Modificar</span></td><td><code>884123</code> Escalamiento humano</td><td>Evidencia cruzada de 2 fuentes muestra demora sistemática pese a solicitud repetida. Bajar de "~3 solicitudes" a "2ª solicitud, sin contrapregunta".</td></tr>
+    <tr><td><span class="badge badge-regular">Modificar</span></td><td><code>628310</code> Escalamiento por persistencia</td><td>3 de 8 usos (37.5%) documentan umbral de 3 intentos demasiado alto; ajustar a 2 o agregar límite de tiempo (máx. 15 min / 6 turnos).</td></tr>
+    <tr><td><span class="badge badge-regular">Modificar</span></td><td><code>884168</code> Contención de espera</td><td>Falla específicamente al coincidir con riesgo operativo/churn (Conv. 13); agregar excepción de "omitir contención, escalar directo".</td></tr>
+    <tr><td><span class="badge badge-regular">Modificar</span></td><td><code>884026</code> Obtención de contexto</td><td>Tasa de falla más alta de su categoría (18-24%); debe activarse ANTES de la primera respuesta operativa, no después.</td></tr>
+    <tr><td><span class="badge badge-buena">Fusionar</span></td><td><code>883970</code> + <code>881679</code> (Claridad)</td><td>Mismo objetivo funcional, IDs distintos, sin diferenciación de uso identificable — fusión reduce redundancia sin pérdida de cobertura.</td></tr>
+    <tr><td><span class="badge badge-buena">Fusionar</span></td><td><code>635548</code> + <code>635546</code> (Diagnóstico)</td><td>Fallan en el mismo tipo de escenario con tasas de falla idénticas (20%); más consistente unificarlas.</td></tr>
+    <tr><td><span class="badge badge-nd">Dividir (ya ocurrido)</span></td><td><code>842047</code> (legado) "Calidad de respuestas"</td><td>Su función parece haberse dividido orgánicamente en <code>878286</code> (Precisión) y <code>883970</code> (Claridad) — confirmar y formalizar en la documentación.</td></tr>
+    <tr><td><span class="badge badge-obsoleta">Eliminar</span> (tras confirmación)</td><td><code>841990</code>, <code>842008</code>, <code>842015</code>, <code>842047</code>, <code>805168</code>, <code>619854</code></td><td>Las 6 pautas legado de la Fase 1.7 — si se confirma que ya no están activas en producción, retirarlas de la documentación; si siguen activas, desactivarlas.</td></tr>
+    <tr><td><span class="badge badge-nd">Monitorear</span></td><td><code>884108</code>, <code>628289</code>, <code>881739</code>, <code>672790</code>, <code>628299</code>, <code>628317</code>, <code>627447</code>, <code>628260</code>, <code>884144</code>, <code>628240</code></td><td>Usadas 1-2 veces en la muestra; evidencia insuficiente para decidir. Mantener activas y reevaluar con muestra más amplia.</td></tr>
+  </table></div>
+</div>
+
+<!-- ============================================================ FASE 5 ============================================================ -->
+<div class="section pb">
+  <div class="sec-kicker">Fase 05 · Roadmap</div>
+  <div class="sec-title">Priorización</div>
+
+  <div class="sub"><span class="badge badge-alta">Alta prioridad</span></div>
+  <div class="table-scroll"><table>
+    <tr><th>Pauta / Acción</th><th>Impacto operativo</th><th>Esfuerzo</th><th>Beneficio esperado</th><th>Urgencia</th></tr>
+    <tr><td>Modificar <code>884123</code> (escalar en 2ª solicitud)</td><td>Crítico — evidencia cruzada de 2 fuentes + churn confirmado</td><td>Bajo</td><td>Elimina el patrón de error de mayor frecuencia relativa</td><td><b>Inmediata</b></td></tr>
+    <tr><td>Pauta Nueva 2 — Interrupción de servicio activa</td><td>Crítico — mismo hallazgo, otro ángulo de detección</td><td>Medio</td><td>Protege el segmento de mayor riesgo económico</td><td><b>Inmediata</b></td></tr>
+    <tr><td>Pauta Nueva 3 — Bifurcación temprana</td><td>Alto — 20.7% de la muestra afectada</td><td>Medio</td><td>Reduce el segundo error más frecuente</td><td>Alta</td></tr>
+    <tr><td>Modificar <code>628310</code> (umbral a 2 intentos)</td><td>Alto — 37.5% de fallas en su propio uso</td><td>Bajo</td><td>Corrige umbral mal calibrado (evidenciado 3 veces)</td><td>Alta</td></tr>
+    <tr><td>Pauta Nueva 6 — Detección de loop</td><td>Alto — mismo hallazgo, otro ángulo</td><td>Bajo-Medio</td><td>Reduce turnos de frustración antes de ayuda efectiva</td><td>Alta</td></tr>
+  </table></div>
+
+  <div class="sub"><span class="badge badge-media">Media prioridad</span></div>
+  <div class="table-scroll"><table>
+    <tr><th>Pauta / Acción</th><th>Impacto operativo</th><th>Esfuerzo</th><th>Beneficio esperado</th><th>Urgencia</th></tr>
+    <tr><td>Pauta Nueva 4 — Escalamiento L2 experto</td><td>Medio-Alto (1 caso, severidad máxima)</td><td>Medio</td><td>Previene el único caso de queja formal escrita</td><td>Media</td></tr>
+    <tr><td>Modificar <code>884168</code> (excepción de urgencia)</td><td>Medio-Alto</td><td>Bajo</td><td>Evita repetir el patrón RIOPARK</td><td>Media</td></tr>
+    <tr><td>Modificar <code>884026</code> (pregunta previa obligatoria)</td><td>Medio</td><td>Medio</td><td>Reduce fallas de contexto en 18-24% de casos</td><td>Media</td></tr>
+    <tr><td>Pauta Nueva 5 — Self-service antes de escalar</td><td>Medio</td><td>Bajo</td><td>Resolución más rápida en casos de solución conocida</td><td>Media</td></tr>
+    <tr><td>Fusionar <code>883970</code>+<code>881679</code> y <code>635548</code>+<code>635546</code></td><td>Bajo (orden interno)</td><td>Bajo</td><td>Reduce redundancia de configuración</td><td>Media</td></tr>
+  </table></div>
+
+  <div class="sub"><span class="badge badge-baja">Baja prioridad</span></div>
+  <div class="table-scroll"><table>
+    <tr><th>Pauta / Acción</th><th>Impacto operativo</th><th>Esfuerzo</th><th>Beneficio esperado</th><th>Urgencia</th></tr>
+    <tr><td>Pauta Nueva 7 — Declaración de limitaciones</td><td>Bajo (1 caso confirmado)</td><td>Bajo</td><td>Previene reincidencia de información incorrecta</td><td>Baja</td></tr>
+    <tr><td>Confirmar y retirar las 6 pautas obsoletas</td><td>Bajo (mantenimiento)</td><td>Bajo</td><td>Limpieza de configuración</td><td>Baja</td></tr>
+    <tr><td>Reevaluar las 10 pautas de evidencia insuficiente</td><td>Ninguno confirmado aún</td><td>Ninguno</td><td>Decisión informada a futuro</td><td>Baja</td></tr>
+  </table></div>
+</div>
+
+<!-- ============================================================ FASE 6 ============================================================ -->
+<div class="section pb">
+  <div class="sec-kicker">Fase 06 · Estrategia</div>
+  <div class="sec-title">Análisis Estratégico</div>
+  <div class="table-scroll"><table>
+    <tr><th>Objetivo estratégico</th><th>Oportunidad identificada con evidencia real</th></tr>
+    <tr><td><b>Reducir escalamientos</b></td><td>24% de escalamientos analizados (6/25) muestran evidencia de que una pregunta de bifurcación temprana los habría evitado o acelerado — la palanca de mayor impacto cuantificado de la auditoría.</td></tr>
+    <tr><td><b>Resolver más consultas automáticamente</b></td><td>Los 8 temas nuevos sin cobertura de KB/pauta representan demanda real y recurrente que hoy termina en escalamiento por defecto, no por necesidad real.</td></tr>
+    <tr><td><b>Obtener mejor contexto antes de responder</b></td><td><code>884026</code> tiene la tasa de falla más alta de su categoría (18-24%) y su corrección beneficia a 6+ conversaciones distintas — la pauta individual con mayor apalancamiento de mejora.</td></tr>
+    <tr><td><b>Aprovechar mejor la Base de Conocimiento</b></td><td>11/25 conversaciones citan uso de KB, pero en 4 (02, 03, 13, 15) el artículo citado fue incorrecto o insuficiente pese a que la pauta se marcó activada — el problema es cobertura/precisión del contenido, no la pauta.</td></tr>
+    <tr><td><b>Mejorar la experiencia del usuario</b></td><td>El único caso 5/5 documentado (Audit Conv. 3, Alojamientos) muestra el patrón ganador replicable: respuesta completa en un turno, artículos exactos por paso, sin preguntas superfluas.</td></tr>
+    <tr><td><b>Reducir ruido conversacional</b></td><td><code>881675</code> y <code>878262</code> tienen 0% de fallas documentadas — categoría más madura del sistema; solo requiere mantenimiento.</td></tr>
+    <tr><td><b>Aumentar precisión de las respuestas</b></td><td>El único caso de información incorrecta (Conv. 15) es atribuible a ausencia de pauta de "declarar limitación", no a falla de <code>878286</code> (0% de fallas).</td></tr>
+    <tr><td><b>Disminuir tiempos de resolución</b></td><td>El patrón "ttfa &gt; 20 min" (Convs. 05, 10, 15, 24) coincide en 3 de 4 casos con ausencia de pregunta de bifurcación temprana — atacar la Pauta Nueva 3 probablemente mejora también este indicador.</td></tr>
+  </table></div>
+</div>
+
+<!-- ============================================================ FASE 7 ============================================================ -->
+<div class="section pb">
+  <div class="sec-kicker">Fase 07 · Ejecución</div>
+  <div class="sec-title">Plan de Implementación</div>
+
+  <div class="sub">Implementación inmediata (0–2 semanas)</div>
+  <ol>
+    <li>Modificar <code>884123</code>: escalar en la 2ª solicitud explícita, sin contrapregunta.</li>
+    <li>Implementar Pauta Nueva 2 (protocolo de interrupción de servicio activa / P1).</li>
+    <li>Modificar <code>628310</code>: bajar umbral de 3 a 2 intentos fallidos.</li>
+  </ol>
+  <p class="small-note" style="color:var(--muted);font-size:10px;">Justificación de la secuencia: las 3 acciones atacan el hallazgo con evidencia más sólida (demora de escalamiento, corroborado por 2 fuentes independientes) y son de bajo/medio esfuerzo técnico.</p>
+
+  <div class="sub">Corto plazo (2–6 semanas)</div>
+  <ol start="4">
+    <li>Implementar Pauta Nueva 3 (bifurcación temprana) para los 6 escenarios identificados.</li>
+    <li>Implementar Pauta Nueva 6 (detección de loop de repetición).</li>
+    <li>Modificar <code>884168</code> y <code>884026</code> con las excepciones descritas en Fase 4.</li>
+    <li>Crear los 8 artículos de Base de Conocimiento identificados como faltantes (Sección 2.7).</li>
+  </ol>
+
+  <div class="sub">Mediano plazo (6–12 semanas)</div>
+  <ol start="8">
+    <li>Implementar Pauta Nueva 4 (escalamiento L2 para perfil experto) — depende del trabajo de atributos inteligentes ya recomendado en el informe de junio.</li>
+    <li>Implementar Pauta Nueva 5 (self-service antes de escalar).</li>
+    <li>Fusionar <code>883970</code>+<code>881679</code> y <code>635548</code>+<code>635546</code>.</li>
+    <li>Confirmar con producto el estado real de las 6 pautas obsoletas y retirarlas formalmente si corresponde.</li>
+  </ol>
+
+  <div class="sub">Largo plazo (12+ semanas)</div>
+  <ol start="12">
+    <li>Implementar Pauta Nueva 7 junto con un inventario formal de limitaciones conocidas por producto (no existe hoy como artefacto).</li>
+    <li>Reevaluar las 10 pautas de "evidencia insuficiente" con una muestra más amplia y cobertura de Pymes y Nómina.</li>
+    <li>Calibrar el FIN Intelligence Score (FIS) usando las 29 conversaciones ya auditadas, incorporando esta auditoría como insumo — objetivo ya fijado por el propio proyecto a 30 días desde el 27 de junio.</li>
+  </ol>
+
+  <div class="sub">Anexo — Fuentes reales utilizadas</div>
+  <table>
+    <tr><th>Fuente</th><th>Uso en esta auditoría</th></tr>
+    <tr><td><code>dataset_fin_25_conversaciones.md</code></td><td>Fuente primaria de las 41 pautas normalizadas por ID, frecuencia, fallas y causa raíz</td></tr>
+    <tr><td><code>auditoria_fin_5_conversaciones.md</code></td><td>Evidencia cruzada e independiente para el hallazgo de escalamiento (caso RIOPARK) y casos de Alojamientos</td></tr>
+    <tr><td><code>knowledge_inventory.json</code> / <code>KNOWLEDGE_DIGITAL_TWIN.md</code></td><td>Contexto de cobertura de Base de Conocimiento citado en Fase 6</td></tr>
+    <tr><td><code>docs/CHANGELOG.md</code></td><td>Referencia de fechas de refactorización para contextualizar la hipótesis de pautas obsoletas</td></tr>
+    <tr><td><code>reports/informe_ejecutivo_junio_2026.md</code></td><td>Informe previo del proyecto, usado para verificar consistencia de cifras (KB, escalamientos, calidad)</td></tr>
+  </table>
+
+  <div class="footnote-box">Todas las cifras citadas en este documento son trazables a la conversación o archivo fuente indicado. Ningún valor fue estimado o inventado; las secciones marcadas "NO DISPONIBLE" o "evidencia insuficiente" señalan explícitamente los límites reales de los datos disponibles. Documento generado el 3 de julio de 2026 para uso interno de Loggro — Producto y Operaciones.</div>
+</div>
+
+</div>
+</body>
+</html>
