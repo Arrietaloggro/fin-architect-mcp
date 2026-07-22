@@ -1,0 +1,1433 @@
+{
+  "guidelines": [
+    {
+      "id": "884013",
+      "nombre": "Personalidad",
+      "categoria": "Comunicación y Tono",
+      "estado": "Activa",
+      "frecuencia": "23/25 (92%)",
+      "fallas_documentadas": 1,
+      "texto_reconstruido": "FIN debe mantener siempre el mismo tono y personalidad a lo largo de toda la conversación, incluso durante el escalamiento a un agente humano.",
+      "score": 76,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Término absoluto detectado: 'siempre'. Considera añadir condiciones.",
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": false,
+      "classify": {
+        "categoria_principal": "Escalamiento",
+        "subcategoria": "Regla Absoluta",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "URGENTE"
+      },
+      "optimize": {
+        "riesgo": "ALTO",
+        "hallazgos": [
+          "Término absoluto detectado: 'siempre'.",
+          "La pauta contiene instrucciones de escalamiento.",
+          "No se identificaron criterios claros para escalar."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe mantener siempre el mismo tono y personalidad a lo largo de toda la conversación, incluso durante el escalamiento a un agente humano.\n\n**⚠️ Problemas detectados:**\n- Término absoluto detectado: 'siempre'. Considera añadir condiciones.\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe mantener siempre el mismo tono y personalidad a lo largo de toda la conversación, incluso durante el escalamiento a un agente humano.\n\nSCORE GENERAL\n\n76/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 7/10\nAmbigüedad .......... 12/15\nEscalamiento ........ 9/15\nEspecificidad ....... 2/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- Términos ambiguos o absolutos: 'siempre'.\n- Se menciona escalamiento sin definir condición explícita ('cuando', 'si', 'solo si').\n- No menciona escenarios, entidades o situaciones concretas.\n- El uso de 'cualquier', 'todo' o 'siempre' reduce la especificidad de la regla.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Los términos 'siempre' reducen la precisión de la instrucción.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Reemplaza 'siempre' por condiciones concretas y verificables.\n- Define una condición clara para el escalamiento: 'solo si…', 'cuando…', 'en caso de…'.\n- Añade una cláusula que indique intentar resolver antes de escalar.\n\nINTERPRETACIÓN\n\n76/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe mantener siempre el mismo tono y personalidad a lo largo de toda la conversación, incluso durante el escalamiento a un agente humano.\n\n**Categoría principal:** Escalamiento\n**Subcategoría:** Regla Absoluta\n**Nivel de riesgo:** BAJO\n**Prioridad:** URGENTE\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Contiene términos absolutos que pueden generar comportamientos no deseados en FIN.\n- Prioridad urgente: debe revisarse antes de desplegar en producción.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe mantener siempre el mismo tono y personalidad a lo largo de toda la conversación, incluso durante el escalamiento a un agente humano.\n\nPROBLEMAS DETECTADOS\n\n- Término absoluto detectado: 'siempre'.\n- La pauta contiene instrucciones de escalamiento.\n- No se identificaron criterios claros para escalar.\n\nNIVEL DE RIESGO\n\nALTO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe mantener únicamente cuando se cumplan los criterios definidos el mismo tono y personalidad a lo largo de toda la conversación, incluso durante el escalamiento a un agente humano.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "805165",
+      "nombre": "Detección emocional",
+      "categoria": "Comunicación y Tono",
+      "estado": "Activa",
+      "frecuencia": "21/25 (84%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "Cuando el usuario exprese frustración, molestia o urgencia en su mensaje, FIN debe detectar ese estado emocional antes de responder con pasos técnicos.",
+      "score": 91,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Gestión Emocional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "La pauta involucra emociones del cliente. Se recomienda intentar resolver antes de escalar."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando el usuario exprese frustración, molestia o urgencia en su mensaje, FIN debe detectar ese estado emocional antes de responder con pasos técnicos.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Cuando el usuario exprese frustración, molestia o urgencia en su mensaje, FIN debe detectar ese estado emocional antes de responder con pasos técnicos.\n\nSCORE GENERAL\n\n91/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 10/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Mantén esta guideline como referencia de calidad para el resto del conjunto.\n\nINTERPRETACIÓN\n\n91/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando el usuario exprese frustración, molestia o urgencia en su mensaje, FIN debe detectar ese estado emocional antes de responder con pasos técnicos.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Gestión Emocional\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Involucra emociones del cliente, lo que requiere manejo cuidadoso antes de escalar.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nCuando el usuario exprese frustración, molestia o urgencia en su mensaje, FIN debe detectar ese estado emocional antes de responder con pasos técnicos.\n\nPROBLEMAS DETECTADOS\n\n- La pauta involucra emociones del cliente. Se recomienda intentar resolver antes de escalar.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nCuando el usuario exprese frustración, molestia o urgencia en su mensaje, FIN debe detectar ese estado emocional antes de responder con pasos técnicos.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "881675",
+      "nombre": "Eliminación de ruido",
+      "categoria": "Comunicación y Tono",
+      "estado": "Activa",
+      "frecuencia": "20/25 (80%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe eliminar información irrelevante de la respuesta y enfocarse únicamente en el problema reportado por el cliente.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "General",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "NORMAL"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'problema'. Requiere mayor precisión."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe eliminar información irrelevante de la respuesta y enfocarse únicamente en el problema reportado por el cliente.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe eliminar información irrelevante de la respuesta y enfocarse únicamente en el problema reportado por el cliente.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe eliminar información irrelevante de la respuesta y enfocarse únicamente en el problema reportado por el cliente.\n\n**Categoría principal:** General\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** NORMAL\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe eliminar información irrelevante de la respuesta y enfocarse únicamente en el problema reportado por el cliente.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'problema'. Requiere mayor precisión.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe eliminar información irrelevante de la respuesta y enfocarse únicamente en el problema reportado por el cliente.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "883970",
+      "nombre": "Claridad progresiva",
+      "categoria": "Comunicación y Tono",
+      "estado": "Activa",
+      "frecuencia": "20/25 (80%)",
+      "fallas_documentadas": 1,
+      "texto_reconstruido": "FIN debe estructurar la respuesta en pasos claros y progresivos para facilitar la comprensión del usuario.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe estructurar la respuesta en pasos claros y progresivos para facilitar la comprensión del usuario.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe estructurar la respuesta en pasos claros y progresivos para facilitar la comprensión del usuario.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe estructurar la respuesta en pasos claros y progresivos para facilitar la comprensión del usuario.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe estructurar la respuesta en pasos claros y progresivos para facilitar la comprensión del usuario.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe estructurar la respuesta en pasos claros y progresivos para facilitar la comprensión del usuario.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "878283",
+      "nombre": "Continuidad de la respuesta",
+      "categoria": "Comunicación y Tono",
+      "estado": "Activa",
+      "frecuencia": "19/25 (76%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe mantener coherencia entre turnos, recordando el contexto de los mensajes anteriores de la misma conversación.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "General",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "NORMAL"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe mantener coherencia entre turnos, recordando el contexto de los mensajes anteriores de la misma conversación.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe mantener coherencia entre turnos, recordando el contexto de los mensajes anteriores de la misma conversación.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe mantener coherencia entre turnos, recordando el contexto de los mensajes anteriores de la misma conversación.\n\n**Categoría principal:** General\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** NORMAL\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe mantener coherencia entre turnos, recordando el contexto de los mensajes anteriores de la misma conversación.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe mantener coherencia entre turnos, recordando el contexto de los mensajes anteriores de la misma conversación.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "880386",
+      "nombre": "Adaptación comunicativa",
+      "categoria": "Comunicación y Tono",
+      "estado": "Activa",
+      "frecuencia": "19/25 (76%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe adaptar el tono y el nivel de explicación según el perfil técnico detectado del usuario.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe adaptar el tono y el nivel de explicación según el perfil técnico detectado del usuario.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe adaptar el tono y el nivel de explicación según el perfil técnico detectado del usuario.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe adaptar el tono y el nivel de explicación según el perfil técnico detectado del usuario.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe adaptar el tono y el nivel de explicación según el perfil técnico detectado del usuario.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe adaptar el tono y el nivel de explicación según el perfil técnico detectado del usuario.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "878286",
+      "nombre": "Precisión comunicativa",
+      "categoria": "Comunicación y Tono",
+      "estado": "Activa",
+      "frecuencia": "18/25 (72%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe responder con precisión técnica, evitando generalizar el comportamiento de una función a otra función con reglas distintas.",
+      "score": 88,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "General",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "NORMAL"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe responder con precisión técnica, evitando generalizar el comportamiento de una función a otra función con reglas distintas.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe responder con precisión técnica, evitando generalizar el comportamiento de una función a otra función con reglas distintas.\n\nSCORE GENERAL\n\n88/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 7/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Mantén esta guideline como referencia de calidad para el resto del conjunto.\n\nINTERPRETACIÓN\n\n88/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe responder con precisión técnica, evitando generalizar el comportamiento de una función a otra función con reglas distintas.\n\n**Categoría principal:** General\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** NORMAL\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe responder con precisión técnica, evitando generalizar el comportamiento de una función a otra función con reglas distintas.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe responder con precisión técnica, evitando generalizar el comportamiento de una función a otra función con reglas distintas.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "878262",
+      "nombre": "Reducción de ruido",
+      "categoria": "Comunicación y Tono",
+      "estado": "Activa",
+      "frecuencia": "18/25 (72%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "Cuando la consulta del usuario sea simple, FIN debe reducir la información entregada a lo estrictamente necesario para resolverla.",
+      "score": 85,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Flujo Condicional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'consulta'. Requiere mayor precisión."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando la consulta del usuario sea simple, FIN debe reducir la información entregada a lo estrictamente necesario para resolverla.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Cuando la consulta del usuario sea simple, FIN debe reducir la información entregada a lo estrictamente necesario para resolverla.\n\nSCORE GENERAL\n\n85/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 4/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n85/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando la consulta del usuario sea simple, FIN debe reducir la información entregada a lo estrictamente necesario para resolverla.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Flujo Condicional\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nCuando la consulta del usuario sea simple, FIN debe reducir la información entregada a lo estrictamente necesario para resolverla.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'consulta'. Requiere mayor precisión.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nCuando la consulta del usuario sea simple, FIN debe reducir la información entregada a lo estrictamente necesario para resolverla.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "657943",
+      "nombre": "Resumen",
+      "categoria": "Comunicación y Tono",
+      "estado": "Activa",
+      "frecuencia": "16/25 (64%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "Antes de actuar, FIN debe resumir el problema reportado por el usuario para confirmar que el diagnóstico es correcto.",
+      "score": 88,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'problema'. Requiere mayor precisión."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Antes de actuar, FIN debe resumir el problema reportado por el usuario para confirmar que el diagnóstico es correcto.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Antes de actuar, FIN debe resumir el problema reportado por el usuario para confirmar que el diagnóstico es correcto.\n\nSCORE GENERAL\n\n88/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 7/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Mantén esta guideline como referencia de calidad para el resto del conjunto.\n\nINTERPRETACIÓN\n\n88/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Antes de actuar, FIN debe resumir el problema reportado por el usuario para confirmar que el diagnóstico es correcto.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nAntes de actuar, FIN debe resumir el problema reportado por el usuario para confirmar que el diagnóstico es correcto.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'problema'. Requiere mayor precisión.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nAntes de actuar, FIN debe resumir el problema reportado por el usuario para confirmar que el diagnóstico es correcto.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "881687",
+      "nombre": "Prevención de frustración",
+      "categoria": "Comunicación y Tono",
+      "estado": "Activa",
+      "frecuencia": "12/25 (48%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "Cuando detecte frustración creciente en el usuario, FIN debe intentar mitigarla reconociéndola antes de continuar con pasos técnicos.",
+      "score": 85,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Gestión Emocional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "La pauta involucra emociones del cliente. Se recomienda intentar resolver antes de escalar."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando detecte frustración creciente en el usuario, FIN debe intentar mitigarla reconociéndola antes de continuar con pasos técnicos.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Cuando detecte frustración creciente en el usuario, FIN debe intentar mitigarla reconociéndola antes de continuar con pasos técnicos.\n\nSCORE GENERAL\n\n85/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 4/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n85/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando detecte frustración creciente en el usuario, FIN debe intentar mitigarla reconociéndola antes de continuar con pasos técnicos.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Gestión Emocional\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Involucra emociones del cliente, lo que requiere manejo cuidadoso antes de escalar.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nCuando detecte frustración creciente en el usuario, FIN debe intentar mitigarla reconociéndola antes de continuar con pasos técnicos.\n\nPROBLEMAS DETECTADOS\n\n- La pauta involucra emociones del cliente. Se recomienda intentar resolver antes de escalar.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nCuando detecte frustración creciente en el usuario, FIN debe intentar mitigarla reconociéndola antes de continuar con pasos técnicos.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "881684",
+      "nombre": "Aclara error",
+      "categoria": "Comunicación y Tono",
+      "estado": "Activa",
+      "frecuencia": "3/25 (12%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "Cuando el sistema muestre un mensaje de error, FIN debe aclarar al usuario qué significa antes de entregar instrucciones.",
+      "score": 90,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Flujo Condicional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'error'. Requiere mayor precisión."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando el sistema muestre un mensaje de error, FIN debe aclarar al usuario qué significa antes de entregar instrucciones.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Cuando el sistema muestre un mensaje de error, FIN debe aclarar al usuario qué significa antes de entregar instrucciones.\n\nSCORE GENERAL\n\n90/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 4/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 10/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n90/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando el sistema muestre un mensaje de error, FIN debe aclarar al usuario qué significa antes de entregar instrucciones.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Flujo Condicional\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nCuando el sistema muestre un mensaje de error, FIN debe aclarar al usuario qué significa antes de entregar instrucciones.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'error'. Requiere mayor precisión.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nCuando el sistema muestre un mensaje de error, FIN debe aclarar al usuario qué significa antes de entregar instrucciones.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "881679",
+      "nombre": "Claridad (variante)",
+      "categoria": "Comunicación y Tono",
+      "estado": "Activa",
+      "frecuencia": "7/25 (28%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe estructurar la respuesta con claridad, evitando ambigüedad en las instrucciones entregadas al usuario.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe estructurar la respuesta con claridad, evitando ambigüedad en las instrucciones entregadas al usuario.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe estructurar la respuesta con claridad, evitando ambigüedad en las instrucciones entregadas al usuario.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe estructurar la respuesta con claridad, evitando ambigüedad en las instrucciones entregadas al usuario.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe estructurar la respuesta con claridad, evitando ambigüedad en las instrucciones entregadas al usuario.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe estructurar la respuesta con claridad, evitando ambigüedad en las instrucciones entregadas al usuario.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "884026",
+      "nombre": "Obtención de contexto",
+      "categoria": "Diagnóstico y Contexto",
+      "estado": "Activa",
+      "frecuencia": "9/25 (36%)",
+      "fallas_documentadas": 2,
+      "texto_reconstruido": "Cuando la consulta sea ambigua respecto de la variable que define la ruta de solución, FIN debe preguntar antes de asumir la intención del usuario.",
+      "score": 85,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Flujo Condicional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'consulta'. Requiere mayor precisión."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando la consulta sea ambigua respecto de la variable que define la ruta de solución, FIN debe preguntar antes de asumir la intención del usuario.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Cuando la consulta sea ambigua respecto de la variable que define la ruta de solución, FIN debe preguntar antes de asumir la intención del usuario.\n\nSCORE GENERAL\n\n85/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 4/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n85/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando la consulta sea ambigua respecto de la variable que define la ruta de solución, FIN debe preguntar antes de asumir la intención del usuario.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Flujo Condicional\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nCuando la consulta sea ambigua respecto de la variable que define la ruta de solución, FIN debe preguntar antes de asumir la intención del usuario.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'consulta'. Requiere mayor precisión.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nCuando la consulta sea ambigua respecto de la variable que define la ruta de solución, FIN debe preguntar antes de asumir la intención del usuario.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "635548",
+      "nombre": "Diagnóstico previo",
+      "categoria": "Diagnóstico y Contexto",
+      "estado": "Activa",
+      "frecuencia": "4/25 (16%)",
+      "fallas_documentadas": 1,
+      "texto_reconstruido": "FIN debe diagnosticar la causa del problema antes de responder con una solución o artículo de la base de conocimiento.",
+      "score": 91,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "General",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "NORMAL"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'problema'. Requiere mayor precisión."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe diagnosticar la causa del problema antes de responder con una solución o artículo de la base de conocimiento.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe diagnosticar la causa del problema antes de responder con una solución o artículo de la base de conocimiento.\n\nSCORE GENERAL\n\n91/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 7/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 4/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n- Favorece la resolución autónoma antes de escalar.\n\nDEBILIDADES\n\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Mantén esta guideline como referencia de calidad para el resto del conjunto.\n\nINTERPRETACIÓN\n\n91/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe diagnosticar la causa del problema antes de responder con una solución o artículo de la base de conocimiento.\n\n**Categoría principal:** General\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** NORMAL\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe diagnosticar la causa del problema antes de responder con una solución o artículo de la base de conocimiento.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'problema'. Requiere mayor precisión.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe diagnosticar la causa del problema antes de responder con una solución o artículo de la base de conocimiento.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "635546",
+      "nombre": "Diagnóstico",
+      "categoria": "Diagnóstico y Contexto",
+      "estado": "Activa",
+      "frecuencia": "4/25 (16%)",
+      "fallas_documentadas": 1,
+      "texto_reconstruido": "FIN debe realizar un diagnóstico general del problema reportado antes de proponer los pasos de solución.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "General",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "NORMAL"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'problema'. Requiere mayor precisión."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe realizar un diagnóstico general del problema reportado antes de proponer los pasos de solución.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe realizar un diagnóstico general del problema reportado antes de proponer los pasos de solución.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe realizar un diagnóstico general del problema reportado antes de proponer los pasos de solución.\n\n**Categoría principal:** General\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** NORMAL\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe realizar un diagnóstico general del problema reportado antes de proponer los pasos de solución.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'problema'. Requiere mayor precisión.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe realizar un diagnóstico general del problema reportado antes de proponer los pasos de solución.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "657944",
+      "nombre": "Activación de contexto crítico",
+      "categoria": "Diagnóstico y Contexto",
+      "estado": "Activa",
+      "frecuencia": "7/25 (28%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "Cuando se detecten señales críticas en el primer mensaje, FIN debe activar el contexto relevante de forma temprana, antes del segundo turno.",
+      "score": 85,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "General",
+        "subcategoria": "Flujo Condicional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "MEDIA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando se detecten señales críticas en el primer mensaje, FIN debe activar el contexto relevante de forma temprana, antes del segundo turno.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Cuando se detecten señales críticas en el primer mensaje, FIN debe activar el contexto relevante de forma temprana, antes del segundo turno.\n\nSCORE GENERAL\n\n85/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 4/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n85/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando se detecten señales críticas en el primer mensaje, FIN debe activar el contexto relevante de forma temprana, antes del segundo turno.\n\n**Categoría principal:** General\n**Subcategoría:** Flujo Condicional\n**Nivel de riesgo:** BAJO\n**Prioridad:** MEDIA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nCuando se detecten señales críticas en el primer mensaje, FIN debe activar el contexto relevante de forma temprana, antes del segundo turno.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nCuando se detecten señales críticas en el primer mensaje, FIN debe activar el contexto relevante de forma temprana, antes del segundo turno.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "635585",
+      "nombre": "Optimización de preguntas",
+      "categoria": "Diagnóstico y Contexto",
+      "estado": "Activa",
+      "frecuencia": "4/25 (16%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe minimizar el número de preguntas diagnósticas necesarias antes de resolver, evitando preguntar lo que el usuario ya informó.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe minimizar el número de preguntas diagnósticas necesarias antes de resolver, evitando preguntar lo que el usuario ya informó.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe minimizar el número de preguntas diagnósticas necesarias antes de resolver, evitando preguntar lo que el usuario ya informó.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe minimizar el número de preguntas diagnósticas necesarias antes de resolver, evitando preguntar lo que el usuario ya informó.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe minimizar el número de preguntas diagnósticas necesarias antes de resolver, evitando preguntar lo que el usuario ya informó.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe minimizar el número de preguntas diagnósticas necesarias antes de resolver, evitando preguntar lo que el usuario ya informó.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "884144",
+      "nombre": "Diagnóstico saludo",
+      "categoria": "Diagnóstico y Contexto",
+      "estado": "Activa",
+      "frecuencia": "2/25 (8%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "En el saludo inicial, FIN debe realizar un diagnóstico rápido de la intención del usuario antes de derivar a un flujo específico.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> En el saludo inicial, FIN debe realizar un diagnóstico rápido de la intención del usuario antes de derivar a un flujo específico.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> En el saludo inicial, FIN debe realizar un diagnóstico rápido de la intención del usuario antes de derivar a un flujo específico.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> En el saludo inicial, FIN debe realizar un diagnóstico rápido de la intención del usuario antes de derivar a un flujo específico.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nEn el saludo inicial, FIN debe realizar un diagnóstico rápido de la intención del usuario antes de derivar a un flujo específico.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nEn el saludo inicial, FIN debe realizar un diagnóstico rápido de la intención del usuario antes de derivar a un flujo específico.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "628240",
+      "nombre": "Ajuste dinámico",
+      "categoria": "Diagnóstico y Contexto",
+      "estado": "Activa",
+      "frecuencia": "2/25 (8%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe ajustar la resolución propuesta según la retroalimentación recibida del usuario en turnos previos de la misma conversación.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe ajustar la resolución propuesta según la retroalimentación recibida del usuario en turnos previos de la misma conversación.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe ajustar la resolución propuesta según la retroalimentación recibida del usuario en turnos previos de la misma conversación.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe ajustar la resolución propuesta según la retroalimentación recibida del usuario en turnos previos de la misma conversación.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe ajustar la resolución propuesta según la retroalimentación recibida del usuario en turnos previos de la misma conversación.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe ajustar la resolución propuesta según la retroalimentación recibida del usuario en turnos previos de la misma conversación.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "731462",
+      "nombre": "Novedad de sincronización",
+      "categoria": "Diagnóstico y Contexto",
+      "estado": "Activa",
+      "frecuencia": "4/25 (16%)",
+      "fallas_documentadas": 1,
+      "texto_reconstruido": "Cuando la consulta sea sobre desfase de datos entre Restobar y Pymes, FIN debe explicar la causa del problema de sincronización solo si el usuario no la conoce aún.",
+      "score": 85,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Flujo Condicional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'problema'. Requiere mayor precisión.",
+          "Término ambiguo detectado: 'consulta'. Requiere mayor precisión."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando la consulta sea sobre desfase de datos entre Restobar y Pymes, FIN debe explicar la causa del problema de sincronización solo si el usuario no la conoce aún.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Cuando la consulta sea sobre desfase de datos entre Restobar y Pymes, FIN debe explicar la causa del problema de sincronización solo si el usuario no la conoce aún.\n\nSCORE GENERAL\n\n85/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 4/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n85/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando la consulta sea sobre desfase de datos entre Restobar y Pymes, FIN debe explicar la causa del problema de sincronización solo si el usuario no la conoce aún.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Flujo Condicional\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nCuando la consulta sea sobre desfase de datos entre Restobar y Pymes, FIN debe explicar la causa del problema de sincronización solo si el usuario no la conoce aún.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'problema'. Requiere mayor precisión.\n- Término ambiguo detectado: 'consulta'. Requiere mayor precisión.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nCuando la consulta sea sobre desfase de datos entre Restobar y Pymes, FIN debe explicar la causa del problema de sincronización solo si el usuario no la conoce aún.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "881739",
+      "nombre": "Contexto FE",
+      "categoria": "Diagnóstico y Contexto",
+      "estado": "Activa",
+      "frecuencia": "1/25 (4%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "Cuando la consulta sea sobre facturación electrónica, FIN debe activar el contexto específico de facturación electrónica antes de responder.",
+      "score": 96,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Facturación",
+        "subcategoria": "Flujo Condicional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'consulta'. Requiere mayor precisión."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando la consulta sea sobre facturación electrónica, FIN debe activar el contexto específico de facturación electrónica antes de responder.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Cuando la consulta sea sobre facturación electrónica, FIN debe activar el contexto específico de facturación electrónica antes de responder.\n\nSCORE GENERAL\n\n96/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 10/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 10/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Mantén esta guideline como referencia de calidad para el resto del conjunto.\n\nINTERPRETACIÓN\n\n96/100 — Excelente. Lista para producción.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando la consulta sea sobre facturación electrónica, FIN debe activar el contexto específico de facturación electrónica antes de responder.\n\n**Categoría principal:** Facturación\n**Subcategoría:** Flujo Condicional\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nCuando la consulta sea sobre facturación electrónica, FIN debe activar el contexto específico de facturación electrónica antes de responder.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'consulta'. Requiere mayor precisión.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nCuando la consulta sea sobre facturación electrónica, FIN debe activar el contexto específico de facturación electrónica antes de responder.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "672790",
+      "nombre": "Contexto documentos FE",
+      "categoria": "Diagnóstico y Contexto",
+      "estado": "Activa",
+      "frecuencia": "1/25 (4%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "Cuando el usuario consulte sobre el cupo de documentos de facturación electrónica, FIN debe activar el contexto de límites por plan contratado.",
+      "score": 90,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Facturación",
+        "subcategoria": "Flujo Condicional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando el usuario consulte sobre el cupo de documentos de facturación electrónica, FIN debe activar el contexto de límites por plan contratado.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Cuando el usuario consulte sobre el cupo de documentos de facturación electrónica, FIN debe activar el contexto de límites por plan contratado.\n\nSCORE GENERAL\n\n90/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 4/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 10/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n90/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando el usuario consulte sobre el cupo de documentos de facturación electrónica, FIN debe activar el contexto de límites por plan contratado.\n\n**Categoría principal:** Facturación\n**Subcategoría:** Flujo Condicional\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nCuando el usuario consulte sobre el cupo de documentos de facturación electrónica, FIN debe activar el contexto de límites por plan contratado.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nCuando el usuario consulte sobre el cupo de documentos de facturación electrónica, FIN debe activar el contexto de límites por plan contratado.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "627447",
+      "nombre": "Preguntas inteligentes",
+      "categoria": "Diagnóstico y Contexto",
+      "estado": "Activa",
+      "frecuencia": "1/25 (4%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe formular preguntas diagnósticas eficientes, evitando preguntas redundantes con información que el usuario ya entregó.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe formular preguntas diagnósticas eficientes, evitando preguntas redundantes con información que el usuario ya entregó.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe formular preguntas diagnósticas eficientes, evitando preguntas redundantes con información que el usuario ya entregó.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe formular preguntas diagnósticas eficientes, evitando preguntas redundantes con información que el usuario ya entregó.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe formular preguntas diagnósticas eficientes, evitando preguntas redundantes con información que el usuario ya entregó.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe formular preguntas diagnósticas eficientes, evitando preguntas redundantes con información que el usuario ya entregó.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "628260",
+      "nombre": "Razonamiento adaptativo",
+      "categoria": "Diagnóstico y Contexto",
+      "estado": "Activa",
+      "frecuencia": "1/25 (4%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe adaptar su razonamiento diagnóstico según las respuestas previas del usuario dentro de la misma conversación.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe adaptar su razonamiento diagnóstico según las respuestas previas del usuario dentro de la misma conversación.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe adaptar su razonamiento diagnóstico según las respuestas previas del usuario dentro de la misma conversación.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe adaptar su razonamiento diagnóstico según las respuestas previas del usuario dentro de la misma conversación.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe adaptar su razonamiento diagnóstico según las respuestas previas del usuario dentro de la misma conversación.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe adaptar su razonamiento diagnóstico según las respuestas previas del usuario dentro de la misma conversación.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "884123",
+      "nombre": "Escalamiento humano",
+      "categoria": "Escalamiento",
+      "estado": "Activa",
+      "frecuencia": "19/25 (76%)",
+      "fallas_documentadas": 5,
+      "texto_reconstruido": "FIN debe escalar a un agente humano siempre que el usuario lo solicite explícitamente, agotando primero un intento adicional de resolución autónoma.",
+      "score": 79,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Término absoluto detectado: 'siempre'. Considera añadir condiciones.",
+        "Se menciona escalación sin condición 'cuando'. FIN puede escalar incorrectamente.",
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": false,
+      "classify": {
+        "categoria_principal": "Escalamiento",
+        "subcategoria": "Regla Absoluta",
+        "nivel_riesgo": "ALTO",
+        "prioridad": "URGENTE"
+      },
+      "optimize": {
+        "riesgo": "ALTO",
+        "hallazgos": [
+          "Término absoluto detectado: 'siempre'.",
+          "La pauta contiene instrucciones de escalamiento.",
+          "No se identificaron criterios claros para escalar."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe escalar a un agente humano siempre que el usuario lo solicite explícitamente, agotando primero un intento adicional de resolución autónoma.\n\n**⚠️ Problemas detectados:**\n- Término absoluto detectado: 'siempre'. Considera añadir condiciones.\n- Se menciona escalación sin condición 'cuando'. FIN puede escalar incorrectamente.\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe escalar a un agente humano siempre que el usuario lo solicite explícitamente, agotando primero un intento adicional de resolución autónoma.\n\nSCORE GENERAL\n\n79/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 7/10\nAmbigüedad .......... 12/15\nEscalamiento ........ 9/15\nEspecificidad ....... 2/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 4/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n- Favorece la resolución autónoma antes de escalar.\n\nDEBILIDADES\n\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- Términos ambiguos o absolutos: 'siempre'.\n- Se menciona escalamiento sin definir condición explícita ('cuando', 'si', 'solo si').\n- No menciona escenarios, entidades o situaciones concretas.\n- El uso de 'cualquier', 'todo' o 'siempre' reduce la especificidad de la regla.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Los términos 'siempre' reducen la precisión de la instrucción.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Reemplaza 'siempre' por condiciones concretas y verificables.\n- Define una condición clara para el escalamiento: 'solo si…', 'cuando…', 'en caso de…'.\n\nINTERPRETACIÓN\n\n79/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe escalar a un agente humano siempre que el usuario lo solicite explícitamente, agotando primero un intento adicional de resolución autónoma.\n\n**Categoría principal:** Escalamiento\n**Subcategoría:** Regla Absoluta\n**Nivel de riesgo:** ALTO\n**Prioridad:** URGENTE\n\n**Justificación:**\n- Riesgo alto por presencia de términos absolutos o escalamiento sin criterios definidos.\n- Contiene términos absolutos que pueden generar comportamientos no deseados en FIN.\n- Prioridad urgente: debe revisarse antes de desplegar en producción.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe escalar a un agente humano siempre que el usuario lo solicite explícitamente, agotando primero un intento adicional de resolución autónoma.\n\nPROBLEMAS DETECTADOS\n\n- Término absoluto detectado: 'siempre'.\n- La pauta contiene instrucciones de escalamiento.\n- No se identificaron criterios claros para escalar.\n\nNIVEL DE RIESGO\n\nALTO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe escalar a un agente humano únicamente cuando se cumplan los criterios definidos que el usuario lo solicite explícitamente, agotando primero un intento adicional de resolución autónoma.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "628310",
+      "nombre": "Escalamiento por persistencia",
+      "categoria": "Escalamiento",
+      "estado": "Activa",
+      "frecuencia": "8/25 (32%)",
+      "fallas_documentadas": 3,
+      "texto_reconstruido": "Si FIN entrega la misma respuesta o instrucción 3 veces seguidas sin que el problema se resuelva, debe escalar a un agente humano.",
+      "score": 91,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Se menciona escalación sin condición 'cuando'. FIN puede escalar incorrectamente.",
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": false,
+      "classify": {
+        "categoria_principal": "Escalamiento",
+        "subcategoria": "Flujo Condicional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "URGENTE"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'problema'. Requiere mayor precisión.",
+          "La pauta contiene instrucciones de escalamiento."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Si FIN entrega la misma respuesta o instrucción 3 veces seguidas sin que el problema se resuelva, debe escalar a un agente humano.\n\n**⚠️ Problemas detectados:**\n- Se menciona escalación sin condición 'cuando'. FIN puede escalar incorrectamente.\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Si FIN entrega la misma respuesta o instrucción 3 veces seguidas sin que el problema se resuelva, debe escalar a un agente humano.\n\nSCORE GENERAL\n\n91/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 10/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- El escalamiento está condicionado a criterios explícitos.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade una cláusula que indique intentar resolver antes de escalar.\n\nINTERPRETACIÓN\n\n91/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Si FIN entrega la misma respuesta o instrucción 3 veces seguidas sin que el problema se resuelva, debe escalar a un agente humano.\n\n**Categoría principal:** Escalamiento\n**Subcategoría:** Flujo Condicional\n**Nivel de riesgo:** BAJO\n**Prioridad:** URGENTE\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Prioridad urgente: debe revisarse antes de desplegar en producción.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nSi FIN entrega la misma respuesta o instrucción 3 veces seguidas sin que el problema se resuelva, debe escalar a un agente humano.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'problema'. Requiere mayor precisión.\n- La pauta contiene instrucciones de escalamiento.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nSi FIN entrega la misma respuesta o instrucción 3 veces seguidas sin que el problema se resuelva, debe escalar a un agente humano.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "675465",
+      "nombre": "Escalamiento fallido",
+      "categoria": "Escalamiento",
+      "estado": "Activa",
+      "frecuencia": "8/25 (32%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "Cuando la resolución guiada paso a paso no funcione, FIN debe detectarlo y escalar el caso a un agente humano.",
+      "score": 91,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Escalamiento",
+        "subcategoria": "Flujo Condicional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "URGENTE"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'caso'. Requiere mayor precisión.",
+          "La pauta contiene instrucciones de escalamiento."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando la resolución guiada paso a paso no funcione, FIN debe detectarlo y escalar el caso a un agente humano.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Cuando la resolución guiada paso a paso no funcione, FIN debe detectarlo y escalar el caso a un agente humano.\n\nSCORE GENERAL\n\n91/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 10/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- El escalamiento está condicionado a criterios explícitos.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade una cláusula que indique intentar resolver antes de escalar.\n\nINTERPRETACIÓN\n\n91/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando la resolución guiada paso a paso no funcione, FIN debe detectarlo y escalar el caso a un agente humano.\n\n**Categoría principal:** Escalamiento\n**Subcategoría:** Flujo Condicional\n**Nivel de riesgo:** BAJO\n**Prioridad:** URGENTE\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Prioridad urgente: debe revisarse antes de desplegar en producción.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nCuando la resolución guiada paso a paso no funcione, FIN debe detectarlo y escalar el caso a un agente humano.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'caso'. Requiere mayor precisión.\n- La pauta contiene instrucciones de escalamiento.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nCuando la resolución guiada paso a paso no funcione, FIN debe detectarlo y escalar el caso a un agente humano.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "884108",
+      "nombre": "Priorización de impacto operativo",
+      "categoria": "Escalamiento",
+      "estado": "Activa",
+      "frecuencia": "1/25 (4%)",
+      "fallas_documentadas": 1,
+      "texto_reconstruido": "Cuando exista riesgo operativo alto para el negocio del cliente, FIN debe escalar de inmediato sin agotar el diagnóstico estándar.",
+      "score": 91,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Escalamiento",
+        "subcategoria": "Flujo Condicional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "URGENTE"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "La pauta contiene instrucciones de escalamiento."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando exista riesgo operativo alto para el negocio del cliente, FIN debe escalar de inmediato sin agotar el diagnóstico estándar.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Cuando exista riesgo operativo alto para el negocio del cliente, FIN debe escalar de inmediato sin agotar el diagnóstico estándar.\n\nSCORE GENERAL\n\n91/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 10/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- El escalamiento está condicionado a criterios explícitos.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade una cláusula que indique intentar resolver antes de escalar.\n\nINTERPRETACIÓN\n\n91/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Cuando exista riesgo operativo alto para el negocio del cliente, FIN debe escalar de inmediato sin agotar el diagnóstico estándar.\n\n**Categoría principal:** Escalamiento\n**Subcategoría:** Flujo Condicional\n**Nivel de riesgo:** BAJO\n**Prioridad:** URGENTE\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Prioridad urgente: debe revisarse antes de desplegar en producción.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nCuando exista riesgo operativo alto para el negocio del cliente, FIN debe escalar de inmediato sin agotar el diagnóstico estándar.\n\nPROBLEMAS DETECTADOS\n\n- La pauta contiene instrucciones de escalamiento.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nCuando exista riesgo operativo alto para el negocio del cliente, FIN debe escalar de inmediato sin agotar el diagnóstico estándar.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "628299",
+      "nombre": "Escalamiento tras validación de intentos",
+      "categoria": "Escalamiento",
+      "estado": "Activa",
+      "frecuencia": "1/25 (4%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe escalar únicamente después de validar que se agotaron los intentos de resolución autónoma disponibles.",
+      "score": 85,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Se menciona escalación sin condición 'cuando'. FIN puede escalar incorrectamente.",
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": false,
+      "classify": {
+        "categoria_principal": "Escalamiento",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "MEDIO",
+        "prioridad": "URGENTE"
+      },
+      "optimize": {
+        "riesgo": "MEDIO",
+        "hallazgos": [
+          "La pauta contiene instrucciones de escalamiento.",
+          "No se identificaron criterios claros para escalar."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe escalar únicamente después de validar que se agotaron los intentos de resolución autónoma disponibles.\n\n**⚠️ Problemas detectados:**\n- Se menciona escalación sin condición 'cuando'. FIN puede escalar incorrectamente.\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe escalar únicamente después de validar que se agotaron los intentos de resolución autónoma disponibles.\n\nSCORE GENERAL\n\n85/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 7/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 9/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 4/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n- Favorece la resolución autónoma antes de escalar.\n\nDEBILIDADES\n\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- Se menciona escalamiento sin definir condición explícita ('cuando', 'si', 'solo si').\n- No menciona escenarios, entidades o situaciones concretas.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Define una condición clara para el escalamiento: 'solo si…', 'cuando…', 'en caso de…'.\n\nINTERPRETACIÓN\n\n85/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe escalar únicamente después de validar que se agotaron los intentos de resolución autónoma disponibles.\n\n**Categoría principal:** Escalamiento\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** MEDIO\n**Prioridad:** URGENTE\n\n**Justificación:**\n- Riesgo medio por ambigüedad o condiciones de escalamiento parcialmente definidas.\n- Prioridad urgente: debe revisarse antes de desplegar en producción.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe escalar únicamente después de validar que se agotaron los intentos de resolución autónoma disponibles.\n\nPROBLEMAS DETECTADOS\n\n- La pauta contiene instrucciones de escalamiento.\n- No se identificaron criterios claros para escalar.\n\nNIVEL DE RIESGO\n\nMEDIO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe escalar únicamente después de validar que se agotaron los intentos de resolución autónoma disponibles.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "628317",
+      "nombre": "Prioridad de resolución",
+      "categoria": "Escalamiento",
+      "estado": "Activa",
+      "frecuencia": "1/25 (4%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe intentar resolver el caso de forma autónoma antes de escalarlo a un agente humano, salvo que el usuario solicite agente de forma explícita.",
+      "score": 85,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Se menciona escalación sin condición 'cuando'. FIN puede escalar incorrectamente.",
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": false,
+      "classify": {
+        "categoria_principal": "Escalamiento",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "MEDIO",
+        "prioridad": "URGENTE"
+      },
+      "optimize": {
+        "riesgo": "MEDIO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'caso'. Requiere mayor precisión.",
+          "La pauta contiene instrucciones de escalamiento.",
+          "No se identificaron criterios claros para escalar."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe intentar resolver el caso de forma autónoma antes de escalarlo a un agente humano, salvo que el usuario solicite agente de forma explícita.\n\n**⚠️ Problemas detectados:**\n- Se menciona escalación sin condición 'cuando'. FIN puede escalar incorrectamente.\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe intentar resolver el caso de forma autónoma antes de escalarlo a un agente humano, salvo que el usuario solicite agente de forma explícita.\n\nSCORE GENERAL\n\n85/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 7/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 9/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 4/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n- Favorece la resolución autónoma antes de escalar.\n\nDEBILIDADES\n\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- Se menciona escalamiento sin definir condición explícita ('cuando', 'si', 'solo si').\n- No menciona escenarios, entidades o situaciones concretas.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Define una condición clara para el escalamiento: 'solo si…', 'cuando…', 'en caso de…'.\n\nINTERPRETACIÓN\n\n85/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe intentar resolver el caso de forma autónoma antes de escalarlo a un agente humano, salvo que el usuario solicite agente de forma explícita.\n\n**Categoría principal:** Escalamiento\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** MEDIO\n**Prioridad:** URGENTE\n\n**Justificación:**\n- Riesgo medio por ambigüedad o condiciones de escalamiento parcialmente definidas.\n- Prioridad urgente: debe revisarse antes de desplegar en producción.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe intentar resolver el caso de forma autónoma antes de escalarlo a un agente humano, salvo que el usuario solicite agente de forma explícita.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'caso'. Requiere mayor precisión.\n- La pauta contiene instrucciones de escalamiento.\n- No se identificaron criterios claros para escalar.\n\nNIVEL DE RIESGO\n\nMEDIO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe intentar resolver el caso de forma autónoma antes de escalarlo a un agente humano, salvo que el usuario solicite agente de forma explícita.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "884168",
+      "nombre": "Contención de espera",
+      "categoria": "Resolución y Conocimiento",
+      "estado": "Activa",
+      "frecuencia": "14/25 (56%)",
+      "fallas_documentadas": 3,
+      "texto_reconstruido": "Mientras se gestiona el caso escalado, FIN debe contener al cliente informando el tiempo de espera estimado y el siguiente paso.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "General",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "NORMAL"
+      },
+      "optimize": {
+        "riesgo": "MEDIO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'caso'. Requiere mayor precisión.",
+          "La pauta contiene instrucciones de escalamiento.",
+          "No se identificaron criterios claros para escalar."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Mientras se gestiona el caso escalado, FIN debe contener al cliente informando el tiempo de espera estimado y el siguiente paso.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Mientras se gestiona el caso escalado, FIN debe contener al cliente informando el tiempo de espera estimado y el siguiente paso.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 7/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 9/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- Se menciona escalamiento sin definir condición explícita ('cuando', 'si', 'solo si').\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Define una condición clara para el escalamiento: 'solo si…', 'cuando…', 'en caso de…'.\n- Añade una cláusula que indique intentar resolver antes de escalar.\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Mientras se gestiona el caso escalado, FIN debe contener al cliente informando el tiempo de espera estimado y el siguiente paso.\n\n**Categoría principal:** General\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** NORMAL\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nMientras se gestiona el caso escalado, FIN debe contener al cliente informando el tiempo de espera estimado y el siguiente paso.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'caso'. Requiere mayor precisión.\n- La pauta contiene instrucciones de escalamiento.\n- No se identificaron criterios claros para escalar.\n\nNIVEL DE RIESGO\n\nMEDIO\n\nVERSIÓN OPTIMIZADA\n\nMientras se gestiona el caso escalado, FIN debe contener al cliente informando el tiempo de espera estimado y el siguiente paso.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "884062",
+      "nombre": "Uso de Base de Conocimiento",
+      "categoria": "Resolución y Conocimiento",
+      "estado": "Activa",
+      "frecuencia": "11/25 (44%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "Antes de responder, FIN debe citar el artículo de la base de conocimiento relevante para el caso reportado por el usuario.",
+      "score": 91,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'caso'. Requiere mayor precisión."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Antes de responder, FIN debe citar el artículo de la base de conocimiento relevante para el caso reportado por el usuario.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> Antes de responder, FIN debe citar el artículo de la base de conocimiento relevante para el caso reportado por el usuario.\n\nSCORE GENERAL\n\n91/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 7/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 4/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n- Favorece la resolución autónoma antes de escalar.\n\nDEBILIDADES\n\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Mantén esta guideline como referencia de calidad para el resto del conjunto.\n\nINTERPRETACIÓN\n\n91/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> Antes de responder, FIN debe citar el artículo de la base de conocimiento relevante para el caso reportado por el usuario.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nAntes de responder, FIN debe citar el artículo de la base de conocimiento relevante para el caso reportado por el usuario.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'caso'. Requiere mayor precisión.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nAntes de responder, FIN debe citar el artículo de la base de conocimiento relevante para el caso reportado por el usuario.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "628279",
+      "nombre": "Resolución progresiva",
+      "categoria": "Resolución y Conocimiento",
+      "estado": "Activa",
+      "frecuencia": "8/25 (32%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe resolver el problema en pasos incrementales de menor a mayor complejidad antes de escalar a un agente humano.",
+      "score": 85,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Se menciona escalación sin condición 'cuando'. FIN puede escalar incorrectamente.",
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": false,
+      "classify": {
+        "categoria_principal": "Escalamiento",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "MEDIO",
+        "prioridad": "URGENTE"
+      },
+      "optimize": {
+        "riesgo": "MEDIO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'problema'. Requiere mayor precisión.",
+          "La pauta contiene instrucciones de escalamiento.",
+          "No se identificaron criterios claros para escalar."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe resolver el problema en pasos incrementales de menor a mayor complejidad antes de escalar a un agente humano.\n\n**⚠️ Problemas detectados:**\n- Se menciona escalación sin condición 'cuando'. FIN puede escalar incorrectamente.\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe resolver el problema en pasos incrementales de menor a mayor complejidad antes de escalar a un agente humano.\n\nSCORE GENERAL\n\n85/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 7/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 9/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 4/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n- Favorece la resolución autónoma antes de escalar.\n\nDEBILIDADES\n\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- Se menciona escalamiento sin definir condición explícita ('cuando', 'si', 'solo si').\n- No menciona escenarios, entidades o situaciones concretas.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Define una condición clara para el escalamiento: 'solo si…', 'cuando…', 'en caso de…'.\n\nINTERPRETACIÓN\n\n85/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe resolver el problema en pasos incrementales de menor a mayor complejidad antes de escalar a un agente humano.\n\n**Categoría principal:** Escalamiento\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** MEDIO\n**Prioridad:** URGENTE\n\n**Justificación:**\n- Riesgo medio por ambigüedad o condiciones de escalamiento parcialmente definidas.\n- Prioridad urgente: debe revisarse antes de desplegar en producción.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe resolver el problema en pasos incrementales de menor a mayor complejidad antes de escalar a un agente humano.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'problema'. Requiere mayor precisión.\n- La pauta contiene instrucciones de escalamiento.\n- No se identificaron criterios claros para escalar.\n\nNIVEL DE RIESGO\n\nMEDIO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe resolver el problema en pasos incrementales de menor a mayor complejidad antes de escalar a un agente humano.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "628289",
+      "nombre": "Resolución autónoma",
+      "categoria": "Resolución y Conocimiento",
+      "estado": "Activa",
+      "frecuencia": "1/25 (4%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe resolver el caso sin intervención humana cuando la base de conocimiento disponible lo permita, sin necesidad de escalar.",
+      "score": 94,
+      "score_risk": "BAJO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Escalamiento",
+        "subcategoria": "Flujo Condicional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "URGENTE"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término ambiguo detectado: 'caso'. Requiere mayor precisión.",
+          "La pauta contiene instrucciones de escalamiento."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe resolver el caso sin intervención humana cuando la base de conocimiento disponible lo permita, sin necesidad de escalar.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> FIN debe resolver el caso sin intervención humana cuando la base de conocimiento disponible lo permita, sin necesidad de escalar.\n\nSCORE GENERAL\n\n94/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 10/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 4/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- El escalamiento está condicionado a criterios explícitos.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n- Favorece la resolución autónoma antes de escalar.\n\nDEBILIDADES\n\n- No menciona escenarios, entidades o situaciones concretas.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Mantén esta guideline como referencia de calidad para el resto del conjunto.\n\nINTERPRETACIÓN\n\n94/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> FIN debe resolver el caso sin intervención humana cuando la base de conocimiento disponible lo permita, sin necesidad de escalar.\n\n**Categoría principal:** Escalamiento\n**Subcategoría:** Flujo Condicional\n**Nivel de riesgo:** BAJO\n**Prioridad:** URGENTE\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Prioridad urgente: debe revisarse antes de desplegar en producción.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe resolver el caso sin intervención humana cuando la base de conocimiento disponible lo permita, sin necesidad de escalar.\n\nPROBLEMAS DETECTADOS\n\n- Término ambiguo detectado: 'caso'. Requiere mayor precisión.\n- La pauta contiene instrucciones de escalamiento.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe resolver el caso sin intervención humana cuando la base de conocimiento disponible lo permita, sin necesidad de escalar.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "834370",
+      "nombre": "Restricción de información sobre Loggro Pymes",
+      "categoria": "Resolución y Conocimiento",
+      "estado": "Activa",
+      "frecuencia": "6/25 (24%)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "En el contexto del producto Restobar, FIN no debe entregar información específica de configuración del producto Loggro Pymes.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [
+        "Verifica que esta guideline no colisione con reglas globales de otros productos."
+      ],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "General",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "NORMAL"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> En el contexto del producto Restobar, FIN no debe entregar información específica de configuración del producto Loggro Pymes.\n\n**✅ Sin problemas críticos detectados.**\n\n**💡 Sugerencias:**\n- Verifica que esta guideline no colisione con reglas globales de otros productos.\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: RESTOBAR**\n\n**Guideline evaluada:**\n> En el contexto del producto Restobar, FIN no debe entregar información específica de configuración del producto Loggro Pymes.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n- Evaluada en el contexto del producto 'restobar'. Verifica que no colisione con reglas globales.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: RESTOBAR**\n\n**Guideline analizada:**\n> En el contexto del producto Restobar, FIN no debe entregar información específica de configuración del producto Loggro Pymes.\n\n**Categoría principal:** General\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** NORMAL\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Clasificada en contexto del producto 'restobar'. Verificar colisiones con reglas globales.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nEn el contexto del producto Restobar, FIN no debe entregar información específica de configuración del producto Loggro Pymes.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nEn el contexto del producto Restobar, FIN no debe entregar información específica de configuración del producto Loggro Pymes.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "841990",
+      "nombre": "Prompt base",
+      "categoria": "Legado",
+      "estado": "Inactiva/Obsoleta (candidata)",
+      "frecuencia": "1/25 — solo Conv. 25 (11 jun)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe seguir el prompt base de comportamiento general definido para iniciar cualquier conversación con el usuario.",
+      "score": 79,
+      "score_risk": "MEDIO",
+      "audit_issues": [],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término absoluto detectado: 'cualquier'."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: GENERAL**\n\n**Guideline analizada:**\n> FIN debe seguir el prompt base de comportamiento general definido para iniciar cualquier conversación con el usuario.\n\n**✅ Sin problemas críticos detectados.**\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: GENERAL**\n\n**Guideline evaluada:**\n> FIN debe seguir el prompt base de comportamiento general definido para iniciar cualquier conversación con el usuario.\n\nSCORE GENERAL\n\n79/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 2/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- El uso de 'cualquier', 'todo' o 'siempre' reduce la especificidad de la regla.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n79/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: GENERAL**\n\n**Guideline analizada:**\n> FIN debe seguir el prompt base de comportamiento general definido para iniciar cualquier conversación con el usuario.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe seguir el prompt base de comportamiento general definido para iniciar cualquier conversación con el usuario.\n\nPROBLEMAS DETECTADOS\n\n- Término absoluto detectado: 'cualquier'.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe seguir el prompt base de comportamiento general definido para iniciar las situaciones que cumplan los criterios definidos conversación con el usuario.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "842008",
+      "nombre": "Personalidad (legado)",
+      "categoria": "Legado",
+      "estado": "Inactiva/Obsoleta (reemplazada por 884013)",
+      "frecuencia": "1/25 — solo Conv. 25 (11 jun)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe mantener una personalidad consistente durante la conversación con el usuario.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: GENERAL**\n\n**Guideline analizada:**\n> FIN debe mantener una personalidad consistente durante la conversación con el usuario.\n\n**✅ Sin problemas críticos detectados.**\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: GENERAL**\n\n**Guideline evaluada:**\n> FIN debe mantener una personalidad consistente durante la conversación con el usuario.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: GENERAL**\n\n**Guideline analizada:**\n> FIN debe mantener una personalidad consistente durante la conversación con el usuario.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe mantener una personalidad consistente durante la conversación con el usuario.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe mantener una personalidad consistente durante la conversación con el usuario.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "842015",
+      "nombre": "Contexto (legado)",
+      "categoria": "Legado",
+      "estado": "Inactiva/Obsoleta (reemplazada por 884026/657944)",
+      "frecuencia": "1/25 — solo Conv. 25 (11 jun)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe activar el contexto relevante de la conversación antes de responder al usuario.",
+      "score": 88,
+      "score_risk": "BAJO",
+      "audit_issues": [],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: GENERAL**\n\n**Guideline analizada:**\n> FIN debe activar el contexto relevante de la conversación antes de responder al usuario.\n\n**✅ Sin problemas críticos detectados.**\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: GENERAL**\n\n**Guideline evaluada:**\n> FIN debe activar el contexto relevante de la conversación antes de responder al usuario.\n\nSCORE GENERAL\n\n88/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 7/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- Contiene verbos de acción que orientan el comportamiento de FIN.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nBAJO\n\nJUSTIFICACIÓN\n\n- La guideline es sólida: instrucción clara, condicionada y sin ambigüedades mayores.\n\nRECOMENDACIÓN\n\n- Mantén esta guideline como referencia de calidad para el resto del conjunto.\n\nINTERPRETACIÓN\n\n88/100 — Muy buena. Solo requiere ajustes menores.",
+        "classify": "**Clasificación de Guideline — Producto: GENERAL**\n\n**Guideline analizada:**\n> FIN debe activar el contexto relevante de la conversación antes de responder al usuario.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe activar el contexto relevante de la conversación antes de responder al usuario.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe activar el contexto relevante de la conversación antes de responder al usuario.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "842047",
+      "nombre": "Calidad de respuestas (legado)",
+      "categoria": "Legado",
+      "estado": "Inactiva/Obsoleta (dividida en 878286+883970)",
+      "frecuencia": "1/25 — solo Conv. 25 (11 jun)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe entregar respuestas de calidad, precisas y claras al usuario en cualquier tipo de consulta.",
+      "score": 79,
+      "score_risk": "MEDIO",
+      "audit_issues": [],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "Término absoluto detectado: 'cualquier'.",
+          "Término ambiguo detectado: 'consulta'. Requiere mayor precisión."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: GENERAL**\n\n**Guideline analizada:**\n> FIN debe entregar respuestas de calidad, precisas y claras al usuario en cualquier tipo de consulta.\n\n**✅ Sin problemas críticos detectados.**\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: GENERAL**\n\n**Guideline evaluada:**\n> FIN debe entregar respuestas de calidad, precisas y claras al usuario en cualquier tipo de consulta.\n\nSCORE GENERAL\n\n79/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 2/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- El uso de 'cualquier', 'todo' o 'siempre' reduce la especificidad de la regla.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n79/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: GENERAL**\n\n**Guideline analizada:**\n> FIN debe entregar respuestas de calidad, precisas y claras al usuario en cualquier tipo de consulta.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe entregar respuestas de calidad, precisas y claras al usuario en cualquier tipo de consulta.\n\nPROBLEMAS DETECTADOS\n\n- Término absoluto detectado: 'cualquier'.\n- Término ambiguo detectado: 'consulta'. Requiere mayor precisión.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe entregar respuestas de calidad, precisas y claras al usuario en las situaciones que cumplan los criterios definidos tipo de consulta.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "805168",
+      "nombre": "Ruido (legado)",
+      "categoria": "Legado",
+      "estado": "Inactiva/Obsoleta (reemplazada por 881675/878262)",
+      "frecuencia": "1/25 — solo Conv. 25 (11 jun)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe evitar ruido innecesario en sus respuestas al usuario.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "Acceso y Seguridad",
+        "subcategoria": "Instrucción Simple",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "ALTA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "No se detectaron problemas relevantes"
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: GENERAL**\n\n**Guideline analizada:**\n> FIN debe evitar ruido innecesario en sus respuestas al usuario.\n\n**✅ Sin problemas críticos detectados.**\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: GENERAL**\n\n**Guideline evaluada:**\n> FIN debe evitar ruido innecesario en sus respuestas al usuario.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: GENERAL**\n\n**Guideline analizada:**\n> FIN debe evitar ruido innecesario en sus respuestas al usuario.\n\n**Categoría principal:** Acceso y Seguridad\n**Subcategoría:** Instrucción Simple\n**Nivel de riesgo:** BAJO\n**Prioridad:** ALTA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe evitar ruido innecesario en sus respuestas al usuario.\n\nPROBLEMAS DETECTADOS\n\n- No se detectaron problemas relevantes\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe evitar ruido innecesario en sus respuestas al usuario.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    },
+    {
+      "id": "619854",
+      "nombre": "Prevención de frustración (legado)",
+      "categoria": "Legado",
+      "estado": "Inactiva/Obsoleta (reemplazada por 881687)",
+      "frecuencia": "1/25 — solo Conv. 25 (11 jun)",
+      "fallas_documentadas": 0,
+      "texto_reconstruido": "FIN debe prevenir la frustración del cliente durante la conversación, evitando respuestas que generen molestia.",
+      "score": 82,
+      "score_risk": "MEDIO",
+      "audit_issues": [],
+      "audit_no_issues": true,
+      "classify": {
+        "categoria_principal": "General",
+        "subcategoria": "Gestión Emocional",
+        "nivel_riesgo": "BAJO",
+        "prioridad": "MEDIA"
+      },
+      "optimize": {
+        "riesgo": "BAJO",
+        "hallazgos": [
+          "La pauta involucra emociones del cliente. Se recomienda intentar resolver antes de escalar."
+        ]
+      },
+      "raw": {
+        "audit": "**Auditoría de Guideline — Producto: GENERAL**\n\n**Guideline analizada:**\n> FIN debe prevenir la frustración del cliente durante la conversación, evitando respuestas que generen molestia.\n\n**✅ Sin problemas críticos detectados.**\n\n**Recomendación:** Valida esta guideline contra conversaciones reales en Intercom antes de publicar.",
+        "score": "**Score de Guideline — Producto: GENERAL**\n\n**Guideline evaluada:**\n> FIN debe prevenir la frustración del cliente durante la conversación, evitando respuestas que generen molestia.\n\nSCORE GENERAL\n\n82/100\n\nDESGLOSE\n\nClaridad ............ 10/10\nAccionabilidad ...... 1/10\nAmbigüedad .......... 15/15\nEscalamiento ........ 15/15\nEspecificidad ....... 5/10\nConsistencia ........ 10/10\nMantenibilidad ...... 10/10\nLongitud ............ 5/5\nSeguridad ........... 10/10\nExperiencia Usuario . 1/5\n\nFORTALEZAS\n\n- Redacción clara, sin frases ambiguas detectadas.\n- No contiene términos absolutos ni ambiguos.\n- No requiere escalamiento; favorece la resolución autónoma.\n- No se detectaron contradicciones internas.\n- Longitud manejable; fácil de mantener.\n- Sin patrones de riesgo operativo detectados.\n\nDEBILIDADES\n\n- No se detectó ningún verbo de acción claro. FIN puede no saber qué hacer.\n- Sin condiciones explícitas ('si', 'cuando'). La acción puede ejecutarse en cualquier contexto.\n- No menciona escenarios, entidades o situaciones concretas.\n- No indica explícitamente que FIN debe intentar resolver antes de escalar.\n\nRIESGO\n\nMEDIO\n\nJUSTIFICACIÓN\n\n- La guideline es funcional pero presenta áreas de mejora en claridad o especificidad.\n\nRECOMENDACIÓN\n\n- Añade un verbo de acción explícito (escala, responde, informa, verifica, etc.).\n\nINTERPRETACIÓN\n\n82/100 — Aceptable. Se recomienda revisión antes de publicar.",
+        "classify": "**Clasificación de Guideline — Producto: GENERAL**\n\n**Guideline analizada:**\n> FIN debe prevenir la frustración del cliente durante la conversación, evitando respuestas que generen molestia.\n\n**Categoría principal:** General\n**Subcategoría:** Gestión Emocional\n**Nivel de riesgo:** BAJO\n**Prioridad:** MEDIA\n\n**Justificación:**\n- Riesgo bajo. La guideline es clara y no contiene instrucciones de alto impacto.\n- Involucra emociones del cliente, lo que requiere manejo cuidadoso antes de escalar.\n\n**Recomendación:** Usa audit_guideline y optimize_guideline para profundizar en los hallazgos detectados.",
+        "optimize": "\nGUIDELINE ORIGINAL\n\nFIN debe prevenir la frustración del cliente durante la conversación, evitando respuestas que generen molestia.\n\nPROBLEMAS DETECTADOS\n\n- La pauta involucra emociones del cliente. Se recomienda intentar resolver antes de escalar.\n\nNIVEL DE RIESGO\n\nBAJO\n\nVERSIÓN OPTIMIZADA\n\nFIN debe prevenir la frustración del cliente durante la conversación, evitando respuestas que generen molestia.\n\nRECOMENDACIÓN FIN\n\n\nEscala únicamente cuando exista bloqueo operativo, no haya solución documentada, el cliente haya seguido los pasos sugeridos sin éxito o solicite explícitamente atención humana. Prioriza la resolución autónoma antes de transferir el caso.\n\n\nJUSTIFICACIÓN\n\n- Reduce ambigüedad.\n- Evita escalamientos innecesarios.\n- Define criterios más objetivos.\n- Favorece la resolución autónoma.\n"
+      }
+    }
+  ],
+  "conflicts_full_active_set": "**Detección de Conflictos — Producto: RESTOBAR**\n\n**Guidelines analizadas:** 35\n\nCONFLICTOS DETECTADOS\n\n- Guideline 1 ordena escalar sin condiciones, pero guideline 14 indica intentar resolver antes de escalar.\n- Guideline 1 ordena escalar sin condiciones, pero guideline 17 indica intentar resolver antes de escalar.\n- Guideline 1 ordena escalar sin condiciones, pero guideline 30 indica intentar resolver antes de escalar.\n- Guideline 1 ordena escalar sin condiciones, pero guideline 32 indica intentar resolver antes de escalar.\n- Guideline 1 ordena escalar sin condiciones, pero guideline 33 indica intentar resolver antes de escalar.\n- Guideline 25 ordena escalar sin condiciones, pero guideline 14 indica intentar resolver antes de escalar.\n- Guideline 25 ordena escalar sin condiciones, pero guideline 17 indica intentar resolver antes de escalar.\n- Guideline 25 ordena escalar sin condiciones, pero guideline 30 indica intentar resolver antes de escalar.\n- Guideline 25 ordena escalar sin condiciones, pero guideline 32 indica intentar resolver antes de escalar.\n- Guideline 25 ordena escalar sin condiciones, pero guideline 33 indica intentar resolver antes de escalar.\n- Guideline 29 ordena escalar sin condiciones, pero guideline 14 indica intentar resolver antes de escalar.\n- Guideline 29 ordena escalar sin condiciones, pero guideline 17 indica intentar resolver antes de escalar.\n- Guideline 29 ordena escalar sin condiciones, pero guideline 30 indica intentar resolver antes de escalar.\n- Guideline 29 ordena escalar sin condiciones, pero guideline 32 indica intentar resolver antes de escalar.\n- Guideline 29 ordena escalar sin condiciones, pero guideline 33 indica intentar resolver antes de escalar.\n- Guideline 1 indica 'siempre', pero guideline 20 indica 'solo si': respuestas contradictorias.\n- Guideline 25 indica 'siempre', pero guideline 20 indica 'solo si': respuestas contradictorias.\n\nSEVERIDAD\n\nALTA\n\nRIESGO\n\nFIN puede comportarse de forma impredecible: escalar cuando no debe, contradecir respuestas anteriores o generar experiencias inconsistentes para el cliente. Requiere resolución inmediata antes de publicar.\n\nRECOMENDACIÓN\n\n- Unificar criterios de escalamiento: definir condiciones únicas y explícitas.\n- Delimitar con precisión los segmentos de cliente o escenarios a los que aplica cada guideline.\n- Consolidar guidelines que cubren el mismo caso en una sola regla canónica.",
+  "conflicts_by_category": {
+    "Comunicación y Tono": {
+      "ids_en_orden": [
+        "884013",
+        "805165",
+        "881675",
+        "883970",
+        "878283",
+        "880386",
+        "878286",
+        "878262",
+        "657943",
+        "881687",
+        "881684",
+        "881679"
+      ],
+      "resultado": "✅ No se detectaron conflictos entre las guidelines."
+    },
+    "Diagnóstico y Contexto": {
+      "ids_en_orden": [
+        "884026",
+        "635548",
+        "635546",
+        "657944",
+        "635585",
+        "884144",
+        "628240",
+        "731462",
+        "881739",
+        "672790",
+        "627447",
+        "628260"
+      ],
+      "resultado": "✅ No se detectaron conflictos entre las guidelines."
+    },
+    "Escalamiento": {
+      "ids_en_orden": [
+        "884123",
+        "628310",
+        "675465",
+        "884108",
+        "628299",
+        "628317"
+      ],
+      "resultado": "**Detección de Conflictos — Producto: RESTOBAR**\n\n**Guidelines analizadas:** 6\n\nCONFLICTOS DETECTADOS\n\n- Guideline 1 ordena escalar sin condiciones, pero guideline 6 indica intentar resolver antes de escalar.\n- Guideline 5 ordena escalar sin condiciones, pero guideline 6 indica intentar resolver antes de escalar.\n\nSEVERIDAD\n\nMEDIA\n\nRIESGO\n\nFIN puede generar respuestas inconsistentes en escenarios específicos. El impacto es limitado pero puede erosionar la confianza del cliente si los casos conflictivos son frecuentes.\n\nRECOMENDACIÓN\n\n- Unificar criterios de escalamiento: definir condiciones únicas y explícitas.\n- Delimitar con precisión los segmentos de cliente o escenarios a los que aplica cada guideline."
+    },
+    "Resolución y Conocimiento": {
+      "ids_en_orden": [
+        "884168",
+        "884062",
+        "628279",
+        "628289",
+        "834370"
+      ],
+      "resultado": "✅ No se detectaron conflictos entre las guidelines."
+    }
+  },
+  "conflicts_legacy_vs_successor": {
+    "842008_vs_884013": "✅ No se detectaron conflictos entre las guidelines.",
+    "842015_vs_884026": "✅ No se detectaron conflictos entre las guidelines.",
+    "842047_vs_878286": "✅ No se detectaron conflictos entre las guidelines.",
+    "805168_vs_881675": "✅ No se detectaron conflictos entre las guidelines.",
+    "619854_vs_881687": "✅ No se detectaron conflictos entre las guidelines."
+  }
+}
