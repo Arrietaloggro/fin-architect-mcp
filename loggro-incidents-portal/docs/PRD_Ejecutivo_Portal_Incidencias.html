@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Interno de Gestión de Incidencias Loggro — PRD Ejecutivo</title>
+<style>
+/* ============================================================ RESET & BASE ============================================================ */
+@page {
+  size: A4;
+  margin: 22mm 16mm 20mm 16mm;
+  @bottom-center { content: "Portal Interno de Gestión de Incidencias Loggro · PRD Ejecutivo   —   Página " counter(page) " de " counter(pages); font-size: 8.5px; color:#9a9992; font-family: 'Segoe UI', system-ui, sans-serif; }
+}
+@page cover { margin: 0; @bottom-center { content: none; } }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html,body{margin:0;padding:0;}
+body{
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  color:#1a1a1a; font-size:11.5px; line-height:1.6; background:#eef0f3;
+  -webkit-font-smoothing:antialiased;
+}
+:root{
+  --blue:#155ec7; --blue-dark:#0d2b4e; --blue-mid:#123a66; --blue-soft:#eaf1fb;
+  --ink:#1a1a1a; --ink2:#52514e; --muted:#8a8d93; --grid:#e3e5ea; --surface:#f7f8fa;
+  --good:#0ca35f; --warning:#c8790a; --critical:#c23636;
+}
+.page-wrap{max-width:1080px;margin:0 auto;background:#fff;}
+@media screen{ .page-wrap{ box-shadow:0 1px 3px rgba(15,23,42,.08), 0 8px 30px rgba(15,23,42,.06); margin-top:20px; margin-bottom:48px; border-radius:14px; overflow:hidden; } }
+h1,h2,h3,h4,h5{font-family:inherit; color:var(--blue-dark); margin:0 0 8px; font-weight:700;}
+p{margin:0 0 10px; color:#333;}
+code{background:#eef1f5;padding:1px 6px;border-radius:5px;font-size:10.3px;color:var(--blue-mid);font-family:'SF Mono',Consolas,ui-monospace,monospace;}
+a{color:var(--blue);}
+
+/* ============================================================ LAYOUT ============================================================ */
+.section{padding:16mm 18mm 6mm;}
+.section.pb{page-break-before: always;}
+.sec-eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.sec-title{font-size:24px;font-weight:800;color:var(--blue-dark);margin-bottom:6px;}
+.sec-sub{font-size:12px;color:var(--muted);margin-bottom:18px;max-width:640px;}
+.sec-title-row{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:20px;}
+.icon{width:22px;height:22px;flex-shrink:0;}
+.icon-lg{width:30px;height:30px;}
+
+/* ============================================================ CARDS ============================================================ */
+.card{background:#fff;border:1px solid var(--grid);border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.04), 0 6px 18px rgba(15,23,42,.04);padding:20px 22px;margin-bottom:18px;break-inside:avoid;}
+.card-flat{background:var(--surface);border:1px solid var(--grid);border-radius:12px;padding:16px 18px;break-inside:avoid;}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.card-head h3{margin:0;font-size:15px;}
+.card-icon-badge{width:40px;height:40px;border-radius:10px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.card-icon-badge svg{width:20px;height:20px;stroke:var(--blue);}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+
+/* ============================================================ BADGES / PILLS ============================================================ */
+.badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:9.5px;font-weight:800;white-space:nowrap;letter-spacing:.2px;}
+.badge-blue{background:var(--blue-soft);color:var(--blue);}
+.badge-green{background:#e5f7ee;color:var(--good);}
+.badge-amber{background:#fdf1e0;color:var(--warning);}
+.badge-red{background:#fbe9e9;color:var(--critical);}
+.badge-grey{background:#eef0f3;color:var(--ink2);}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.tech-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--grid);border-radius:10px;padding:6px 12px;font-size:10.5px;font-weight:600;color:var(--blue-dark);box-shadow:0 1px 2px rgba(15,23,42,.04);}
+.tech-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--blue);}
+
+/* ============================================================ TABLES ============================================================ */
+table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:10.6px;}
+thead{display:table-header-group;}
+tr{break-inside:avoid;}
+th{background:var(--blue-dark);color:#fff;padding:9px 12px;text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;font-weight:700;}
+th:first-child{border-top-left-radius:8px;} th:last-child{border-top-right-radius:8px;}
+td{padding:9px 12px;border-bottom:1px solid var(--grid);vertical-align:top;}
+tr:nth-child(even) td{background:var(--surface);}
+
+/* ============================================================ CALLOUTS ============================================================ */
+.callout{border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0;font-size:10.8px;color:var(--blue-dark);break-inside:avoid;}
+.callout.good{border-left-color:var(--good);background:#eafaf1;color:#0a5c37;}
+.callout.warn{border-left-color:var(--warning);background:#fdf4e5;color:#8a5300;}
+
+/* ============================================================ FLOW / ARCHITECTURE DIAGRAMS (pure CSS, print-safe) ============================================================ */
+.flow{display:flex;flex-direction:column;align-items:center;gap:2px;margin:18px 0;}
+.flow-box{width:100%;max-width:560px;border:1.5px solid var(--blue);border-radius:10px;padding:12px 18px;font-size:11px;text-align:center;background:#fff;color:var(--blue-dark);font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.05);}
+.flow-box .sub{display:block;font-size:9.3px;font-weight:500;color:var(--muted);margin-top:3px;}
+.flow-box.filled{background:var(--blue-soft);}
+.flow-box.ext{border-style:dashed;border-color:var(--warning);background:#fdf4e5;color:#8a5300;}
+.flow-arrow{color:var(--muted);font-size:16px;line-height:1;}
+.flow-arrow svg{width:16px;height:20px;stroke:var(--muted);}
+
+.layers{display:flex;flex-direction:column;gap:0;margin:18px 0;}
+.layer-row{display:flex;align-items:stretch;border:1px solid var(--grid);border-top:none;}
+.layer-row:first-child{border-top:1px solid var(--grid);border-top-left-radius:10px;border-top-right-radius:10px;}
+.layer-row:last-child{border-bottom-left-radius:10px;border-bottom-right-radius:10px;}
+.layer-label{width:170px;flex-shrink:0;background:var(--blue-dark);color:#fff;display:flex;align-items:center;padding:12px 16px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;}
+.layer-content{flex:1;padding:12px 18px;background:#fff;display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.layer-row:nth-child(even) .layer-content{background:var(--surface);}
+
+/* ---- git branch diagram ---- */
+.git-diagram{margin:18px 0;}
+.git-tracks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px;}
+.git-track{border:1.5px solid var(--grid);border-radius:10px;padding:12px 10px;text-align:center;background:#fff;}
+.git-track .name{font-family:'SF Mono',Consolas,ui-monospace,monospace;font-weight:800;font-size:11px;color:var(--blue-dark);margin-bottom:4px;}
+.git-track .desc{font-size:9px;color:var(--muted);}
+.git-track.main{border-color:var(--good);background:#eafaf1;}
+.git-track.develop{border-color:var(--blue);background:var(--blue-soft);}
+.git-track.hotfix{border-color:var(--critical);background:#fbe9e9;}
+
+.pipeline{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center;margin:10px 0;}
+.pipe-step{background:#fff;border:1.5px solid var(--blue);border-radius:10px;padding:10px 16px;font-size:10.3px;font-weight:700;color:var(--blue-dark);text-align:center;min-width:120px;}
+.pipe-conn{color:var(--muted);padding:0 8px;font-size:15px;}
+
+/* ---- timeline (roadmap) ---- */
+.timeline{position:relative;margin:20px 0 10px;padding-left:26px;}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--blue), var(--grid));border-radius:3px;}
+.tl-item{position:relative;padding-bottom:26px;break-inside:avoid;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{position:absolute;left:-26px;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:var(--blue);}
+.tl-item.done .tl-dot{background:var(--blue);color:#fff;}
+.tl-body{background:#fff;border:1px solid var(--grid);border-radius:12px;padding:14px 18px;box-shadow:0 1px 2px rgba(15,23,42,.04);}
+.tl-body h4{margin:0 0 4px;font-size:13px;}
+.tl-phase-badge{float:right;}
+
+/* ============================================================ COVER ============================================================ */
+.cover{
+  page:cover; page-break-after: always;
+  height:297mm; width:210mm; margin:0 auto;
+  background: linear-gradient(155deg, #08192e 0%, #0d2b4e 35%, #103a63 65%, #155ec7 100%);
+  color:#fff; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:28mm 22mm;
+}
+.cover::before{content:"";position:absolute;top:-140px;right:-140px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,.09), transparent 70%);}
+.cover::after{content:"";position:absolute;bottom:-180px;left:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle, rgba(21,94,199,.45), transparent 70%);}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);background-size:38px 38px;}
+.cover-top{display:flex;align-items:center;gap:14px;position:relative;z-index:2;}
+.cover-mark{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;}
+.cover-mark svg{width:28px;height:28px;stroke:#fff;}
+.cover-brand{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.78);font-weight:600;}
+.cover-mid{position:relative;z-index:2;}
+.cover-mid .eyebrow{font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#8fc0f2;font-weight:700;margin-bottom:16px;}
+.cover-mid h1{color:#fff;font-size:38px;line-height:1.18;margin:0 0 14px;font-weight:800;max-width:620px;}
+.cover-mid h2{color:rgba(255,255,255,.85);font-size:15px;font-weight:400;margin:0 0 32px;max-width:540px;line-height:1.55;}
+.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;}
+.cover-meta div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 16px;}
+.cover-meta .l{font-size:8.5px;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.6);margin-bottom:4px;}
+.cover-meta .v{font-size:13.5px;font-weight:700;color:#fff;}
+.cover-bottom{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.2);padding-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:9.5px;color:rgba(255,255,255,.65);}
+.cover-confidential{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:5px 14px;border-radius:999px;font-size:9px;letter-spacing:.6px;text-transform:uppercase;font-weight:600;}
+
+/* ============================================================ TOC ============================================================ */
+.toc-page{page-break-after: always;}
+.toc-list{list-style:none;padding:0;margin:0;counter-reset:toc;}
+.toc-list li{counter-increment:toc;display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid var(--grid);}
+.toc-num{font-weight:800;color:var(--blue);font-size:15px;width:30px;flex-shrink:0;font-variant-numeric:tabular-nums;}
+.toc-icon{width:34px;height:34px;border-radius:9px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.toc-icon svg{width:17px;height:17px;stroke:var(--blue);}
+.toc-t{font-weight:700;color:var(--blue-dark);font-size:12.8px;}
+.toc-d{font-size:9.6px;color:var(--muted);display:block;margin-top:1px;}
+
+/* ============================================================ HERO STAT / SUMMARY ============================================================ */
+.hero-quote{background:linear-gradient(135deg, var(--blue-dark), var(--blue-mid));color:#fff;border-radius:16px;padding:28px 30px;margin-bottom:20px;position:relative;overflow:hidden;}
+.hero-quote::before{content:"\201C";position:absolute;top:-20px;left:14px;font-size:120px;color:rgba(255,255,255,.08);font-family:Georgia,serif;}
+.hero-quote p{position:relative;font-size:16px;font-weight:600;line-height:1.5;color:#fff;margin:0;}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px;}
+.stat-box{background:#fff;border:1px solid var(--grid);border-radius:12px;padding:14px 16px;text-align:center;}
+.stat-box .v{font-size:15px;font-weight:800;color:var(--blue-dark);}
+.stat-box .l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:3px;}
+
+.footnote-box{margin-top:18px;padding:12px 16px;background:var(--surface);border-radius:10px;font-size:9.3px;color:var(--muted);border:1px solid var(--grid);}
+
+@media print{ .page-wrap{box-shadow:none;margin:0;border-radius:0;} body{background:#fff;} }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<!-- ============================================================ COVER ============================================================ -->
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-top">
+    <div class="cover-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+    </div>
+    <div class="cover-brand">Loggro · Producto &amp; Desarrollo</div>
+  </div>
+  <div class="cover-mid">
+    <div class="eyebrow">Especificación Funcional y Técnica · PRD</div>
+    <h1>Portal Interno de Gestión<br>de Incidencias Loggro</h1>
+    <h2>Documento base para Producto y Desarrollo. Portal para colaboradores de Loggro que crea tickets directamente en Intercom mediante la Tickets API.</h2>
+    <div class="cover-meta">
+      <div><div class="l">Tipo de documento</div><div class="v">PRD Ejecutivo</div></div>
+      <div><div class="l">Área destinataria</div><div class="v">Producto y Desarrollo</div></div>
+      <div><div class="l">Integración principal</div><div class="v">Intercom Tickets API</div></div>
+      <div><div class="l">Estado</div><div class="v">Especificación base</div></div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <span>Portal Interno de Gestión de Incidencias — Loggro</span>
+    <span class="cover-confidential">Uso interno · Confidencial</span>
+  </div>
+</div>
+
+<!-- ============================================================ TOC ============================================================ -->
+<div class="section toc-page">
+  <div class="sec-eyebrow">Documento</div>
+  <div class="sec-title">Tabla de contenido</div>
+  <ul class="toc-list">
+    <li><span class="toc-num">01</span><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><div><span class="toc-t">Resumen ejecutivo</span><span class="toc-d">Qué es el portal y a quién sirve</span></div></li>
+    <li><span class="toc-num">02</span><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><div><span class="toc-t">Contexto</span><span class="toc-d">Por qué se construye este portal</span></div></li>
+    <li><span class="toc-num">03</span><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 6.5L21 9l-5 4.5 1.5 7L12 17l-5.5 3.5L8 13.5 3 9l6.5-.5z"/></svg></span><div><span class="toc-t">Objetivos</span><span class="toc-d">Los cuatro resultados que debe entregar el producto</span></div></li>
+    <li><span class="toc-num">04</span><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="5" rx="1"/><rect x="4" y="10.5" width="16" height="5" rx="1"/><rect x="4" y="17" width="16" height="3" rx="1"/></svg></span><div><span class="toc-t">Arquitectura</span><span class="toc-d">Stack tecnológico y capas del sistema</span></div></li>
+    <li><span class="toc-num">05</span><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="12" r="2.4"/><path d="M6 8.4V15.6M8.2 17l7.8-4M8.2 7l7.8 4"/></svg></span><div><span class="toc-t">GitHub</span><span class="toc-d">Estrategia de ramas, revisión y despliegue</span></div></li>
+    <li><span class="toc-num">06</span><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h11M12 5l7 7-7 7"/></svg></span><div><span class="toc-t">Flujo</span><span class="toc-d">Recorrido de una incidencia de principio a fin</span></div></li>
+    <li><span class="toc-num">07</span><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4M5 5h14v14H5z"/></svg></span><div><span class="toc-t">Requisitos</span><span class="toc-d">Funcionalidades que debe soportar el producto</span></div></li>
+    <li><span class="toc-num">08</span><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><div><span class="toc-t">Seguridad</span><span class="toc-d">Controles de autenticación y protección de datos</span></div></li>
+    <li><span class="toc-num">09</span><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9M4 9l4-6 4 3 4-4 4 5v3"/></svg></span><div><span class="toc-t">Roadmap</span><span class="toc-d">Fases de evolución del producto</span></div></li>
+    <li><span class="toc-num">10</span><span class="toc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><div><span class="toc-t">Conclusiones</span><span class="toc-d">Cierre y siguientes pasos</span></div></li>
+  </ul>
+</div>
+
+<!-- ============================================================ 01 RESUMEN EJECUTIVO ============================================================ -->
+<div class="section pb">
+  <div class="sec-title-row">
+    <div class="sec-eyebrow">01 · Visión general</div>
+    <div class="sec-title">Resumen ejecutivo</div>
+    <div class="sec-sub">Qué es el Portal Interno de Gestión de Incidencias y cuál es su función central dentro del ecosistema de soporte de Loggro.</div>
+  </div>
+
+  <div class="hero-quote">
+    <p>Portal para colaboradores de Loggro que crea tickets directamente en Intercom mediante la Tickets API.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box"><div class="v">Colaboradores Loggro</div><div class="l">Usuario del portal</div></div>
+    <div class="stat-box"><div class="v">Intercom Tickets API</div><div class="l">Destino de la incidencia</div></div>
+    <div class="stat-box"><div class="v">Portal interno</div><div class="l">Naturaleza del producto</div></div>
+    <div class="stat-box"><div class="v">Producto y Desarrollo</div><div class="l">Área destinataria del PRD</div></div>
+  </div>
+
+  <div class="callout">
+    Este documento es la <b>especificación base</b> a partir de la cual Producto y Desarrollo construyen el portal: define el objetivo del producto, su arquitectura, el flujo operativo, los requisitos funcionales, los controles de seguridad y el roadmap de evolución.
+  </div>
+</div>
+
+<!-- ============================================================ 02 CONTEXTO ============================================================ -->
+<div class="section pb">
+  <div class="sec-title-row">
+    <div class="sec-eyebrow">02 · Situación actual</div>
+    <div class="sec-title">Contexto</div>
+    <div class="sec-sub">El punto de partida que motiva la construcción de este portal.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+      <h3>De la incidencia dispersa a la incidencia centralizada</h3>
+    </div>
+    <p>Los colaboradores de Loggro necesitan una vía directa para reportar incidencias que quede registrada en Intercom, la plataforma donde ya opera el soporte de la compañía. El propio objetivo de <b>centralizar incidencias</b> —definido para este producto— parte de reconocer que hoy ese registro no está unificado en un único punto de entrada gobernado por Producto y Desarrollo.</p>
+    <p>El portal responde a esa necesidad ubicándose como la puerta de entrada corporativa: un colaborador autenticado reporta un caso, el sistema lo transforma en un ticket de Intercom a través de la <b>Tickets API</b>, y desde ese momento el caso hereda todas las capacidades de gestión, asignación y trazabilidad que ya existen en Intercom.</p>
+  </div>
+
+  <div class="callout">
+    Este apartado se deriva directamente del resumen ejecutivo y de los objetivos definidos en la especificación original; no incorpora datos, cifras ni afirmaciones adicionales a los provistos en el documento base.
+  </div>
+</div>
+
+<!-- ============================================================ 03 OBJETIVOS ============================================================ -->
+<div class="section pb">
+  <div class="sec-title-row">
+    <div class="sec-eyebrow">03 · Alcance funcional</div>
+    <div class="sec-title">Objetivos</div>
+    <div class="sec-sub">Los cuatro resultados que el producto debe entregar.</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card-flat">
+      <div class="card-head">
+        <div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4M5 5h14v14H5z"/></svg></div>
+        <h3>Crear tickets</h3>
+      </div>
+      <p>Permitir que el colaborador genere un ticket de incidencia directamente desde el portal.</p>
+      <span class="badge badge-blue">Objetivo 1</span>
+    </div>
+    <div class="card-flat">
+      <div class="card-head">
+        <div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Asignarlos automáticamente</h3>
+      </div>
+      <p>Enrutar cada ticket al responsable correcto sin intervención manual, mediante reglas de asignación.</p>
+      <span class="badge badge-blue">Objetivo 2</span>
+    </div>
+    <div class="card-flat">
+      <div class="card-head">
+        <div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 012-2h8l6 6v10a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M14 3v6h6"/></svg></div>
+        <h3>Registrar auditoría</h3>
+      </div>
+      <p>Dejar trazabilidad verificable de cada acción realizada sobre una incidencia.</p>
+      <span class="badge badge-blue">Objetivo 3</span>
+    </div>
+    <div class="card-flat">
+      <div class="card-head">
+        <div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5L6.3 7.3M14.5 10.5l3.2-3.2M9.5 13.5L6.3 16.7M14.5 13.5l3.2 3.2"/></svg></div>
+        <h3>Centralizar incidencias</h3>
+      </div>
+      <p>Consolidar todas las incidencias reportadas por colaboradores en un único punto de gestión.</p>
+      <span class="badge badge-blue">Objetivo 4</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ 04 ARQUITECTURA ============================================================ -->
+<div class="section pb">
+  <div class="sec-title-row">
+    <div class="sec-eyebrow">04 · Diseño técnico</div>
+    <div class="sec-title">Arquitectura</div>
+    <div class="sec-sub">Stack tecnológico organizado por capas del sistema.</div>
+  </div>
+
+  <div class="layers">
+    <div class="layer-row">
+      <div class="layer-label">Frontend</div>
+      <div class="layer-content">
+        <span class="tech-pill"><span class="dot"></span>React</span>
+        <span class="tech-pill"><span class="dot"></span>Vite</span>
+        <span class="tech-pill"><span class="dot"></span>Tailwind</span>
+      </div>
+    </div>
+    <div class="layer-row">
+      <div class="layer-label">Backend</div>
+      <div class="layer-content">
+        <span class="tech-pill"><span class="dot"></span>Node.js</span>
+        <span class="tech-pill"><span class="dot"></span>Express</span>
+      </div>
+    </div>
+    <div class="layer-row">
+      <div class="layer-label">Base de datos</div>
+      <div class="layer-content">
+        <span class="tech-pill"><span class="dot"></span>SQLite</span>
+        <span class="tech-pill"><span class="dot"></span>PostgreSQL</span>
+      </div>
+    </div>
+    <div class="layer-row">
+      <div class="layer-label">Integración</div>
+      <div class="layer-content">
+        <span class="tech-pill"><span class="dot"></span>Intercom Tickets API</span>
+      </div>
+    </div>
+    <div class="layer-row">
+      <div class="layer-label">DevOps / CI-CD</div>
+      <div class="layer-content">
+        <span class="tech-pill"><span class="dot"></span>GitHub</span>
+        <span class="tech-pill"><span class="dot"></span>GitHub Actions</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-sub" style="margin:20px 0 4px;font-weight:700;color:var(--blue-dark);font-size:12px;">Diagrama de componentes</div>
+  <div class="flow">
+    <div class="flow-box filled">Frontend<span class="sub">React + Vite + Tailwind</span></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box filled">Backend<span class="sub">Node.js + Express</span></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box filled">Base de datos<span class="sub">SQLite / PostgreSQL</span></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box ext">Intercom Tickets API<span class="sub">Integración externa</span></div>
+  </div>
+
+  <div class="callout good">
+    El pipeline de entrega de esta arquitectura se apoya en <b>GitHub</b> y <b>GitHub Actions</b> como capa de integración y despliegue continuo — ver Sección 05.
+  </div>
+</div>
+
+<!-- ============================================================ 05 GITHUB ============================================================ -->
+<div class="section pb">
+  <div class="sec-title-row">
+    <div class="sec-eyebrow">05 · Control de versiones</div>
+    <div class="sec-title">GitHub</div>
+    <div class="sec-sub">Estrategia de ramas, revisión de código e integración continua.</div>
+  </div>
+
+  <div class="git-diagram">
+    <div class="git-tracks">
+      <div class="git-track main"><div class="name">main</div><div class="desc">Producción</div></div>
+      <div class="git-track develop"><div class="name">develop</div><div class="desc">Integración</div></div>
+      <div class="git-track"><div class="name">feature/*</div><div class="desc">Nueva funcionalidad</div></div>
+      <div class="git-track"><div class="name">release/*</div><div class="desc">Preparación de versión</div></div>
+      <div class="git-track hotfix"><div class="name">hotfix/*</div><div class="desc">Corrección urgente</div></div>
+    </div>
+
+    <div class="pipeline">
+      <div class="pipe-step">Repositorio</div><div class="pipe-conn">→</div>
+      <div class="pipe-step">Pull Request</div><div class="pipe-conn">→</div>
+      <div class="pipe-step">Code Review</div><div class="pipe-conn">→</div>
+      <div class="pipe-step">GitHub Actions<span style="display:block;font-weight:500;font-size:8.8px;color:var(--muted);">CI/CD</span></div><div class="pipe-conn">→</div>
+      <div class="pipe-step" style="border-color:var(--good);color:var(--good);">Deploy</div>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top:16px;">
+    <div class="card-flat">
+      <h4 style="margin:0 0 6px;font-size:11.5px;">Pull Request obligatorio</h4>
+      <p style="margin:0;font-size:10px;">Ningún cambio llega a <code>develop</code> o <code>main</code> sin pasar por Pull Request.</p>
+    </div>
+    <div class="card-flat">
+      <h4 style="margin:0 0 6px;font-size:11.5px;">Conventional Commits</h4>
+      <p style="margin:0;font-size:10px;">Los mensajes de commit siguen una convención estándar para trazabilidad del historial.</p>
+    </div>
+    <div class="card-flat">
+      <h4 style="margin:0 0 6px;font-size:11.5px;">CI/CD</h4>
+      <p style="margin:0;font-size:10px;">Integración y despliegue continuo automatizados mediante GitHub Actions.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ 06 FLUJO ============================================================ -->
+<div class="section pb">
+  <div class="sec-title-row">
+    <div class="sec-eyebrow">06 · Operación</div>
+    <div class="sec-title">Flujo</div>
+    <div class="sec-sub">Recorrido completo de una incidencia, desde que el colaborador inicia sesión hasta la confirmación del ticket.</div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-box">1 · Login corporativo</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">2 · Formulario</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">3 · Backend</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">4 · Validación</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box ext">5 · Intercom Tickets API</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">6 · Reglas de asignación</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box filled">7 · Confirmación</div>
+  </div>
+
+  <table style="margin-top:18px;">
+    <thead><tr><th>Paso</th><th>Etapa</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Login corporativo</td><td>El colaborador se autentica con sus credenciales de Loggro.</td></tr>
+      <tr><td>2</td><td>Formulario</td><td>El colaborador completa el formulario de la incidencia.</td></tr>
+      <tr><td>3</td><td>Backend</td><td>La solicitud llega al backend (Node.js + Express) para su procesamiento.</td></tr>
+      <tr><td>4</td><td>Validación</td><td>El backend valida los datos recibidos antes de continuar.</td></tr>
+      <tr><td>5</td><td>Intercom Tickets API</td><td>El backend crea el ticket directamente en Intercom mediante la Tickets API.</td></tr>
+      <tr><td>6</td><td>Reglas de asignación</td><td>El ticket se asigna automáticamente según las reglas de asignación configuradas.</td></tr>
+      <tr><td>7</td><td>Confirmación</td><td>El colaborador recibe la confirmación de que su incidencia fue registrada.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============================================================ 07 REQUISITOS ============================================================ -->
+<div class="section pb">
+  <div class="sec-title-row">
+    <div class="sec-eyebrow">07 · Especificación funcional</div>
+    <div class="sec-title">Requisitos</div>
+    <div class="sec-sub">Funcionalidades que el portal debe soportar.</div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card-flat">
+      <div class="card-head"><div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3 style="font-size:12.5px;">Autenticación</h3></div>
+      <p style="font-size:10px;">Acceso identificado del colaborador al portal.</p>
+    </div>
+    <div class="card-flat">
+      <div class="card-head"><div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4M5 5h14v14H5z"/></svg></div><h3 style="font-size:12.5px;">Formulario</h3></div>
+      <p style="font-size:10px;">Captura estructurada de los datos de la incidencia.</p>
+    </div>
+    <div class="card-flat">
+      <div class="card-head"><div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div><h3 style="font-size:12.5px;">Adjuntos</h3></div>
+      <p style="font-size:10px;">Posibilidad de anexar archivos a la incidencia reportada.</p>
+    </div>
+    <div class="card-flat">
+      <div class="card-head"><div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-6 3 3 5-7"/></svg></div><h3 style="font-size:12.5px;">Historial</h3></div>
+      <p style="font-size:10px;">Registro consultable de las incidencias reportadas.</p>
+    </div>
+    <div class="card-flat">
+      <div class="card-head"><div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 012-2h8l6 6v10a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M14 3v6h6"/></svg></div><h3 style="font-size:12.5px;">Auditoría</h3></div>
+      <p style="font-size:10px;">Trazabilidad de acciones sobre cada incidencia.</p>
+    </div>
+    <div class="card-flat">
+      <div class="card-head"><div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L2.7 18a1 1 0 00.9 1.5h16.8a1 1 0 00.9-1.5L13.7 3.9a1 1 0 00-1.8 0z"/></svg></div><h3 style="font-size:12.5px;">Manejo de errores</h3></div>
+      <p style="font-size:10px;">Respuesta controlada del sistema ante fallos o datos inválidos.</p>
+    </div>
+  </div>
+
+  <table style="margin-top:8px;">
+    <thead><tr><th>Requisito</th><th>Prioridad</th></tr></thead>
+    <tbody>
+      <tr><td>Autenticación</td><td><span class="badge badge-red">Crítico</span></td></tr>
+      <tr><td>Formulario</td><td><span class="badge badge-red">Crítico</span></td></tr>
+      <tr><td>Adjuntos</td><td><span class="badge badge-amber">Importante</span></td></tr>
+      <tr><td>Historial</td><td><span class="badge badge-amber">Importante</span></td></tr>
+      <tr><td>Auditoría</td><td><span class="badge badge-blue">Base</span></td></tr>
+      <tr><td>Manejo de errores</td><td><span class="badge badge-red">Crítico</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============================================================ 08 SEGURIDAD ============================================================ -->
+<div class="section pb">
+  <div class="sec-title-row">
+    <div class="sec-eyebrow">08 · Protección de datos</div>
+    <div class="sec-title">Seguridad</div>
+    <div class="sec-sub">Controles definidos para proteger el acceso y la información del portal.</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card-flat">
+      <div class="card-head"><div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3 style="font-size:12.5px;">JWT</h3></div>
+      <p style="font-size:10px;">Autenticación basada en tokens firmados (JSON Web Tokens).</p>
+      <span class="badge badge-blue">Autenticación</span>
+    </div>
+    <div class="card-flat">
+      <div class="card-head"><div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></div><h3 style="font-size:12.5px;">HTTPS</h3></div>
+      <p style="font-size:10px;">Toda comunicación entre cliente y servidor viaja cifrada.</p>
+      <span class="badge badge-green">Transporte</span>
+    </div>
+    <div class="card-flat">
+      <div class="card-head"><div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3 style="font-size:12.5px;">Rate limiting</h3></div>
+      <p style="font-size:10px;">Límite de solicitudes para prevenir abuso del servicio.</p>
+      <span class="badge badge-amber">Disponibilidad</span>
+    </div>
+    <div class="card-flat">
+      <div class="card-head"><div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 10h16v10H4z"/><path d="M9 15h6"/></svg></div><h3 style="font-size:12.5px;">Validación de dominio</h3></div>
+      <p style="font-size:10px;">Solo se aceptan cuentas con dominio <code>@loggro.com</code>.</p>
+      <span class="badge badge-blue">Autenticación</span>
+    </div>
+    <div class="card-flat" style="grid-column:1 / -1;">
+      <div class="card-head"><div class="card-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><circle cx="12" cy="15" r="1.5"/></svg></div><h3 style="font-size:12.5px;">Secretos en variables de entorno</h3></div>
+      <p style="font-size:10px;">Ninguna credencial ni clave se almacena en el código fuente; se gestionan mediante variables de entorno.</p>
+      <span class="badge badge-green">Gestión de secretos</span>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    Todos los controles listados en esta sección corresponden textualmente a lo definido en la especificación original: JWT, HTTPS, rate limiting, validación de dominio <code>@loggro.com</code> y secretos en variables de entorno.
+  </div>
+</div>
+
+<!-- ============================================================ 09 ROADMAP ============================================================ -->
+<div class="section pb">
+  <div class="sec-title-row">
+    <div class="sec-eyebrow">09 · Evolución del producto</div>
+    <div class="sec-title">Roadmap</div>
+    <div class="sec-sub">Fases de construcción y crecimiento del portal.</div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item done">
+      <div class="tl-dot">1</div>
+      <div class="tl-body">
+        <span class="badge badge-blue tl-phase-badge">Fase actual</span>
+        <h4>MVP</h4>
+        <p style="font-size:10.3px;margin:0;">Producto mínimo viable: creación de tickets, autenticación, validación y conexión con Intercom Tickets API según los requisitos y el flujo definidos en este documento.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">2</div>
+      <div class="tl-body">
+        <span class="badge badge-grey tl-phase-badge">Siguiente</span>
+        <h4>Dashboard</h4>
+        <p style="font-size:10.3px;margin:0;">Panel de visualización para el seguimiento de incidencias.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">3</div>
+      <div class="tl-body">
+        <span class="badge badge-grey tl-phase-badge">Futuro</span>
+        <h4>Analytics</h4>
+        <p style="font-size:10.3px;margin:0;">Analítica sobre el volumen y comportamiento de las incidencias.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">4</div>
+      <div class="tl-body">
+        <span class="badge badge-grey tl-phase-badge">Futuro</span>
+        <h4>SSO</h4>
+        <p style="font-size:10.3px;margin:0;">Single Sign-On para autenticación corporativa unificada.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ 10 CONCLUSIONES ============================================================ -->
+<div class="section pb">
+  <div class="sec-title-row">
+    <div class="sec-eyebrow">10 · Cierre</div>
+    <div class="sec-title">Conclusiones</div>
+    <div class="sec-sub">Síntesis del documento y siguientes pasos.</div>
+  </div>
+
+  <div class="card">
+    <p>Este PRD establece la base para que Producto y Desarrollo construyan el Portal Interno de Gestión de Incidencias de Loggro: un producto con alcance claro (crear tickets, asignarlos automáticamente, registrar auditoría y centralizar incidencias), una arquitectura definida (React + Vite + Tailwind en frontend, Node.js + Express en backend, SQLite/PostgreSQL como base de datos, integración directa con la Intercom Tickets API, y GitHub + GitHub Actions como plataforma de entrega), un flujo operativo de siete pasos y un conjunto de controles de seguridad ya especificados.</p>
+    <p>El roadmap ordena la evolución del producto en cuatro fases — MVP, Dashboard, Analytics y SSO — partiendo de la entrega mínima funcional descrita en este documento hacia capacidades de visualización, analítica y autenticación corporativa unificada.</p>
+  </div>
+
+  <div class="callout good">
+    <b>Siguiente paso:</b> este documento queda entregado al área de Producto y Desarrollo de Loggro como especificación base para iniciar la construcción del MVP.
+  </div>
+
+  <div class="footnote-box">Documento generado a partir de la especificación funcional y técnica (PRD) del Portal Interno de Gestión de Incidencias Loggro. Todo el contenido aquí presentado corresponde íntegramente a lo definido en el documento base; el formato, la organización visual y la iconografía fueron elaborados para su presentación ejecutiva.</div>
+</div>
+
+</div>
+</body>
+</html>

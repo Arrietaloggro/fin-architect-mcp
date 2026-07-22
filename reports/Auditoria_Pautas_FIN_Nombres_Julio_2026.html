@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Auditoría de Pautas de FIN — Solo Nombres — Julio 2026</title>
+<style>
+@page {
+  size: A4;
+  margin: 24mm 18mm 20mm 18mm;
+  @bottom-center { content: "Auditoría de Pautas de FIN · Julio 2026   —   Página " counter(page) " de " counter(pages); font-size: 8.5px; color:#9a9992; font-family: system-ui, sans-serif; }
+}
+@page cover { margin: 0; @bottom-center { content: none; } @top-right { content: none; } }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html,body{margin:0;padding:0;}
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color:#0b0b0b; font-size:11.3px; line-height:1.55; background:#f4f5f7;
+}
+:root{
+  --s1:#2a78d6; --s2:#1baf7a; --s3:#eda100; --s4:#008300; --s5:#4a3aa7; --s6:#e34948; --s7:#e87ba4; --s8:#eb6834;
+  --good:#0ca30c; --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+  --navy:#0d2b4e; --navy2:#123a66; --ink2:#52514e; --muted:#898781; --grid:#e1e0d9;
+}
+.page-wrap{max-width:1040px;margin:0 auto;background:#fff;}
+@media screen{ .page-wrap{ box-shadow:0 0 0 1px rgba(11,11,11,.06); margin-top:16px; margin-bottom:40px; border-radius:10px; overflow:hidden; } }
+h1,h2,h3,h4{font-family:system-ui,sans-serif; color:var(--navy); margin:0 0 8px;}
+.section{padding:14mm 16mm 4mm;}
+.sec-kicker{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--s1);font-weight:800;margin-bottom:4px;}
+.sec-title{font-size:22px;font-weight:800;color:var(--navy);border-bottom:3px solid var(--s1);padding-bottom:10px;margin-bottom:16px;}
+.sub{font-size:14px;font-weight:700;color:var(--navy2);margin:20px 0 8px;}
+.sub2{font-size:12px;font-weight:700;color:var(--ink2);margin:14px 0 6px;}
+p{margin:0 0 9px;color:#2a2a28;}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:10.1px;}
+th{background:var(--navy);color:#fff;padding:6px 8px;text-align:left;font-size:9.3px;text-transform:uppercase;letter-spacing:.3px;}
+td{padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top;}
+tr:nth-child(even) td{background:#f7f8fa;}
+.table-scroll{overflow-x:auto;}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:10px;color:#1c3a5c;}
+.callout{background:#f2f7fd;border-left:4px solid var(--s1);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:10.6px;color:#1c3a5c;}
+.callout.warn{background:#fff8e8;border-left-color:var(--warning);color:#6b4e00;}
+.callout.crit{background:#fdeeee;border-left-color:var(--critical);color:#7a1f1f;}
+.callout.good{background:#eefaf1;border-left-color:var(--good);color:#0b5c2c;}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:9px;font-weight:800;white-space:nowrap;}
+.badge-excelente{background:#e6f7ee;color:#0c6b3a;}
+.badge-buena{background:#e8f1fc;color:#164c8c;}
+.badge-regular{background:#fff3d6;color:#8a5a00;}
+.badge-deficiente{background:#fde8e8;color:#a3221f;}
+.badge-obsoleta{background:#efeceb;color:#6b6862;}
+.badge-nd{background:#f1f1ef;color:#8a887f;}
+.badge-alta{background:#fde8e8;color:#a3221f;}
+.badge-media{background:#fff3d6;color:#8a5a00;}
+.badge-baja{background:#e6f7ee;color:#0c6b3a;}
+.badge-activa{background:#e6f7ee;color:#0c6b3a;}
+.badge-inactiva{background:#efeceb;color:#6b6862;}
+.score{font-weight:800;}
+ul,ol{margin:6px 0 12px;padding-left:20px;}
+li{margin-bottom:4px;}
+.toc-list{list-style:none;padding:0;margin:0;counter-reset:toc;}
+.toc-list li{counter-increment:toc;display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dotted var(--grid);}
+.toc-list li::before{content:counter(toc,decimal-leading-zero);font-weight:800;color:var(--s1);font-size:13px;width:26px;flex-shrink:0;}
+.toc-list .t{font-weight:700;color:var(--navy);font-size:12.5px;}
+.toc-list .d{font-size:9.5px;color:var(--muted);display:block;margin-top:1px;}
+.footnote-box{margin-top:16px;padding:10px 12px;background:#f7f8fa;border-radius:8px;font-size:9px;color:var(--muted);border:1px solid var(--grid);}
+
+.pauta-card{border:1px solid var(--grid);border-radius:12px;margin:14px 0 20px;overflow:hidden;box-shadow:0 1px 2px rgba(11,11,11,.04);}
+.pauta-card.crit{border-color:var(--critical);}
+.pauta-head{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+.pauta-card.crit .pauta-head{background:linear-gradient(135deg,#7a1f1f,var(--critical));}
+.pauta-head h4{color:#fff;margin:0;font-size:13.5px;}
+.pauta-body{padding:4px 16px 8px;}
+.pf-row{display:grid;grid-template-columns:170px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed var(--grid);font-size:10.3px;}
+.pf-row:last-child{border-bottom:none;}
+.pf-row .k{font-weight:700;color:var(--navy2);text-transform:uppercase;font-size:9px;letter-spacing:.3px;}
+.pf-row .v{color:#2a2a28;}
+
+.dim-row{display:grid;grid-template-columns:200px 1fr 46px;gap:10px;align-items:center;margin:8px 0;}
+.dim-name{font-size:10.3px;font-weight:700;color:var(--navy2);}
+.dim-bar-bg{background:#eceef1;border-radius:6px;height:14px;overflow:hidden;}
+.dim-bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--s1),#5aa4ec);}
+.dim-val{font-size:11px;font-weight:800;color:var(--navy);text-align:right;}
+.gauge-wrap{display:flex;gap:22px;margin:14px 0;flex-wrap:wrap;}
+.gauge{flex:1;min-width:220px;background:#f7f8fa;border:1px solid var(--grid);border-radius:12px;padding:16px 18px;text-align:center;}
+.gauge .num{font-size:34px;font-weight:800;color:var(--navy);}
+.gauge .lbl{font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:4px;}
+.gauge.after .num{color:var(--good);}
+
+.flow{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px 0;}
+.flow-box{width:100%;max-width:520px;border:1.5px solid var(--s1);border-radius:10px;padding:9px 14px;font-size:10.3px;text-align:center;background:#f2f7fd;color:#123a66;font-weight:600;}
+.flow-box.warn{border-color:var(--warning);background:#fff8e8;color:#6b4e00;}
+.flow-box.crit{border-color:var(--critical);background:#fdeeee;color:#7a1f1f;}
+.flow-box.good{border-color:var(--good);background:#eefaf1;color:#0b5c2c;}
+.flow-arrow{font-size:16px;color:var(--muted);line-height:1;}
+.flow-branch{display:flex;gap:14px;width:100%;max-width:640px;justify-content:center;}
+.flow-branch .flow-box{max-width:280px;}
+
+.arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;}
+.arch-cat{border:1px solid var(--grid);border-radius:10px;padding:10px 12px;background:#fafbfc;}
+.arch-cat h5{margin:0 0 6px;font-size:10.5px;color:var(--navy2);text-transform:uppercase;letter-spacing:.3px;}
+.arch-cat .item{font-size:9.8px;padding:4px 0;border-bottom:1px dashed var(--grid);}
+.arch-cat .item:last-child{border-bottom:none;}
+.arch-cat.risk{border-color:var(--critical);background:#fdf5f4;}
+.arch-cat.legacy{border-color:var(--muted);background:#f5f5f4;}
+
+.pill-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.pill{background:#eef1f5;border-radius:999px;padding:3px 10px;font-size:9.3px;color:#1c3a5c;font-weight:600;}
+.pill.miss{background:#fdeeee;color:#7a1f1f;}
+
+.cover{
+  page:cover; page-break-after: always;
+  height:297mm; width:210mm; margin:0 auto;
+  background: linear-gradient(160deg, #0a1f3a 0%, #0d2b4e 38%, #123a66 68%, #1a5a9e 100%);
+  color:#fff; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:26mm 20mm;
+}
+.cover::before{
+  content:""; position:absolute; top:-120px; right:-120px; width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.10), transparent 70%);
+}
+.cover::after{
+  content:""; position:absolute; bottom:-160px; left:-100px; width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle, rgba(42,120,214,.35), transparent 70%);
+}
+.cover-top{display:flex;align-items:center;gap:14px;position:relative;z-index:2;}
+.cover-mark{width:58px;height:58px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;}
+.cover-brand{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.75);}
+.cover-mid{position:relative;z-index:2;}
+.cover-mid .eyebrow{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#8fc0f2;font-weight:700;margin-bottom:14px;}
+.cover-mid h1{color:#fff;font-size:34px;line-height:1.16;margin:0 0 14px;font-weight:800;}
+.cover-mid h2{color:rgba(255,255,255,.82);font-size:15px;font-weight:400;margin:0 0 30px;max-width:520px;line-height:1.5;}
+.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:540px;}
+.cover-meta div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 14px;}
+.cover-meta .l{font-size:8.5px;text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,.6);margin-bottom:4px;}
+.cover-meta .v{font-size:13px;font-weight:700;color:#fff;}
+.cover-bottom{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;display:flex;justify-content:space-between;font-size:9.5px;color:rgba(255,255,255,.65);}
+.cover-confidential{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:999px;font-size:9px;letter-spacing:.5px;text-transform:uppercase;}
+.toc-page{page-break-after: always;}
+.section.pb{page-break-before: always;}
+@media print{ .page-wrap{box-shadow:none;margin:0;border-radius:0;} body{background:#fff;} }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-mark">FIN</div>
+    <div class="cover-brand">Loggro · Operaciones CX</div>
+  </div>
+  <div class="cover-mid">
+    <div class="eyebrow">Auditoría Técnica · Solo Nombres · Sin Códigos Internos</div>
+    <h1>Auditoría de Pautas de FIN</h1>
+    <h2>Las 41 pautas de FIN (35 activas + 6 legado) auditadas ejecutando las herramientas del MCP FIN Architect. Todas las referencias de este documento usan exclusivamente el nombre visible de cada pauta — sin IDs, GUIDs ni códigos internos.</h2>
+    <div class="cover-meta">
+      <div><div class="l">Alcance</div><div class="v">41 pautas (35 activas + 6 legado)</div></div>
+      <div><div class="l">Fecha de emisión</div><div class="v">22 de julio de 2026</div></div>
+      <div><div class="l">Fichas de redundancia</div><div class="v">13 pautas analizadas en detalle</div></div>
+      <div><div class="l">Identificadores técnicos mostrados</div><div class="v">Ninguno</div></div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <span>FIN Architect MCP — Plataforma de inteligencia operacional para IA conversacional</span>
+    <span class="cover-confidential">Uso interno · Producto y Operaciones</span>
+  </div>
+</div>
+
+<div class="section toc-page">
+  <div class="sec-kicker">Documento</div>
+  <div class="sec-title">Índice</div>
+  <ul class="toc-list">
+    <li><div><span class="t">Fichas de pautas redundantes</span><span class="d">13 pautas analizadas en el formato solicitado — estado, redundancia, impacto, propuesta y recomendación</span></div></li>
+    <li><div><span class="t">Inventario de pautas</span><span class="d">Las 41 pautas por categoría, referidas solo por nombre</span></div></li>
+    <li><div><span class="t">Redundancias</span><span class="d">Agrupación de pautas redundantes en 4 grupos funcionales</span></div></li>
+    <li><div><span class="t">Conflictos</span><span class="d">Qué pautas entran en conflicto y cómo resolverlo</span></div></li>
+    <li><div><span class="t">Cruces entre pautas</span><span class="d">Qué pautas controlan el mismo comportamiento</span></div></li>
+    <li><div><span class="t">Cobertura funcional</span><span class="d">Comportamientos cubiertos y vacíos confirmados con herramienta</span></div></li>
+    <li><div><span class="t">Rendimiento esperado</span><span class="d">7 dimensiones calificadas 1–10 con justificación</span></div></li>
+    <li><div><span class="t">Propuesta de arquitectura</span><span class="d">Fusionar, eliminar, dividir, convertir en atributo o mantener</span></div></li>
+    <li><div><span class="t">Diagramas de funcionamiento</span><span class="d">Flujo de decisión de FIN y arquitectura de dependencias/conflictos/precedencia</span></div></li>
+    <li><div><span class="t">Matriz de interacción</span><span class="d">Las 41 pautas en una sola tabla — sin códigos</span></div></li>
+    <li><div><span class="t">Informe ejecutivo</span><span class="d">Fortalezas, debilidades, riesgos, oportunidades y nivel de optimización 0–100%</span></div></li>
+  </ul>
+  <div class="footnote-box">
+    <b>Nota metodológica:</b> este informe reutiliza la evidencia real generada ejecutando directamente las herramientas del MCP FIN Architect (<code>audit_guideline</code>, <code>score_guideline</code>, <code>classify_guideline</code>, <code>optimize_guideline</code>, <code>detect_conflicts</code>, <code>extract_guidelines</code>, <code>generate_guideline</code>, <code>simulate_fin</code>, más el cálculo directo de similitud de Jaccard y de cobertura temática del Decision Engine) — la misma documentada en <code>reports/auditoria_arquitectura_pautas_fin_julio_2026.md</code>. Se reformateó exclusivamente para eliminar todo identificador técnico y presentar cada hallazgo usando únicamente el nombre visible de la pauta.
+  </div>
+</div>
+
+<!-- ============================================================ FICHAS ============================================================ -->
+<div class="section pb">
+  <div class="sec-kicker">Fichas de Redundancia</div>
+  <div class="sec-title">Pautas redundantes — ficha detallada</div>
+  <p>13 pautas con evidencia de redundancia real (calculada con <code>decision_engine.jaccard()</code> y contrastada contra <code>detect_conflicts</code>), documentadas en el formato solicitado.</p>
+
+  <div class="pauta-card">
+  <div class="pauta-head"><h4>Claridad progresiva</h4></div>
+  <div class="pauta-body">
+    <div class="pf-row"><div class="k">Estado</div><div class="v"><span class="badge badge-activa">Activa</span></div></div>
+<div class="pf-row"><div class="k">Categoría</div><div class="v">Comunicación y Tono</div></div>
+<div class="pf-row"><div class="k">Nivel de redundancia</div><div class="v"><span class="badge badge-media">Medio</span> <span style="color:var(--muted);font-size:9.3px;">(similitud léxica 0.30 vía decision_engine.jaccard() — el mismo algoritmo interno de detect_conflicts)</span></div></div>
+<div class="pf-row"><div class="k">Pautas relacionadas</div><div class="v">Claridad (variante)</div></div>
+<div class="pf-row"><div class="k">Problema detectado</div><div class="v">Ambas pautas persiguen el mismo objetivo — estructurar la respuesta con claridad y sin ambigüedad — con redacciones distintas pero sin ninguna diferencia de uso identificable en la evidencia de conversaciones reales disponible.</div></div>
+<div class="pf-row"><div class="k">Impacto sobre FIN</div><div class="v">Dos reglas activas para el mismo comportamiento aumentan el espacio de contexto que el LLM debe reconciliar en cada turno sin aportar cobertura adicional; en el mejor caso es redundancia neutra, en el peor genera variaciones de redacción que el modelo puede interpretar como matices reales donde no los hay.</div></div>
+<div class="pf-row"><div class="k">Oportunidad de mejora</div><div class="v">Consolidar en una sola instrucción de claridad progresiva que cubra ambos matices de redacción detectados.</div></div>
+<div class="pf-row"><div class="k">Propuesta de mejora</div><div class="v"><i>&ldquo;FIN debe estructurar toda respuesta en pasos claros y progresivos, evitando ambigüedad en las instrucciones entregadas al usuario, de forma que cada paso sea comprensible sin necesitar el paso siguiente.&rdquo;</i></div></div>
+<div class="pf-row"><div class="k">Justificación técnica</div><div class="v">El párrafo propuesto conserva el 100% del objetivo funcional de ambas pautas (progresión + ausencia de ambigüedad) en una sola unidad de instrucción.</div></div>
+<div class="pf-row"><div class="k">Recomendación</div><div class="v"><span class="badge badge-media">Fusionar</span></div></div>
+  </div>
+</div>
+<div class="pauta-card">
+  <div class="pauta-head"><h4>Diagnóstico previo</h4></div>
+  <div class="pauta-body">
+    <div class="pf-row"><div class="k">Estado</div><div class="v"><span class="badge badge-activa">Activa</span></div></div>
+<div class="pf-row"><div class="k">Categoría</div><div class="v">Diagnóstico y Contexto</div></div>
+<div class="pf-row"><div class="k">Nivel de redundancia</div><div class="v"><span class="badge badge-media">Medio</span> <span style="color:var(--muted);font-size:9.3px;">(jaccard 0.28)</span></div></div>
+<div class="pf-row"><div class="k">Pautas relacionadas</div><div class="v">Diagnóstico</div></div>
+<div class="pf-row"><div class="k">Problema detectado</div><div class="v">Ambas exigen diagnosticar el problema antes de responder; la evidencia de producción registra la misma tasa de falla para las dos, sin que exista un escenario donde una aplique y la otra no.</div></div>
+<div class="pf-row"><div class="k">Impacto sobre FIN</div><div class="v">Mantener dos reglas de diagnóstico obliga al modelo a decidir cuál invocar sin un criterio de diferenciación real, diluyendo la prioridad del diagnóstico — precisamente la categoría con mayor tasa de falla documentada.</div></div>
+<div class="pf-row"><div class="k">Oportunidad de mejora</div><div class="v">Unificar en una sola pauta de &quot;diagnóstico obligatorio&quot; con una condición de bifurcación incorporada.</div></div>
+<div class="pf-row"><div class="k">Propuesta de mejora</div><div class="v"><i>&ldquo;Antes de proponer cualquier solución o artículo, FIN debe diagnosticar la causa raíz del problema reportado, formulando la pregunta de bifurcación necesaria cuando la intención del usuario no sea inequívoca.&rdquo;</i></div></div>
+<div class="pf-row"><div class="k">Justificación técnica</div><div class="v">Convierte dos reglas parcialmente solapadas en una sola con mayor peso relativo dentro del conjunto de pautas.</div></div>
+<div class="pf-row"><div class="k">Recomendación</div><div class="v"><span class="badge badge-media">Fusionar</span></div></div>
+  </div>
+</div>
+<div class="pauta-card">
+  <div class="pauta-head"><h4>Optimización de preguntas</h4></div>
+  <div class="pauta-body">
+    <div class="pf-row"><div class="k">Estado</div><div class="v"><span class="badge badge-activa">Activa</span></div></div>
+<div class="pf-row"><div class="k">Categoría</div><div class="v">Diagnóstico y Contexto</div></div>
+<div class="pf-row"><div class="k">Nivel de redundancia</div><div class="v"><span class="badge badge-alta">Alto</span> <span style="color:var(--muted);font-size:9.3px;">(jaccard 0.38 — la redundancia léxica más alta del set activo fuera del grupo Contexto FE)</span></div></div>
+<div class="pf-row"><div class="k">Pautas relacionadas</div><div class="v">Preguntas inteligentes</div></div>
+<div class="pf-row"><div class="k">Problema detectado</div><div class="v">Ambas instruyen minimizar preguntas redundantes con información que el usuario ya entregó; no hay evidencia de que sirvan a escenarios distintos.</div></div>
+<div class="pf-row"><div class="k">Impacto sobre FIN</div><div class="v">Es la redundancia con mayor confirmación cuantitativa del set activo — dos reglas casi idénticas incrementan el volumen de instrucciones que el modelo debe sostener en contexto para un único comportamiento.</div></div>
+<div class="pf-row"><div class="k">Oportunidad de mejora</div><div class="v">Fusionar en una sola instrucción de eficiencia en preguntas diagnósticas.</div></div>
+<div class="pf-row"><div class="k">Propuesta de mejora</div><div class="v"><i>&ldquo;FIN debe formular únicamente las preguntas diagnósticas estrictamente necesarias, evitando repetir preguntas sobre información que el usuario ya proporcionó en la conversación.&rdquo;</i></div></div>
+<div class="pf-row"><div class="k">Justificación técnica</div><div class="v">Elimina la duplicidad de mayor magnitud léxica detectada sin perder cobertura, ya que ambas instrucciones originales quedan íntegramente representadas.</div></div>
+<div class="pf-row"><div class="k">Recomendación</div><div class="v"><span class="badge badge-media">Fusionar</span></div></div>
+  </div>
+</div>
+<div class="pauta-card">
+  <div class="pauta-head"><h4>Ajuste dinámico</h4></div>
+  <div class="pauta-body">
+    <div class="pf-row"><div class="k">Estado</div><div class="v"><span class="badge badge-activa">Activa</span></div></div>
+<div class="pf-row"><div class="k">Categoría</div><div class="v">Diagnóstico y Contexto</div></div>
+<div class="pf-row"><div class="k">Nivel de redundancia</div><div class="v"><span class="badge badge-alta">Alto</span> <span style="color:var(--muted);font-size:9.3px;">(jaccard 0.36)</span></div></div>
+<div class="pf-row"><div class="k">Pautas relacionadas</div><div class="v">Razonamiento adaptativo</div></div>
+<div class="pf-row"><div class="k">Problema detectado</div><div class="v">Ambas cubren &quot;adaptar la respuesta según los turnos previos&quot;; además, cada una tiene evidencia de uso mínima en producción, insuficiente para justificar su existencia por separado.</div></div>
+<div class="pf-row"><div class="k">Impacto sobre FIN</div><div class="v">Dos reglas de adaptación con evidencia mínima y función solapada añaden ruido al conjunto sin beneficio de cobertura demostrado.</div></div>
+<div class="pf-row"><div class="k">Oportunidad de mejora</div><div class="v">Consolidar en una sola pauta de adaptación conversacional y monitorear su desempeño antes de volver a dividirla si aparece evidencia de escenarios distintos.</div></div>
+<div class="pf-row"><div class="k">Propuesta de mejora</div><div class="v"><i>&ldquo;FIN debe ajustar su razonamiento y la resolución propuesta de acuerdo con las respuestas y la retroalimentación del usuario en turnos previos de la misma conversación.&rdquo;</i></div></div>
+<div class="pf-row"><div class="k">Justificación técnica</div><div class="v">Con ambas por separado en un rango de evidencia mínima, la fusión no reduce cobertura observable y sí reduce el número de reglas que compiten por la misma función.</div></div>
+<div class="pf-row"><div class="k">Recomendación</div><div class="v"><span class="badge badge-media">Fusionar</span></div></div>
+  </div>
+</div>
+<div class="pauta-card">
+  <div class="pauta-head"><h4>Prioridad de resolución</h4></div>
+  <div class="pauta-body">
+    <div class="pf-row"><div class="k">Estado</div><div class="v"><span class="badge badge-activa">Activa</span></div></div>
+<div class="pf-row"><div class="k">Categoría</div><div class="v">Escalamiento</div></div>
+<div class="pf-row"><div class="k">Nivel de redundancia</div><div class="v"><span class="badge badge-alta">Alto</span> <span style="color:var(--muted);font-size:9.3px;">(jaccard 0.36 con Resolución progresiva)</span></div></div>
+<div class="pf-row"><div class="k">Pautas relacionadas</div><div class="v">Resolución progresiva</div></div>
+<div class="pf-row"><div class="k">Problema detectado</div><div class="v">Ambas indican &quot;intentar resolver en pasos incrementales antes de escalar&quot;; además, ambas aparecen simultáneamente en el mismo conflicto detectado contra Escalamiento humano.</div></div>
+<div class="pf-row"><div class="k">Impacto sobre FIN</div><div class="v">Al competir dos pautas casi idénticas contra la misma condición de escalamiento, se duplica la superficie de ambigüedad de precedencia que el modelo debe resolver.</div></div>
+<div class="pf-row"><div class="k">Oportunidad de mejora</div><div class="v">Fusionar en una sola pauta de resolución incremental antes de escalar, simplificando también la resolución del conflicto con Escalamiento humano.</div></div>
+<div class="pf-row"><div class="k">Propuesta de mejora</div><div class="v"><i>&ldquo;Antes de escalar, FIN debe intentar resolver el caso en pasos incrementales de menor a mayor complejidad, salvo que el usuario solicite explícitamente hablar con un agente humano.&rdquo;</i></div></div>
+<div class="pf-row"><div class="k">Justificación técnica</div><div class="v">Reduce de tres a dos el número de reglas involucradas en el conflicto de escalamiento más severo del sistema.</div></div>
+<div class="pf-row"><div class="k">Recomendación</div><div class="v"><span class="badge badge-media">Fusionar</span></div></div>
+  </div>
+</div>
+<div class="pauta-card crit">
+  <div class="pauta-head"><h4>Escalamiento humano</h4></div>
+  <div class="pauta-body">
+    <div class="pf-row"><div class="k">Estado</div><div class="v"><span class="badge badge-activa">Activa</span></div></div>
+<div class="pf-row"><div class="k">Categoría</div><div class="v">Escalamiento</div></div>
+<div class="pf-row"><div class="k">Nivel de redundancia</div><div class="v"><span class="badge badge-alta">Alto</span> <span style="color:var(--muted);font-size:9.3px;">(jaccard 0.41 — el par más alto de todo el conjunto activo)</span></div></div>
+<div class="pf-row"><div class="k">Pautas relacionadas</div><div class="v">Prioridad de resolución</div></div>
+<div class="pf-row"><div class="k">Problema detectado</div><div class="v">Además de la redundancia léxica, esta combinación está marcada activamente como conflicto (severidad media dentro de Escalamiento): Escalamiento humano ordena escalar sin condición explícita reconocible, mientras Prioridad de resolución indica intentar resolver antes de escalar.</div></div>
+<div class="pf-row"><div class="k">Impacto sobre FIN</div><div class="v">Es el hallazgo de mayor severidad de toda la auditoría: coincide con el patrón de fallo de producción de mayor gravedad (demora en escalar pese a solicitud explícita repetida, con amenaza de cancelación documentada en un caso real). No es solo un problema de redacción — es un riesgo operativo activo.</div></div>
+<div class="pf-row"><div class="k">Oportunidad de mejora</div><div class="v">No basta con fusionar; se requiere reescribir con una condición explícita y documentar su precedencia frente a la pauta de resolución incremental resultante de la fusión anterior.</div></div>
+<div class="pf-row"><div class="k">Propuesta de mejora</div><div class="v"><i>&ldquo;FIN debe escalar a un agente humano de inmediato cuando el usuario lo solicite por segunda vez de forma explícita, sin formular preguntas adicionales previas. Fuera de ese caso, debe agotar un intento de resolución incremental antes de escalar.&rdquo;</i></div></div>
+<div class="pf-row"><div class="k">Justificación técnica</div><div class="v">Introduce una condición verificable (segunda solicitud explícita), eliminando el patrón &quot;siempre/debe escalar&quot; sin condición marcado como riesgo alto, y fija el orden de precedencia frente a la resolución incremental.</div></div>
+<div class="pf-row"><div class="k">Recomendación</div><div class="v"><span class="badge badge-alta">Reemplazar</span></div></div>
+  </div>
+</div>
+<div class="pauta-card">
+  <div class="pauta-head"><h4>Contexto FE</h4></div>
+  <div class="pauta-body">
+    <div class="pf-row"><div class="k">Estado</div><div class="v"><span class="badge badge-activa">Activa</span></div></div>
+<div class="pf-row"><div class="k">Categoría</div><div class="v">Diagnóstico y Contexto</div></div>
+<div class="pf-row"><div class="k">Nivel de redundancia</div><div class="v"><span class="badge badge-alta">Alto</span> <span style="color:var(--muted);font-size:9.3px;">(jaccard 0.42 con Contexto documentos FE)</span></div></div>
+<div class="pf-row"><div class="k">Pautas relacionadas</div><div class="v">Contexto documentos FE</div></div>
+<div class="pf-row"><div class="k">Problema detectado</div><div class="v">Contexto documentos FE es un caso particular de Contexto FE (cupo de documentos dentro del dominio de facturación electrónica) — no es una redundancia por duplicación accidental, sino una relación jerárquica general/específico modelada como dos pautas de comportamiento independientes.</div></div>
+<div class="pf-row"><div class="k">Impacto sobre FIN</div><div class="v">Modelar una relación general/específico como dos pautas separadas obliga al LLM a razonar sobre cuál aplica primero en vez de simplemente consultar un dato ya resuelto.</div></div>
+<div class="pf-row"><div class="k">Oportunidad de mejora</div><div class="v">Convertir ambas en un atributo de producto/contexto que las pautas de diagnóstico y resolución puedan consultar directamente.</div></div>
+<div class="pf-row"><div class="k">Propuesta de mejora</div><div class="v"><i>&ldquo;(mejora estructural, no de redacción) Definir un atributo de contexto &quot;producto de facturación electrónica detectado&quot; con un sub-valor de &quot;cupo de documentos&quot;, consultado por Obtención de contexto y Uso de Base de Conocimiento.&rdquo;</i></div></div>
+<div class="pf-row"><div class="k">Justificación técnica</div><div class="v">Elimina la ambigüedad de que dos pautas jerárquicamente relacionadas compitan como reglas de igual nivel; coherente con la práctica ya visible en producción de sugerir atributos en vez de nuevas pautas.</div></div>
+<div class="pf-row"><div class="k">Recomendación</div><div class="v"><span class="badge badge-buena">Convertir en atributo</span></div></div>
+  </div>
+</div>
+<div class="pauta-card">
+  <div class="pauta-head"><h4>Personalidad (legado)</h4></div>
+  <div class="pauta-body">
+    <div class="pf-row"><div class="k">Estado</div><div class="v"><span class="badge badge-inactiva">Inactiva</span></div></div>
+<div class="pf-row"><div class="k">Categoría</div><div class="v">Legado</div></div>
+<div class="pf-row"><div class="k">Nivel de redundancia</div><div class="v"><span class="badge badge-media">Medio</span> <span style="color:var(--muted);font-size:9.3px;">(jaccard 0.31 con Personalidad)</span></div></div>
+<div class="pf-row"><div class="k">Pautas relacionadas</div><div class="v">Personalidad</div></div>
+<div class="pf-row"><div class="k">Problema detectado</div><div class="v">Cubre exactamente el mismo objetivo que la pauta activa &quot;Personalidad&quot; y solo tiene evidencia de uso en la conversación más antigua disponible.</div></div>
+<div class="pf-row"><div class="k">Impacto sobre FIN</div><div class="v">Si sigue configurada activamente junto con su sucesora, cada turno se evalúa contra dos instrucciones idénticas en función, consumiendo contexto sin beneficio.</div></div>
+<div class="pf-row"><div class="k">Oportunidad de mejora</div><div class="v">Confirmar con el equipo si sigue activa en producción y, si es así, retirarla formalmente.</div></div>
+<div class="pf-row"><div class="k">Propuesta de mejora</div><div class="v"><i>&ldquo;(no aplica reescritura — la acción es retiro, ya que la sucesora ya cubre el mismo comportamiento)&rdquo;</i></div></div>
+<div class="pf-row"><div class="k">Justificación técnica</div><div class="v">Se confirmó 0 conflictos entre esta pauta y su sucesora — la relación es de redundancia pura, por lo que retirarla no elimina ninguna regla de negocio única.</div></div>
+<div class="pf-row"><div class="k">Recomendación</div><div class="v"><span class="badge badge-obsoleta">Eliminar</span></div></div>
+  </div>
+</div>
+<div class="pauta-card">
+  <div class="pauta-head"><h4>Contexto (legado)</h4></div>
+  <div class="pauta-body">
+    <div class="pf-row"><div class="k">Estado</div><div class="v"><span class="badge badge-inactiva">Inactiva</span></div></div>
+<div class="pf-row"><div class="k">Categoría</div><div class="v">Legado</div></div>
+<div class="pf-row"><div class="k">Nivel de redundancia</div><div class="v"><span class="badge badge-alta">Alto</span> <span style="color:var(--muted);font-size:9.3px;">(jaccard 0.45 — el valor más alto de toda la auditoría)</span></div></div>
+<div class="pf-row"><div class="k">Pautas relacionadas</div><div class="v">Obtención de contexto, Activación de contexto crítico, Contexto FE, Contexto documentos FE</div></div>
+<div class="pf-row"><div class="k">Problema detectado</div><div class="v">Su función genérica (&quot;activar el contexto de la conversación antes de responder&quot;) se dividió con el tiempo en cuatro pautas activas más específicas — no tiene una única sucesora, sino que su función quedó repartida.</div></div>
+<div class="pf-row"><div class="k">Impacto sobre FIN</div><div class="v">Es el caso de mayor redundancia estructural de todo el sistema; si permanece activa, compite de forma difusa contra cuatro reglas más específicas y modernas.</div></div>
+<div class="pf-row"><div class="k">Oportunidad de mejora</div><div class="v">Retirar formalmente una vez confirmado que las cuatro pautas específicas cubren su función.</div></div>
+<div class="pf-row"><div class="k">Propuesta de mejora</div><div class="v"><i>&ldquo;(no aplica — retiro, no reescritura)&rdquo;</i></div></div>
+<div class="pf-row"><div class="k">Justificación técnica</div><div class="v">El valor de similitud más alto de toda la auditoría y la ausencia de conflicto frente a sus sucesoras confirman redundancia total, no una regla con matiz propio.</div></div>
+<div class="pf-row"><div class="k">Recomendación</div><div class="v"><span class="badge badge-obsoleta">Eliminar</span></div></div>
+  </div>
+</div>
+<div class="pauta-card">
+  <div class="pauta-head"><h4>Calidad de respuestas (legado)</h4></div>
+  <div class="pauta-body">
+    <div class="pf-row"><div class="k">Estado</div><div class="v"><span class="badge badge-inactiva">Inactiva</span></div></div>
+<div class="pf-row"><div class="k">Categoría</div><div class="v">Legado</div></div>
+<div class="pf-row"><div class="k">Nivel de redundancia</div><div class="v"><span class="badge badge-media">Medio</span> <span style="color:var(--muted);font-size:9.3px;">(jaccard 0.32 con Ruido (legado); función dividida en dos pautas activas)</span></div></div>
+<div class="pf-row"><div class="k">Pautas relacionadas</div><div class="v">Precisión comunicativa, Claridad progresiva</div></div>
+<div class="pf-row"><div class="k">Problema detectado</div><div class="v">Su función genérica (&quot;respuestas de calidad, precisas y claras&quot;) se dividió orgánicamente en dos pautas activas especializadas.</div></div>
+<div class="pf-row"><div class="k">Impacto sobre FIN</div><div class="v">Mantenerla activa junto a sus dos sucesoras triplicaría, sin necesidad, la cantidad de instrucciones relacionadas con calidad de respuesta.</div></div>
+<div class="pf-row"><div class="k">Oportunidad de mejora</div><div class="v">Confirmar y formalizar en la documentación que esta división ya ocurrió, retirando la pauta legado.</div></div>
+<div class="pf-row"><div class="k">Propuesta de mejora</div><div class="v"><i>&ldquo;(no aplica — retiro)&rdquo;</i></div></div>
+<div class="pf-row"><div class="k">Justificación técnica</div><div class="v">La división coincide con la evidencia cronológica (solo aparece en la conversación más antigua) y con el vocabulario compartido con otra pauta legado de la misma generación.</div></div>
+<div class="pf-row"><div class="k">Recomendación</div><div class="v"><span class="badge badge-obsoleta">Eliminar</span></div></div>
+  </div>
+</div>
+<div class="pauta-card">
+  <div class="pauta-head"><h4>Ruido (legado)</h4></div>
+  <div class="pauta-body">
+    <div class="pf-row"><div class="k">Estado</div><div class="v"><span class="badge badge-inactiva">Inactiva</span></div></div>
+<div class="pf-row"><div class="k">Categoría</div><div class="v">Legado</div></div>
+<div class="pf-row"><div class="k">Nivel de redundancia</div><div class="v"><span class="badge badge-media">Medio</span> <span style="color:var(--muted);font-size:9.3px;">(jaccard 0.32 con Calidad de respuestas (legado))</span></div></div>
+<div class="pf-row"><div class="k">Pautas relacionadas</div><div class="v">Eliminación de ruido, Reducción de ruido</div></div>
+<div class="pf-row"><div class="k">Problema detectado</div><div class="v">Cubre el mismo objetivo genérico que las dos pautas activas de reducción de ruido comunicacional, sin evidencia de uso posterior a la conversación más antigua.</div></div>
+<div class="pf-row"><div class="k">Impacto sobre FIN</div><div class="v">Redundancia pura frente a dos pautas activas que ya tienen 0% de fallas documentadas.</div></div>
+<div class="pf-row"><div class="k">Oportunidad de mejora</div><div class="v">Retirar tras confirmación operativa.</div></div>
+<div class="pf-row"><div class="k">Propuesta de mejora</div><div class="v"><i>&ldquo;(no aplica — retiro)&rdquo;</i></div></div>
+<div class="pf-row"><div class="k">Justificación técnica</div><div class="v">Coincide con el mismo patrón cronológico y de vocabulario compartido que el resto del grupo legado.</div></div>
+<div class="pf-row"><div class="k">Recomendación</div><div class="v"><span class="badge badge-obsoleta">Eliminar</span></div></div>
+  </div>
+</div>
+<div class="pauta-card">
+  <div class="pauta-head"><h4>Prevención de frustración (legado)</h4></div>
+  <div class="pauta-body">
+    <div class="pf-row"><div class="k">Estado</div><div class="v"><span class="badge badge-inactiva">Inactiva</span></div></div>
+<div class="pf-row"><div class="k">Categoría</div><div class="v">Legado</div></div>
+<div class="pf-row"><div class="k">Nivel de redundancia</div><div class="v"><span class="badge badge-media">Medio</span> <span style="color:var(--muted);font-size:9.3px;">(jaccard 0.24; función real coincide con la pauta activa homónima)</span></div></div>
+<div class="pf-row"><div class="k">Pautas relacionadas</div><div class="v">Prevención de frustración</div></div>
+<div class="pf-row"><div class="k">Problema detectado</div><div class="v">Misma función que su sucesora activa (&quot;prevenir/mitigar la frustración del cliente&quot;), sin evidencia de uso posterior a la conversación más antigua.</div></div>
+<div class="pf-row"><div class="k">Impacto sobre FIN</div><div class="v">Redundancia pura frente a una pauta activa con score sólido y evidencia de churn asociada.</div></div>
+<div class="pf-row"><div class="k">Oportunidad de mejora</div><div class="v">Retirar tras confirmación operativa.</div></div>
+<div class="pf-row"><div class="k">Propuesta de mejora</div><div class="v"><i>&ldquo;(no aplica — retiro)&rdquo;</i></div></div>
+<div class="pf-row"><div class="k">Justificación técnica</div><div class="v">No se encontró contradicción entre esta pauta y su sucesora — confirma redundancia pura, no una regla con condición propia que deba preservarse.</div></div>
+<div class="pf-row"><div class="k">Recomendación</div><div class="v"><span class="badge badge-obsoleta">Eliminar</span></div></div>
+  </div>
+</div>
+<div class="pauta-card">
+  <div class="pauta-head"><h4>Prompt base</h4></div>
+  <div class="pauta-body">
+    <div class="pf-row"><div class="k">Estado</div><div class="v"><span class="badge badge-inactiva">Inactiva</span></div></div>
+<div class="pf-row"><div class="k">Categoría</div><div class="v">Legado</div></div>
+<div class="pf-row"><div class="k">Nivel de redundancia</div><div class="v"><span class="badge badge-media">Medio</span> <span style="color:var(--muted);font-size:9.3px;">(jaccard 0.27 con Personalidad (legado); sin sucesora directa identificable)</span></div></div>
+<div class="pf-row"><div class="k">Pautas relacionadas</div><div class="v">Ninguna sucesora directa — su función quedó absorbida por el comportamiento base del sistema</div></div>
+<div class="pf-row"><div class="k">Problema detectado</div><div class="v">Es una instrucción genérica de &quot;seguir el prompt base de comportamiento&quot; sin una condición específica; solo tiene evidencia en la conversación más antigua.</div></div>
+<div class="pf-row"><div class="k">Impacto sobre FIN</div><div class="v">Al no tener función diferenciable de las demás pautas ni del comportamiento base del sistema, su sola presencia no aporta señal.</div></div>
+<div class="pf-row"><div class="k">Oportunidad de mejora</div><div class="v">Retirar, ya que no hay evidencia de una función que deba preservarse en otra pauta.</div></div>
+<div class="pf-row"><div class="k">Propuesta de mejora</div><div class="v"><i>&ldquo;(no aplica — retiro)&rdquo;</i></div></div>
+<div class="pf-row"><div class="k">Justificación técnica</div><div class="v">Es la única pauta legado sin una sucesora identificable con similitud alta — su ausencia de continuidad respalda que fue absorbida por el comportamiento general del sistema.</div></div>
+<div class="pf-row"><div class="k">Recomendación</div><div class="v"><span class="badge badge-obsoleta">Eliminar</span></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ============================================================ INVENTARIO ============================================================ -->
+<div class="section pb">
+  <div class="sec-kicker">Análisis General</div>
+  <div class="sec-title">Inventario de pautas</div>
+  <p>Total: <b>41 pautas</b> — <b>35 Activas</b> + <b>6 Inactivas/Obsoletas (Legado)</b>. Score promedio (<code>score_guideline</code>): <b>85.0/100</b> (Activas: 85.5 · Legado: 82.0). Riesgo: BAJO en 21, MEDIO en 20, ALTO en 0.</p>
+
+  <div class="sub">Comunicación y Tono</div>
+<div class="table-scroll"><table>
+<tr><th>Pauta</th><th>Estado</th><th>Score</th><th>Riesgo</th><th>Prioridad</th><th>Impacto</th></tr>
+<tr><td>Personalidad</td><td><span class="badge badge-activa">Activa</span></td><td class="score">76</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-alta">URGENTE</span></td><td>Alto</td></tr>
+<tr><td>Detección emocional</td><td><span class="badge badge-activa">Activa</span></td><td class="score">91</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Alto</td></tr>
+<tr><td>Eliminación de ruido</td><td><span class="badge badge-activa">Activa</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-baja">NORMAL</span></td><td>Medio</td></tr>
+<tr><td>Claridad progresiva</td><td><span class="badge badge-activa">Activa</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Alto</td></tr>
+<tr><td>Continuidad de la respuesta</td><td><span class="badge badge-activa">Activa</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-baja">NORMAL</span></td><td>Alto</td></tr>
+<tr><td>Adaptación comunicativa</td><td><span class="badge badge-activa">Activa</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Medio</td></tr>
+<tr><td>Precisión comunicativa</td><td><span class="badge badge-activa">Activa</span></td><td class="score">88</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-baja">NORMAL</span></td><td>Alto</td></tr>
+<tr><td>Reducción de ruido</td><td><span class="badge badge-activa">Activa</span></td><td class="score">85</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Medio</td></tr>
+<tr><td>Resumen</td><td><span class="badge badge-activa">Activa</span></td><td class="score">88</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Medio</td></tr>
+<tr><td>Prevención de frustración</td><td><span class="badge badge-activa">Activa</span></td><td class="score">85</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Alto (churn)</td></tr>
+<tr><td>Aclara error</td><td><span class="badge badge-activa">Activa</span></td><td class="score">90</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Bajo</td></tr>
+<tr><td>Claridad (variante)</td><td><span class="badge badge-activa">Activa</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Medio</td></tr>
+</table></div>
+<div class="sub">Diagnóstico y Contexto</div>
+<div class="table-scroll"><table>
+<tr><th>Pauta</th><th>Estado</th><th>Score</th><th>Riesgo</th><th>Prioridad</th><th>Impacto</th></tr>
+<tr><td>Obtención de contexto</td><td><span class="badge badge-activa">Activa</span></td><td class="score">85</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Alto</td></tr>
+<tr><td>Diagnóstico previo</td><td><span class="badge badge-activa">Activa</span></td><td class="score">91</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-baja">NORMAL</span></td><td>Alto</td></tr>
+<tr><td>Diagnóstico</td><td><span class="badge badge-activa">Activa</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-baja">NORMAL</span></td><td>Medio</td></tr>
+<tr><td>Activación de contexto crítico</td><td><span class="badge badge-activa">Activa</span></td><td class="score">85</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-buena">MEDIA</span></td><td>Medio</td></tr>
+<tr><td>Optimización de preguntas</td><td><span class="badge badge-activa">Activa</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Medio</td></tr>
+<tr><td>Diagnóstico saludo</td><td><span class="badge badge-activa">Activa</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Bajo</td></tr>
+<tr><td>Ajuste dinámico</td><td><span class="badge badge-activa">Activa</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Medio</td></tr>
+<tr><td>Novedad de sincronización</td><td><span class="badge badge-activa">Activa</span></td><td class="score">85</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Alto</td></tr>
+<tr><td>Contexto FE</td><td><span class="badge badge-activa">Activa</span></td><td class="score">96</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Medio</td></tr>
+<tr><td>Contexto documentos FE</td><td><span class="badge badge-activa">Activa</span></td><td class="score">90</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Bajo</td></tr>
+<tr><td>Preguntas inteligentes</td><td><span class="badge badge-activa">Activa</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Bajo</td></tr>
+<tr><td>Razonamiento adaptativo</td><td><span class="badge badge-activa">Activa</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Bajo</td></tr>
+</table></div>
+<div class="sub">Escalamiento</div>
+<div class="table-scroll"><table>
+<tr><th>Pauta</th><th>Estado</th><th>Score</th><th>Riesgo</th><th>Prioridad</th><th>Impacto</th></tr>
+<tr><td>Escalamiento humano</td><td><span class="badge badge-activa">Activa</span></td><td class="score">79</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-alta">URGENTE</span></td><td>Crítico</td></tr>
+<tr><td>Escalamiento por persistencia</td><td><span class="badge badge-activa">Activa</span></td><td class="score">91</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-alta">URGENTE</span></td><td>Alto</td></tr>
+<tr><td>Escalamiento fallido</td><td><span class="badge badge-activa">Activa</span></td><td class="score">91</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-alta">URGENTE</span></td><td>Medio</td></tr>
+<tr><td>Priorización de impacto operativo</td><td><span class="badge badge-activa">Activa</span></td><td class="score">91</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-alta">URGENTE</span></td><td>Medio</td></tr>
+<tr><td>Escalamiento tras validación de intentos</td><td><span class="badge badge-activa">Activa</span></td><td class="score">85</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-alta">URGENTE</span></td><td>Bajo</td></tr>
+<tr><td>Prioridad de resolución</td><td><span class="badge badge-activa">Activa</span></td><td class="score">85</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-alta">URGENTE</span></td><td>Medio</td></tr>
+</table></div>
+<div class="sub">Resolución y Conocimiento</div>
+<div class="table-scroll"><table>
+<tr><th>Pauta</th><th>Estado</th><th>Score</th><th>Riesgo</th><th>Prioridad</th><th>Impacto</th></tr>
+<tr><td>Contención de espera</td><td><span class="badge badge-activa">Activa</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-baja">NORMAL</span></td><td>Alto (churn)</td></tr>
+<tr><td>Uso de Base de Conocimiento</td><td><span class="badge badge-activa">Activa</span></td><td class="score">91</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Alto</td></tr>
+<tr><td>Resolución progresiva</td><td><span class="badge badge-activa">Activa</span></td><td class="score">85</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-alta">URGENTE</span></td><td>Medio</td></tr>
+<tr><td>Resolución autónoma</td><td><span class="badge badge-activa">Activa</span></td><td class="score">94</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-alta">URGENTE</span></td><td>Bajo</td></tr>
+<tr><td>Restricción de información sobre Loggro Pymes</td><td><span class="badge badge-activa">Activa</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-baja">NORMAL</span></td><td>Medio</td></tr>
+</table></div>
+<div class="sub">Legado</div>
+<div class="table-scroll"><table>
+<tr><th>Pauta</th><th>Estado</th><th>Score</th><th>Riesgo</th><th>Prioridad</th><th>Impacto</th></tr>
+<tr><td>Prompt base</td><td><span class="badge badge-inactiva">Inactiva</span></td><td class="score">79</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Bajo (mantenimiento)</td></tr>
+<tr><td>Personalidad (legado)</td><td><span class="badge badge-inactiva">Inactiva</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Bajo (mantenimiento)</td></tr>
+<tr><td>Contexto (legado)</td><td><span class="badge badge-inactiva">Inactiva</span></td><td class="score">88</td><td><span class="badge badge-baja">BAJO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Bajo (mantenimiento)</td></tr>
+<tr><td>Calidad de respuestas (legado)</td><td><span class="badge badge-inactiva">Inactiva</span></td><td class="score">79</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Bajo (mantenimiento)</td></tr>
+<tr><td>Ruido (legado)</td><td><span class="badge badge-inactiva">Inactiva</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-media">ALTA</span></td><td>Bajo (mantenimiento)</td></tr>
+<tr><td>Prevención de frustración (legado)</td><td><span class="badge badge-inactiva">Inactiva</span></td><td class="score">82</td><td><span class="badge badge-media">MEDIO</span></td><td><span class="badge badge-buena">MEDIA</span></td><td>Bajo (mantenimiento)</td></tr>
+</table></div>
+</div>
+
+<!-- ============================================================ REDUNDANCIAS ============================================================ -->
+<div class="section pb">
+  <div class="sec-title">Redundancias</div>
+
+  <p><code>detect_conflicts</code> solo marca "duplicado" con similitud ≥ 0.80 — ejecutado sobre las 35 pautas activas, <b>ningún par alcanzó ese umbral</b>. Por eso se calculó la similitud de Jaccard directamente sobre las 820 combinaciones posibles entre las 41 pautas, agrupando el resultado en cuatro grupos:</p>
+
+  <div class="sub2">Grupo 1 — candidatas a fusión directa (mismo objetivo, sin diferenciación de uso)</div>
+  <div class="pill-list">
+    <span class="pill">Claridad progresiva ↔ Claridad (variante)</span>
+    <span class="pill">Diagnóstico previo ↔ Diagnóstico</span>
+    <span class="pill">Optimización de preguntas ↔ Preguntas inteligentes</span>
+    <span class="pill">Ajuste dinámico ↔ Razonamiento adaptativo</span>
+    <span class="pill">Prioridad de resolución ↔ Resolución progresiva</span>
+  </div>
+
+  <div class="sub2">Grupo 2 — redundancia con conflicto simultáneo (requiere reescritura, no solo fusión)</div>
+  <div class="pill-list"><span class="pill miss">Escalamiento humano ↔ Prioridad de resolución</span></div>
+
+  <div class="sub2">Grupo 3 — relación jerárquica general/específico (candidatas a atributo)</div>
+  <div class="pill-list"><span class="pill">Contexto FE ↔ Contexto documentos FE</span></div>
+
+  <div class="sub2">Grupo 4 — legado redundante con sucesora activa (candidatas a retiro)</div>
+  <div class="pill-list">
+    <span class="pill">Personalidad (legado) → Personalidad</span>
+    <span class="pill">Contexto (legado) → 4 pautas activas</span>
+    <span class="pill">Calidad de respuestas (legado) → Precisión comunicativa + Claridad progresiva</span>
+    <span class="pill">Ruido (legado) → Eliminación de ruido + Reducción de ruido</span>
+    <span class="pill">Prevención de frustración (legado) → Prevención de frustración</span>
+    <span class="pill">Prompt base → sin sucesora directa</span>
+  </div>
+
+  <div class="callout warn"><b>Advertencia metodológica:</b> Detección emocional ↔ Prevención de frustración tiene la segunda similitud léxica más alta del conjunto (0.41) pero <b>no es redundante</b> — forman una secuencia funcional (detectar → mitigar), no una duplicación. Se documenta para no fusionarlas por error basándose solo en el número de similitud.</div>
+</div>
+
+<!-- ============================================================ CONFLICTOS ============================================================ -->
+<div class="section pb">
+  <div class="sec-title">Conflictos</div>
+
+  <div class="callout crit"><b>17 conflictos · Severidad ALTA</b> al ejecutar <code>detect_conflicts</code> sobre las 35 pautas activas, concentrados en dos patrones: (1) pautas con "siempre"/"debe escalar" sin condición explícita, cruzadas contra pautas que indican "antes"/"primero"/"intentar" resolver; (2) contradicción léxica "siempre" vs. "solo si" entre Personalidad y Novedad de sincronización.</div>
+
+  <p>Al aislar la categoría Escalamiento (6 pautas) ejecutando <code>detect_conflicts</code> solo sobre ese subconjunto, la herramienta redujo el ruido a <b>2 conflictos reales, severidad MEDIA</b>:</p>
+  <table>
+    <tr><th>Pauta</th><th>Conflicto con</th><th>Naturaleza</th></tr>
+    <tr><td>Escalamiento humano</td><td>Prioridad de resolución</td><td>Escalar sin condición vs. resolver antes de escalar</td></tr>
+    <tr><td>Escalamiento tras validación de intentos</td><td>Prioridad de resolución</td><td>Escalar sin condición vs. resolver antes de escalar</td></tr>
+  </table>
+  <p>Tres pautas de escalamiento (Escalamiento humano, Escalamiento tras validación de intentos, Escalamiento por persistencia) carecen de una condición explícita reconocible — coincide, por una vía de evidencia independiente, con el patrón de fallo de mayor severidad ya documentado en producción real (demora en escalar pese a solicitud explícita repetida, con amenaza de cancelación en un caso real).</p>
+
+  <div class="callout good"><b>Cómo resolverlo:</b> (a) reescribir Escalamiento humano con la condición "cuando el usuario lo solicite por segunda vez"; (b) fusionar Prioridad de resolución con Resolución progresiva para reducir de tres a dos las reglas que compiten en ese punto de decisión; (c) documentar que Priorización de impacto operativo tiene precedencia máxima (bypass) cuando hay riesgo operativo activo.</div>
+
+  <p style="font-size:9.5px;color:var(--muted);">El resto de los 17 conflictos brutos (los que involucran a Novedad de sincronización, Uso de Base de Conocimiento y las pautas de preguntas) son mayormente falsos positivos por diseño léxico del detector — comparan pares de palabras contrastantes sin verificar dominio funcional compartido. Se confirmó ejecutando <code>detect_conflicts</code> sobre los 5 pares legado↔sucesora: <b>0 conflictos en los 5 pares</b> — la relación legado es de redundancia pura, no de contradicción.</p>
+</div>
+
+<!-- ============================================================ CRUCES ============================================================ -->
+<div class="section pb">
+  <div class="sec-title">Cruces entre pautas</div>
+  <p>Pautas que controlan el mismo comportamiento, reconstruido a partir del orden real de activación documentado en las conversaciones auditadas:</p>
+  <div class="arch-grid">
+    <div class="arch-cat">
+      <h5>Diagnóstico inicial</h5>
+      <div class="item">Obtención de contexto es prerrequisito de Activación de contexto crítico, Diagnóstico previo/Diagnóstico y Uso de Base de Conocimiento.</div>
+    </div>
+    <div class="arch-cat risk">
+      <h5>Decisión de escalar (mayor riesgo)</h5>
+      <div class="item">Escalamiento humano, Escalamiento por persistencia, Priorización de impacto operativo, Escalamiento tras validación de intentos y Prioridad de resolución controlan el mismo momento de decisión sin jerarquía documentada.</div>
+    </div>
+    <div class="arch-cat">
+      <h5>Gestión emocional</h5>
+      <div class="item">Detección emocional → Prevención de frustración → Contención de espera es una cadena secuencial, no un cruce redundante.</div>
+    </div>
+    <div class="arch-cat">
+      <h5>Contexto de facturación electrónica</h5>
+      <div class="item">Contexto FE y Contexto documentos FE controlan la misma familia de comportamiento a distinto nivel de detalle.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ COBERTURA ============================================================ -->
+<div class="section pb">
+  <div class="sec-title">Cobertura funcional</div>
+  <p>Cobertura temática real (<code>decision_engine.compute_coverage()</code> sobre el texto combinado de las 41 pautas):</p>
+  <div class="pill-list">
+    <span class="pill">✓ facturación</span><span class="pill">✓ soporte técnico</span><span class="pill">✓ configuración</span><span class="pill">✓ escalamiento</span><span class="pill">✓ onboarding</span><span class="pill">✓ reportes</span><span class="pill">✓ general</span>
+    <span class="pill miss">✗ cancelación</span><span class="pill miss">✗ reembolso</span><span class="pill miss">✗ seguridad</span><span class="pill miss">✗ integraciones</span>
+  </div>
+
+  <div class="sub2">Vacíos de comportamiento validados con herramienta (no solo lectura manual)</div>
+  <ul>
+    <li>Se ejecutó <code>extract_guidelines</code> sobre conversaciones reales con el patrón "falta de pregunta de bifurcación antes de la primera respuesta" (afecta a más de una de cada cinco conversaciones según la evidencia de producción). <b>La herramienta no reconoció ningún evento</b> en ninguna de las conversaciones de prueba — el catálogo de eventos de la propia herramienta no tiene ninguna señal para este patrón.</li>
+    <li>Se ejecutó <code>generate_guideline</code> sobre un caso real de bloqueo operativo con cliente activo y amenaza explícita de cancelación. La herramienta no reconoció un patrón de fallo específico y recomendó por defecto "verificar solución documentada antes de escalar" — <b>contrario</b> a lo que ese tipo de caso realmente necesita.</li>
+    <li>Como contraprueba, se ejecutó <code>simulate_fin</code> sobre ese mismo caso usando solo el texto de Escalamiento humano: decidió <b>"Escalar" con 100% de confianza</b>. El contenido de la pauta, evaluado aislado, sí es suficiente — el vacío está en la falta de jerarquía de precedencia y en el catálogo de eventos de las herramientas de extracción, no en el contenido individual.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ RENDIMIENTO ============================================================ -->
+<div class="section pb">
+  <div class="sec-title">Rendimiento esperado</div>
+  <div class="dim-row"><div class="dim-name">Organización</div><div class="dim-bar-bg"><div class="dim-bar-fill" style="width:50%;"></div></div><div class="dim-val">5/10</div></div>
+  <div class="dim-row"><div class="dim-name">Claridad</div><div class="dim-bar-bg"><div class="dim-bar-fill" style="width:70%;"></div></div><div class="dim-val">7/10</div></div>
+  <div class="dim-row"><div class="dim-name">Consistencia</div><div class="dim-bar-bg"><div class="dim-bar-fill" style="width:40%;background:linear-gradient(90deg,var(--critical),#ec8a8a);"></div></div><div class="dim-val">4/10</div></div>
+  <div class="dim-row"><div class="dim-name">Escalabilidad</div><div class="dim-bar-bg"><div class="dim-bar-fill" style="width:40%;background:linear-gradient(90deg,var(--critical),#ec8a8a);"></div></div><div class="dim-val">4/10</div></div>
+  <div class="dim-row"><div class="dim-name">Cobertura funcional</div><div class="dim-bar-bg"><div class="dim-bar-fill" style="width:50%;"></div></div><div class="dim-val">5/10</div></div>
+  <div class="dim-row"><div class="dim-name">Mantenibilidad</div><div class="dim-bar-bg"><div class="dim-bar-fill" style="width:30%;background:linear-gradient(90deg,var(--critical),#ec8a8a);"></div></div><div class="dim-val">3/10</div></div>
+  <div class="dim-row"><div class="dim-name">Rendimiento esperado del LLM</div><div class="dim-bar-bg"><div class="dim-bar-fill" style="width:60%;"></div></div><div class="dim-val">6/10</div></div>
+
+  <table>
+    <tr><th>Aspecto</th><th>Justificación</th></tr>
+    <tr><td>Organización (5)</td><td>Sin esquema de versionado ni ciclo de vida. Las 6 pautas legado siguen documentadas semanas después de ser reemplazadas sin ningún mecanismo que las marque automáticamente.</td></tr>
+    <tr><td>Claridad (7)</td><td>Score promedio 85/100 con 0% de riesgo alto — a nivel de instrucción individual la redacción es sólida. <code>audit_guideline</code> marcó términos absolutos o ausencia de condición explícita en 3 pautas críticas de Escalamiento.</td></tr>
+    <tr><td>Consistencia (4)</td><td><code>detect_conflicts</code> encontró severidad alta en el conjunto completo y severidad media confirmada dentro de la propia categoría de Escalamiento — la de mayor impacto operativo del sistema.</td></tr>
+    <tr><td>Escalabilidad (4)</td><td>El umbral de duplicados (0.80) no detectó ninguna de las redundancias reales (0.28–0.45) — sin recalibrar, el catálogo seguirá acumulando duplicados invisibles.</td></tr>
+    <tr><td>Cobertura funcional (5)</td><td>4 de 11 categorías temáticas sin pauta; los dos patrones de fallo más frecuentes no son reconocibles por el catálogo de eventos actual de las herramientas de extracción.</td></tr>
+    <tr><td>Mantenibilidad (3)</td><td>6 pautas obsoletas nunca retiradas; al menos 7 relaciones de redundancia activa acumuladas sin que ningún proceso automatizado las señalara antes de esta auditoría.</td></tr>
+    <tr><td>Rendimiento esperado del LLM (6)</td><td><code>simulate_fin</code> ejecuta correctamente una pauta aislada (100% de confianza), pero la falta de jerarquía de precedencia introduce ambigüedad real al decidir entre varias reglas de escalamiento aplicables a la vez.</td></tr>
+  </table>
+  <div class="callout"><b>Promedio: 4.86/10 → nivel de optimización actual estimado: ~49%.</b></div>
+</div>
+
+<!-- ============================================================ PROPUESTA ============================================================ -->
+<div class="section pb">
+  <div class="sec-title">Propuesta de arquitectura</div>
+
+  <div class="sub2">Fusionar (5 pares → 10 pautas se convierten en 5)</div>
+  <p>Claridad progresiva + Claridad (variante) · Diagnóstico previo + Diagnóstico · Optimización de preguntas + Preguntas inteligentes · Ajuste dinámico + Razonamiento adaptativo · Prioridad de resolución + Resolución progresiva.</p>
+
+  <div class="sub2">Eliminar (6 — tras confirmación de que no están activas)</div>
+  <p>Prompt base · Personalidad (legado) · Contexto (legado) · Calidad de respuestas (legado) · Ruido (legado) · Prevención de frustración (legado).</p>
+
+  <div class="sub2">Dividir</div>
+  <p>Ninguna pauta activa muestra evidencia suficiente para justificar una división adicional en este momento.</p>
+
+  <div class="sub2">Convertir en atributos (4)</div>
+  <p>Contexto FE (atributo de producto detectado) · Contexto documentos FE (atributo subordinado, cupo de documentos) · Escalamiento tras validación de intentos (atributo booleano de intentos agotados) · Diagnóstico saludo (sub-paso de Obtención de contexto).</p>
+
+  <div class="sub2">Mantener sin cambios</div>
+  <p>Detección emocional · Continuidad de la respuesta · Adaptación comunicativa · Precisión comunicativa · Resumen · Aclara error · Activación de contexto crítico · Escalamiento fallido · Priorización de impacto operativo · Resolución autónoma · Restricción de información sobre Loggro Pymes · Uso de Base de Conocimiento.</p>
+
+  <div class="sub2">Reemplazar (reescritura obligatoria)</div>
+  <p>Escalamiento humano (condición explícita + precedencia) · Escalamiento por persistencia (bajar umbral a 2 intentos) · Prevención de frustración (excepción de urgencia operativa) · Contención de espera (excepción de bloqueo operativo activo) · Novedad de sincronización (no repetir si ya se explicó) · Obtención de contexto (obligatoria antes de la 1ª respuesta).</p>
+</div>
+
+<!-- ============================================================ DIAGRAMAS ============================================================ -->
+<div class="section pb">
+  <div class="sec-title">Diagramas de funcionamiento</div>
+
+  <div class="sub2">Flujo de decisión — del mensaje del usuario a la respuesta de FIN</div>
+  <div class="flow">
+    <div class="flow-box">Mensaje del usuario</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">Detección de intención y emoción</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">Determinación de prioridad</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box warn">¿Existe pregunta de bifurcación aplicable?</div>
+    <div class="flow-branch">
+      <div class="flow-box crit">No reconocida → FIN asume la intención<br>⚠️ vacío funcional</div>
+      <div class="flow-box good">Sí → pregunta de clarificación</div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">Selección de pautas aplicables</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box crit">¿Más de una pauta de Escalamiento aplica a la vez? → ⚠️ sin jerarquía documentada</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">Evaluación de conflictos</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-branch">
+      <div class="flow-box good">Resolver → Uso de Base de Conocimiento + Resolución incremental</div>
+      <div class="flow-box">Escalar → Contención de espera + Escalamiento humano</div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">Respuesta de FIN</div>
+  </div>
+
+  <div class="sub2">Arquitectura — dependencias, redundancias, conflictos y precedencia</div>
+  <div class="arch-grid">
+    <div class="arch-cat">
+      <h5>Comunicación y Tono</h5>
+      <div class="item">Detección emocional → Prevención de frustración (secuencia)</div>
+      <div class="item">Claridad progresiva ⇄ Claridad (variante) (redundancia — fusionar)</div>
+    </div>
+    <div class="arch-cat">
+      <h5>Diagnóstico y Contexto</h5>
+      <div class="item">Obtención de contexto → prerrequisito de Diagnóstico previo, Uso de Base de Conocimiento</div>
+      <div class="item">Optimización de preguntas ⇄ Preguntas inteligentes (redundancia — fusionar)</div>
+    </div>
+    <div class="arch-cat risk">
+      <h5>Escalamiento — mayor riesgo</h5>
+      <div class="item">Priorización de impacto operativo → precedencia máxima → Escalamiento humano</div>
+      <div class="item">Escalamiento humano ⚡ Prioridad de resolución · Escalamiento tras validación de intentos ⚡ Prioridad de resolución (CONFLICTO)</div>
+      <div class="item">Prioridad de resolución ⇄ Resolución progresiva (redundancia — fusionar)</div>
+    </div>
+    <div class="arch-cat legacy">
+      <h5>Legado — retirar</h5>
+      <div class="item">Personalidad / Contexto / Calidad de respuestas / Ruido / Prevención de frustración (legado) → reemplazadas</div>
+    </div>
+  </div>
+  <p style="font-size:9.5px;color:var(--muted);">⚡ = conflicto real confirmado · ⇄ = redundancia por similitud léxica · → = dependencia funcional.</p>
+</div>
+
+<!-- ============================================================ MATRIZ ============================================================ -->
+<div class="section pb">
+  <div class="sec-title">Matriz de interacción</div>
+  <div class="table-scroll"><table>
+<tr><th>Pauta</th><th>Estado</th><th>Categoría</th><th>Se relaciona con</th><th>Redundancia</th><th>Conflicto</th><th>Impacto</th><th>Recomendación</th></tr>
+<tr><td>Personalidad</td><td><span class="badge badge-activa">Activa</span></td><td>Comunicación y Tono</td><td>Escalamiento humano (mención incidental); sucesora de Personalidad (legado)</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-alta">Sí</span></td><td>Alto</td><td>Reescribir: quitar el absoluto 'siempre'. Mantener.</td></tr>
+<tr><td>Detección emocional</td><td><span class="badge badge-activa">Activa</span></td><td>Comunicación y Tono</td><td>Prevención de frustración (secuencia detectar→mitigar), Contención de espera</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-baja">No</span></td><td>Alto</td><td>Mantener — 0 fallas, score 91.</td></tr>
+<tr><td>Eliminación de ruido</td><td><span class="badge badge-activa">Activa</span></td><td>Comunicación y Tono</td><td>Reducción de ruido (candidata a fusión)</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Medio</td><td>Evaluar fusión con Reducción de ruido.</td></tr>
+<tr><td>Claridad progresiva</td><td><span class="badge badge-activa">Activa</span></td><td>Comunicación y Tono</td><td>Claridad (variante) (candidata a fusión)</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Alto</td><td>Fusionar con Claridad (variante).</td></tr>
+<tr><td>Continuidad de la respuesta</td><td><span class="badge badge-activa">Activa</span></td><td>Comunicación y Tono</td><td>Obtención de contexto</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Alto</td><td>Mantener sin cambios.</td></tr>
+<tr><td>Adaptación comunicativa</td><td><span class="badge badge-activa">Activa</span></td><td>Comunicación y Tono</td><td>Razonamiento adaptativo</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Medio</td><td>Mantener; revisar solape con Razonamiento adaptativo.</td></tr>
+<tr><td>Precisión comunicativa</td><td><span class="badge badge-activa">Activa</span></td><td>Comunicación y Tono</td><td>Claridad progresiva (división de Calidad de respuestas (legado))</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Alto</td><td>Mantener — 0 fallas, score 88.</td></tr>
+<tr><td>Reducción de ruido</td><td><span class="badge badge-activa">Activa</span></td><td>Comunicación y Tono</td><td>Eliminación de ruido (candidata a fusión)</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Medio</td><td>Evaluar fusión con Eliminación de ruido.</td></tr>
+<tr><td>Resumen</td><td><span class="badge badge-activa">Activa</span></td><td>Comunicación y Tono</td><td>Obtención de contexto, Uso de Base de Conocimiento</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-baja">No</span></td><td>Medio</td><td>Mantener sin cambios.</td></tr>
+<tr><td>Prevención de frustración</td><td><span class="badge badge-activa">Activa</span></td><td>Comunicación y Tono</td><td>Detección emocional (secuencia); sucesora de Prevención de frustración (legado)</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-baja">No</span></td><td>Alto (churn)</td><td>Mantener; agregar excepción de urgencia operativa.</td></tr>
+<tr><td>Aclara error</td><td><span class="badge badge-activa">Activa</span></td><td>Comunicación y Tono</td><td>Uso de Base de Conocimiento</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Bajo</td><td>Mantener — evidencia mínima, sin fallas.</td></tr>
+<tr><td>Claridad (variante)</td><td><span class="badge badge-activa">Activa</span></td><td>Comunicación y Tono</td><td>Claridad progresiva (candidata a fusión)</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Medio</td><td>Fusionar con Claridad progresiva.</td></tr>
+<tr><td>Obtención de contexto</td><td><span class="badge badge-activa">Activa</span></td><td>Diagnóstico y Contexto</td><td>Activación de contexto crítico, Uso de Base de Conocimiento, Diagnóstico previo</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Alto</td><td>Mantener; volver obligatoria antes de 1ª respuesta.</td></tr>
+<tr><td>Diagnóstico previo</td><td><span class="badge badge-activa">Activa</span></td><td>Diagnóstico y Contexto</td><td>Diagnóstico (candidata a fusión), Uso de Base de Conocimiento</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-alta">Sí</span></td><td>Alto</td><td>Fusionar con Diagnóstico.</td></tr>
+<tr><td>Diagnóstico</td><td><span class="badge badge-activa">Activa</span></td><td>Diagnóstico y Contexto</td><td>Diagnóstico previo (candidata a fusión)</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Medio</td><td>Fusionar con Diagnóstico previo.</td></tr>
+<tr><td>Activación de contexto crítico</td><td><span class="badge badge-activa">Activa</span></td><td>Diagnóstico y Contexto</td><td>Obtención de contexto</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Medio</td><td>Mantener sin cambios.</td></tr>
+<tr><td>Optimización de preguntas</td><td><span class="badge badge-activa">Activa</span></td><td>Diagnóstico y Contexto</td><td>Preguntas inteligentes (candidata a fusión)</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-alta">Sí</span></td><td>Medio</td><td>Fusionar con Preguntas inteligentes.</td></tr>
+<tr><td>Diagnóstico saludo</td><td><span class="badge badge-activa">Activa</span></td><td>Diagnóstico y Contexto</td><td>Obtención de contexto, Diagnóstico</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Bajo</td><td>Convertir en sub-paso de Obtención de contexto.</td></tr>
+<tr><td>Ajuste dinámico</td><td><span class="badge badge-activa">Activa</span></td><td>Diagnóstico y Contexto</td><td>Razonamiento adaptativo (candidata a fusión)</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-baja">No</span></td><td>Medio</td><td>Fusionar con Razonamiento adaptativo.</td></tr>
+<tr><td>Novedad de sincronización</td><td><span class="badge badge-activa">Activa</span></td><td>Diagnóstico y Contexto</td><td>Restricción de información sobre Loggro Pymes</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-alta">Sí</span></td><td>Alto</td><td>Modificar — no repetir si ya se explicó.</td></tr>
+<tr><td>Contexto FE</td><td><span class="badge badge-activa">Activa</span></td><td>Diagnóstico y Contexto</td><td>Contexto documentos FE, Obtención de contexto</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-baja">No</span></td><td>Medio</td><td>Convertir en atributo (producto detectado = FE).</td></tr>
+<tr><td>Contexto documentos FE</td><td><span class="badge badge-activa">Activa</span></td><td>Diagnóstico y Contexto</td><td>Contexto FE</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-baja">No</span></td><td>Bajo</td><td>Convertir en atributo, subordinado a Contexto FE.</td></tr>
+<tr><td>Preguntas inteligentes</td><td><span class="badge badge-activa">Activa</span></td><td>Diagnóstico y Contexto</td><td>Optimización de preguntas (candidata a fusión)</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-baja">No</span></td><td>Bajo</td><td>Fusionar con Optimización de preguntas.</td></tr>
+<tr><td>Razonamiento adaptativo</td><td><span class="badge badge-activa">Activa</span></td><td>Diagnóstico y Contexto</td><td>Ajuste dinámico (candidata a fusión), Adaptación comunicativa</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-baja">No</span></td><td>Bajo</td><td>Fusionar con Ajuste dinámico.</td></tr>
+<tr><td>Escalamiento humano</td><td><span class="badge badge-activa">Activa</span></td><td>Escalamiento</td><td>Escalamiento por persistencia, Priorización de impacto operativo, Escalamiento tras validación de intentos, Prioridad de resolución (conflicto), Contención de espera</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-alta">Sí</span></td><td>Crítico</td><td>Reescribir con condición explícita (2ª solicitud) y precedencia documentada.</td></tr>
+<tr><td>Escalamiento por persistencia</td><td><span class="badge badge-activa">Activa</span></td><td>Escalamiento</td><td>Escalamiento fallido, Escalamiento humano</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Alto</td><td>Modificar — bajar umbral de 3 a 2 intentos.</td></tr>
+<tr><td>Escalamiento fallido</td><td><span class="badge badge-activa">Activa</span></td><td>Escalamiento</td><td>Escalamiento por persistencia, Resolución progresiva</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Medio</td><td>Mantener sin cambios.</td></tr>
+<tr><td>Priorización de impacto operativo</td><td><span class="badge badge-activa">Activa</span></td><td>Escalamiento</td><td>Escalamiento humano (bypass), Contención de espera</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Medio</td><td>Mantener — bypass de máxima precedencia.</td></tr>
+<tr><td>Escalamiento tras validación de intentos</td><td><span class="badge badge-activa">Activa</span></td><td>Escalamiento</td><td>Escalamiento humano (conflicto), Escalamiento por persistencia</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-alta">Sí</span></td><td>Bajo</td><td>Convertir en atributo (intentos agotados).</td></tr>
+<tr><td>Prioridad de resolución</td><td><span class="badge badge-activa">Activa</span></td><td>Escalamiento</td><td>Escalamiento humano (conflicto), Resolución progresiva (candidata a fusión)</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-alta">Sí</span></td><td>Medio</td><td>Fusionar con Resolución progresiva.</td></tr>
+<tr><td>Contención de espera</td><td><span class="badge badge-activa">Activa</span></td><td>Resolución y Conocimiento</td><td>Escalamiento humano, Priorización de impacto operativo</td><td><span class="badge badge-baja">Baja</span></td><td><span class="badge badge-baja">No</span></td><td>Alto (churn)</td><td>Modificar — excepción para bloqueo operativo activo.</td></tr>
+<tr><td>Uso de Base de Conocimiento</td><td><span class="badge badge-activa">Activa</span></td><td>Resolución y Conocimiento</td><td>Obtención de contexto, Diagnóstico previo</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-alta">Sí</span></td><td>Alto</td><td>Mantener — el problema es de cobertura de KB.</td></tr>
+<tr><td>Resolución progresiva</td><td><span class="badge badge-activa">Activa</span></td><td>Resolución y Conocimiento</td><td>Prioridad de resolución (candidata a fusión), Escalamiento humano (conflicto)</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-alta">Sí</span></td><td>Medio</td><td>Fusionar con Prioridad de resolución.</td></tr>
+<tr><td>Resolución autónoma</td><td><span class="badge badge-activa">Activa</span></td><td>Resolución y Conocimiento</td><td>Uso de Base de Conocimiento</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Bajo</td><td>Mantener — evidencia mínima, sin fallas.</td></tr>
+<tr><td>Restricción de información sobre Loggro Pymes</td><td><span class="badge badge-activa">Activa</span></td><td>Resolución y Conocimiento</td><td>Novedad de sincronización</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Medio</td><td>Mantener sin cambios.</td></tr>
+<tr><td>Prompt base</td><td><span class="badge badge-inactiva">Inactiva</span></td><td>Legado</td><td>genérica — sin sucesora directa</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Bajo (mantenimiento)</td><td>Eliminar tras confirmación.</td></tr>
+<tr><td>Personalidad (legado)</td><td><span class="badge badge-inactiva">Inactiva</span></td><td>Legado</td><td>Personalidad (reemplazada)</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Bajo (mantenimiento)</td><td>Eliminar — reemplazada por Personalidad.</td></tr>
+<tr><td>Contexto (legado)</td><td><span class="badge badge-inactiva">Inactiva</span></td><td>Legado</td><td>Obtención de contexto / Activación de contexto crítico / Contexto FE / Contexto documentos FE (reemplazada/dividida)</td><td><span class="badge badge-alta">Alta</span></td><td><span class="badge badge-baja">No</span></td><td>Bajo (mantenimiento)</td><td>Eliminar — dividida en 4 pautas activas.</td></tr>
+<tr><td>Calidad de respuestas (legado)</td><td><span class="badge badge-inactiva">Inactiva</span></td><td>Legado</td><td>Precisión comunicativa / Claridad progresiva (reemplazada/dividida)</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Bajo (mantenimiento)</td><td>Eliminar — dividida en Precisión comunicativa + Claridad progresiva.</td></tr>
+<tr><td>Ruido (legado)</td><td><span class="badge badge-inactiva">Inactiva</span></td><td>Legado</td><td>Eliminación de ruido / Reducción de ruido (reemplazada)</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Bajo (mantenimiento)</td><td>Eliminar — reemplazada.</td></tr>
+<tr><td>Prevención de frustración (legado)</td><td><span class="badge badge-inactiva">Inactiva</span></td><td>Legado</td><td>Prevención de frustración (reemplazada)</td><td><span class="badge badge-media">Media</span></td><td><span class="badge badge-baja">No</span></td><td>Bajo (mantenimiento)</td><td>Eliminar — reemplazada por Prevención de frustración.</td></tr>
+</table></div>
+</div>
+
+<!-- ============================================================ EJECUTIVO ============================================================ -->
+<div class="section pb">
+  <div class="sec-title">Informe ejecutivo</div>
+
+  <div class="sub2">Principales fortalezas</div>
+  <ul>
+    <li>Calidad de redacción individual alta y homogénea (85.0/100 promedio, 0% en riesgo alto, sobre las 41 pautas sin excepción).</li>
+    <li>Comunicación y Tono es la categoría más madura: 9 de 12 pautas con 0 fallas documentadas y 0 conflictos.</li>
+    <li>El contenido de las pautas críticas, evaluado de forma aislada, se ejecuta correctamente (100% de confianza en el caso de mayor severidad de la evidencia disponible).</li>
+  </ul>
+
+  <div class="sub2">Principales debilidades</div>
+  <ul>
+    <li>Conflicto real concentrado exactamente en la categoría de mayor impacto operativo: Escalamiento.</li>
+    <li>6 pautas obsoletas nunca retiradas, sin mecanismo que las detecte.</li>
+    <li>≥7 relaciones de redundancia entre pautas activas invisibles al detector de duplicados actual.</li>
+    <li>4 categorías temáticas completas sin cobertura documentada.</li>
+    <li>2 patrones de fallo de alta frecuencia invisibles al catálogo de eventos de las propias herramientas de extracción.</li>
+  </ul>
+
+  <div class="sub2">Riesgos actuales</div>
+  <ul>
+    <li>Sin jerarquía de precedencia en Escalamiento, cualquier caso con 2+ condiciones simultáneas queda expuesto al mismo patrón de demora y riesgo de cancelación ya documentado.</li>
+    <li>El catálogo seguirá acumulando redundancias no detectadas mientras el umbral del detector permanezca sin recalibrar.</li>
+    <li>Los vacíos de cobertura exponen a escalamiento reactivo el día que aparezca volumen relevante en cancelación, reembolso o seguridad.</li>
+  </ul>
+
+  <div class="sub2">Oportunidades de mejora</div>
+  <ul>
+    <li>Fusionar 5 pares, reduciendo el corpus activo ~14%.</li>
+    <li>Retirar las 6 legado, reduciendo el corpus total ~15%.</li>
+    <li>Recalibrar el umbral de duplicados o complementarlo con un reporte de similitud moderada como este.</li>
+    <li>Extender los catálogos de eventos/problemas de las herramientas de extracción automática.</li>
+  </ul>
+
+  <div class="sub2">Acciones prioritarias</div>
+  <ol>
+    <li>Reescribir Escalamiento humano con condición explícita y documentar precedencia.</li>
+    <li>Fusionar los 5 pares de pautas redundantes identificados.</li>
+    <li>Retirar las 6 pautas legado tras confirmación con producto.</li>
+    <li>Extender los catálogos de eventos y problemas de las herramientas de extracción.</li>
+    <li>Convertir las 4 pautas candidatas en atributos.</li>
+    <li>Cubrir las 4 categorías temáticas faltantes si se confirma su ausencia real en producción.</li>
+  </ol>
+
+  <div class="sub2">Nivel estimado de optimización</div>
+  <div class="gauge-wrap">
+    <div class="gauge"><div class="num">~49%</div><div class="lbl">Optimización actual</div></div>
+    <div class="gauge after"><div class="num">~79%</div><div class="lbl">Optimización alcanzable</div></div>
+  </div>
+  <p style="font-size:9.5px;color:var(--muted);">Actual = promedio de las 7 dimensiones (4.86/10). Alcanzable = proyección tras aplicar las recomendaciones (7.9/10). Estimación razonada, no medición — debe confirmarse con una nueva ronda de auditoría tras implementar los cambios.</p>
+
+  <div class="footnote-box">Todas las cifras de este informe provienen de la ejecución real de las herramientas del MCP FIN Architect sobre el texto reconstruido de las 41 pautas. Ningún identificador técnico (ID, GUID o código interno) se muestra en ningún punto del documento — toda referencia usa el nombre visible de la pauta. Documento generado el 22 de julio de 2026 para uso interno de Loggro — Producto y Operaciones.</div>
+</div>
+
+</div>
+</body>
+</html>
