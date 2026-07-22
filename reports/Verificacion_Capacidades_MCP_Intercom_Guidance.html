@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Verificación Técnica — Capacidades del MCP Intercom para Fin AI Guidance</title>
+<style>
+@page {
+  size: A4;
+  margin: 22mm 16mm 20mm 16mm;
+  @bottom-center { content: "Verificación de Capacidades MCP · Intercom / Fin AI Guidance   —   Página " counter(page) " de " counter(pages); font-size: 8.5px; color:#9a9992; font-family: system-ui, sans-serif; }
+}
+@page cover { margin: 0; @bottom-center { content: none; } }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html,body{margin:0;padding:0;}
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color:#0b0b0b; font-size:11.3px; line-height:1.6; background:#eef0f3;
+}
+:root{
+  --s1:#2a78d6; --good:#0ca35f; --warning:#c8790a; --critical:#c23636;
+  --navy:#0d2b4e; --navy2:#123a66; --ink2:#52514e; --muted:#8a8d93; --grid:#e3e5ea; --surface:#f7f8fa;
+}
+.page-wrap{max-width:980px;margin:0 auto;background:#fff;}
+@media screen{ .page-wrap{ box-shadow:0 1px 3px rgba(15,23,42,.08), 0 8px 30px rgba(15,23,42,.06); margin-top:20px; margin-bottom:48px; border-radius:14px; overflow:hidden; } }
+h1,h2,h3,h4{font-family:inherit; color:var(--navy); margin:0 0 8px;}
+.section{padding:16mm 18mm 6mm;}
+.section.pb{page-break-before: always;}
+.sec-eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--s1);font-weight:800;margin-bottom:6px;}
+.sec-title{font-size:22px;font-weight:800;color:var(--navy);border-bottom:3px solid var(--s1);padding-bottom:12px;margin-bottom:18px;}
+.sec-sub{font-size:11.5px;color:var(--muted);margin-bottom:16px;max-width:680px;}
+p{margin:0 0 10px;color:#2a2a28;}
+code{background:#eef1f5;padding:1px 6px;border-radius:5px;font-size:10.2px;color:var(--navy2);font-family:'SF Mono',Consolas,ui-monospace,monospace;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:10.3px;}
+th{background:var(--navy);color:#fff;padding:8px 11px;text-align:left;font-size:9.3px;text-transform:uppercase;letter-spacing:.3px;}
+td{padding:8px 11px;border-bottom:1px solid var(--grid);vertical-align:top;}
+tr:nth-child(even) td{background:var(--surface);}
+.callout{border-left:4px solid var(--s1);background:#eaf1fb;border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0;font-size:10.8px;color:var(--navy2);}
+.callout.crit{border-left-color:var(--critical);background:#fbe9e9;color:#7a1f1f;}
+.callout.good{border-left-color:var(--good);background:#eafaf1;color:#0a5c37;}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:9.3px;font-weight:800;white-space:nowrap;}
+.badge-green{background:#e5f7ee;color:var(--good);}
+.badge-red{background:#fbe9e9;color:var(--critical);}
+.badge-grey{background:#eef0f3;color:var(--ink2);}
+.badge-blue{background:#eaf1fb;color:var(--s1);}
+.card{background:#fff;border:1px solid var(--grid);border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.04);padding:16px 20px;margin-bottom:16px;break-inside:avoid;}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:11px;margin-right:8px;}
+.timeline-check{display:flex;flex-direction:column;gap:0;margin:16px 0;}
+.tc-row{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--grid);}
+.tc-row:last-child{border-bottom:none;}
+.tc-icon{width:26px;height:26px;border-radius:50%;background:#eafaf1;color:var(--good);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;}
+.footnote-box{margin-top:16px;padding:12px 16px;background:var(--surface);border-radius:10px;font-size:9.3px;color:var(--muted);border:1px solid var(--grid);}
+
+.cover{
+  page:cover; page-break-after: always;
+  height:297mm; width:210mm; margin:0 auto;
+  background: linear-gradient(155deg, #08192e 0%, #0d2b4e 35%, #103a63 65%, #155ec7 100%);
+  color:#fff; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:28mm 22mm;
+}
+.cover::before{content:"";position:absolute;top:-140px;right:-140px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,.09), transparent 70%);}
+.cover::after{content:"";position:absolute;bottom:-180px;left:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle, rgba(21,94,199,.45), transparent 70%);}
+.cover-top{display:flex;align-items:center;gap:14px;position:relative;z-index:2;}
+.cover-mark{width:52px;height:52px;border-radius:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;}
+.cover-brand{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.75);font-weight:600;}
+.cover-mid{position:relative;z-index:2;}
+.cover-mid .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#8fc0f2;font-weight:700;margin-bottom:14px;}
+.cover-mid h1{color:#fff;font-size:32px;line-height:1.2;margin:0 0 14px;font-weight:800;max-width:600px;}
+.cover-mid h2{color:rgba(255,255,255,.85);font-size:14.5px;font-weight:400;margin:0 0 30px;max-width:540px;line-height:1.55;}
+.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;}
+.cover-meta div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 16px;}
+.cover-meta .l{font-size:8.5px;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.6);margin-bottom:4px;}
+.cover-meta .v{font-size:13px;font-weight:700;color:#fff;}
+.cover-bottom{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;display:flex;justify-content:space-between;font-size:9.5px;color:rgba(255,255,255,.65);}
+.cover-confidential{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:5px 13px;border-radius:999px;font-size:9px;letter-spacing:.5px;text-transform:uppercase;font-weight:600;}
+@media print{ .page-wrap{box-shadow:none;margin:0;border-radius:0;} body{background:#fff;} }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-mark">MCP</div>
+    <div class="cover-brand">FIN Architect · Verificación Técnica</div>
+  </div>
+  <div class="cover-mid">
+    <div class="eyebrow">Auditoría de Capacidades · No Suposiciones</div>
+    <h1>¿Puede el MCP de Intercom leer<br>la configuración de Fin AI Guidance?</h1>
+    <h2>Inspección exhaustiva de las 13 tools y de los resources registrados por el servidor MCP de Intercom conectado a esta sesión, para determinar si existe alguna vía de acceso a las Guidelines de Fin AI antes de descartar la posibilidad.</h2>
+    <div class="cover-meta">
+      <div><div class="l">Servidor inspeccionado</div><div class="v">MCP Intercom</div></div>
+      <div><div class="l">Tools revisadas</div><div class="v">13 de 13 (100%)</div></div>
+      <div><div class="l">Resources encontrados</div><div class="v">0 en Intercom</div></div>
+      <div><div class="l">Conclusión</div><div class="v">Capacidad no expuesta</div></div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <span>FIN Architect MCP — Verificación de capacidades de conector</span>
+    <span class="cover-confidential">Uso interno</span>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-eyebrow">Objetivo de esta verificación</div>
+  <div class="sec-title">Metodología de inspección</div>
+  <div class="sec-sub">Antes de concluir que una capacidad no existe, se inspeccionaron los dos mecanismos que el protocolo MCP usa para exponer datos: <b>tools</b> (funciones invocables) y <b>resources</b> (datos navegables, un mecanismo separado del protocolo). Se revisó el 100% de ambos para el servidor Intercom conectado a esta sesión — no una muestra ni una búsqueda por palabras clave.</div>
+
+  <div class="timeline-check">
+    <div class="tc-row"><div class="tc-icon">1</div><div><b>Enumeración completa de tools</b> — se listaron las 13 tools registradas por el servidor <code>Intercom</code>, sin filtrar por palabra clave, para leer el esquema completo de cada una (parámetros, tipos de objeto soportados, descripción íntegra).</div></div>
+    <div class="tc-row"><div class="tc-icon">2</div><div><b>Clasificación por tipo de recurso de Intercom</b> — cada tool se mapeó contra el objeto de la API de Intercom que envuelve: Conversations, Contacts, Companies o Help Center Articles.</div></div>
+    <div class="tc-row"><div class="tc-icon">3</div><div><b>Inspección de MCP <i>resources</i></b> — con <code>ListMcpResourcesTool</code>, primero filtrado al servidor <code>Intercom</code>, luego sin filtro para cubrir todos los servidores conectados (<code>Intercom</code>, <code>github</code>, <code>Claude_Code_Remote</code>).</div></div>
+    <div class="tc-row"><div class="tc-icon">4</div><div><b>Verificación cruzada</b> — ninguna tool ni resource contempla un tipo de objeto "Guideline" / "Guidance" en su esquema o descripción.</div></div>
+  </div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Resultado 01</div>
+  <div class="sec-title">Inventario completo de tools — MCP Intercom</div>
+
+  <table>
+    <thead><tr><th>Tool</th><th>Qué hace</th><th>Objeto de Intercom que envuelve</th><th>Lee Guidance?</th></tr></thead>
+    <tbody>
+      <tr><td><code>search</code></td><td>Búsqueda unificada — exige <code>object_type:conversations</code> o <code>object_type:contacts</code></td><td>Conversations / Contacts</td><td><span class="badge badge-red">No</span></td></tr>
+      <tr><td><code>fetch</code></td><td>Recupera un recurso por ID/URL con prefijo</td><td>Conversation / Contact / Company</td><td><span class="badge badge-red">No</span></td></tr>
+      <tr><td><code>search_conversations</code></td><td>Búsqueda de conversaciones con filtros (incl. campos de participación de Fin AI Agent)</td><td>Conversations</td><td><span class="badge badge-red">No</span></td></tr>
+      <tr><td><code>get_conversation</code></td><td>Detalle completo de una conversación</td><td>Conversations</td><td><span class="badge badge-red">No</span></td></tr>
+      <tr><td><code>search_contacts</code></td><td>Búsqueda de contactos por email, dominio, nombre, atributos</td><td>Contacts</td><td><span class="badge badge-red">No</span></td></tr>
+      <tr><td><code>get_contact</code></td><td>Detalle completo de un contacto</td><td>Contacts</td><td><span class="badge badge-red">No</span></td></tr>
+      <tr><td><code>list_companies</code></td><td>Listado de empresas con filtros</td><td>Companies</td><td><span class="badge badge-red">No</span></td></tr>
+      <tr><td><code>get_company</code></td><td>Detalle completo de una empresa</td><td>Companies</td><td><span class="badge badge-red">No</span></td></tr>
+      <tr><td><code>list_articles</code></td><td>Listado paginado de artículos del Help Center</td><td>Help Center Articles</td><td><span class="badge badge-red">No</span></td></tr>
+      <tr><td><code>search_articles</code></td><td>Búsqueda de artículos por frase/estado</td><td>Help Center Articles</td><td><span class="badge badge-red">No</span></td></tr>
+      <tr><td><code>get_article</code></td><td>Contenido completo de un artículo</td><td>Help Center Articles</td><td><span class="badge badge-red">No</span></td></tr>
+      <tr><td><code>create_article</code></td><td>Crear un artículo (escritura)</td><td>Help Center Articles</td><td><span class="badge badge-red">No</span></td></tr>
+      <tr><td><code>update_article</code></td><td>Editar un artículo (escritura)</td><td>Help Center Articles</td><td><span class="badge badge-red">No</span></td></tr>
+      <tr><td><code>submit_mcp_feedback</code></td><td>Enviar feedback al equipo que construye este conector — no lee datos</td><td>—</td><td><span class="badge badge-grey">N/A</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <b>13 de 13 tools revisadas.</b> Cada una envuelve exactamente uno de cuatro objetos de la API pública de Intercom: <b>Conversations, Contacts, Companies, Help Center Articles</b>. Ninguna incluye, en su <i>schema</i> de parámetros ni en su descripción completa, un tipo de objeto correspondiente a Fin AI Guidance.
+  </div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Resultado 02</div>
+  <div class="sec-title">Inspección de MCP <i>resources</i></div>
+  <div class="sec-sub">Los <i>resources</i> son un mecanismo del protocolo MCP independiente de las <i>tools</i>, pensado para exponer datos navegables. Se comprobó explícitamente por si Fin Guidance estuviera expuesto por esta vía en lugar de por una tool.</div>
+
+  <div class="card">
+    <p><span class="step-num">A</span><b><code>ListMcpResourcesTool(server: "Intercom")</code></b></p>
+    <p style="margin-left:32px;">Resultado: <span class="badge badge-red">"No resources found"</span> — el servidor Intercom no registra ningún <i>resource</i>.</p>
+  </div>
+  <div class="card">
+    <p><span class="step-num">B</span><b><code>ListMcpResourcesTool()</code> sin filtro — los tres servidores conectados</b></p>
+    <p style="margin-left:32px;">Resultado: únicamente 4 <i>resources</i>, todos del servidor <code>github</code> (UI widgets para issues/PRs). <span class="badge badge-blue">0 resultados relacionados con Intercom o Fin Guidance</span>.</p>
+  </div>
+
+  <div class="callout good">
+    Confirmado por las dos vías del protocolo MCP: no hay ninguna <i>tool</i> ni ningún <i>resource</i>, en ningún servidor conectado a esta sesión, que exponga la configuración de Fin AI Guidance.
+  </div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Conclusión</div>
+  <div class="sec-title">Limitación técnica específica</div>
+
+  <div class="card">
+    <p>El servidor MCP de Intercom conectado a esta sesión es un conector construido por el propio equipo de Intercom (se identifica así en la tool <code>submit_mcp_feedback</code>: <i>"Submit feedback... to the Intercom team that builds it"</i>). Este conector envuelve un <b>subconjunto fijo y ya identificado</b> de la API pública de Intercom:</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+      <span class="badge badge-blue">Conversations</span>
+      <span class="badge badge-blue">Contacts</span>
+      <span class="badge badge-blue">Companies</span>
+      <span class="badge badge-blue">Help Center Articles</span>
+    </div>
+    <p>La configuración de <b>Fin AI Guidance</b> es un recurso de producto distinto y más reciente (vive en la sección de ajustes de Fin AI dentro de Intercom) que, hasta donde permite verificar la cobertura completa de este conector, <b>no está expuesto todavía</b> — ni como <i>tool</i> ni como <i>resource</i> de respaldo.</p>
+    <p style="margin:0;"><b>Esto es una limitación de cobertura del conector</b> (qué endpoints decidió envolver su fabricante), no una limitación de búsqueda ni una suposición de mi parte: se verificó inspeccionando el 100% de las tools y resources disponibles.</p>
+  </div>
+
+  <div class="callout crit">
+    Esta brecha ya fue reportada al equipo de Intercom mediante <code>submit_mcp_feedback</code> en un paso previo de esta sesión, solicitando explícitamente una tool tipo <code>list_guidelines</code> / <code>get_guideline</code> para el recurso de Fin AI Guidance.
+  </div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Siguiente paso</div>
+  <div class="sec-title">Cómo continuar con la auditoría de las pautas RESTO-</div>
+  <p>Mientras el conector no exponga este recurso, la auditoría técnica de las 15 pautas <code>RESTO-*</code> solo puede ejecutarse con evidencia real si el contenido llega por una de estas vías:</p>
+  <table>
+    <thead><tr><th>Opción</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td>1 · Pegar contenido</td><td>Nombre y texto completo de cada pauta <code>RESTO-*</code> (activas e inactivas) directamente en la conversación.</td></tr>
+      <tr><td>2 · Export de Fin Guidance</td><td>Si el plan de Intercom lo permite, exportar la configuración de Fin AI → Guidance (CSV/JSON) y compartirla.</td></tr>
+      <tr><td>3 · Acceso alternativo</td><td>Si alguien del equipo tiene acceso a una API de administración distinta donde exista este recurso, generar ahí el export.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footnote-box">Documento generado como verificación técnica de capacidades del conector MCP de Intercom respecto al acceso a Fin AI Guidance. Ninguna conclusión aquí presentada se basa en suposiciones: cada afirmación corresponde a una inspección real y completa de las tools y resources disponibles en esta sesión.</div>
+</div>
+
+</div>
+</body>
+</html>
