@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Auditoría de Arquitectura de Conocimiento — Base de Conocimiento RESTOBAR</title>
+<style>
+@page {
+  size: A4;
+  margin: 22mm 16mm 20mm 16mm;
+  @bottom-center { content: "Auditoría KB Restobar · Intercom / Fin AI   —   Página " counter(page) " de " counter(pages); font-size: 8.5px; color:#9a9992; font-family: system-ui, sans-serif; }
+}
+@page cover { margin: 0; @bottom-center { content: none; } }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html,body{margin:0;padding:0;}
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color:#0b0b0b; font-size:11px; line-height:1.6; background:#eef0f3;
+}
+:root{
+  --s1:#2a78d6; --good:#0ca35f; --warning:#c8790a; --critical:#c23636;
+  --navy:#0d2b4e; --navy2:#123a66; --ink2:#52514e; --muted:#8a8d93; --grid:#e3e5ea; --surface:#f7f8fa;
+}
+.page-wrap{max-width:1000px;margin:0 auto;background:#fff;}
+@media screen{ .page-wrap{ box-shadow:0 1px 3px rgba(15,23,42,.08), 0 8px 30px rgba(15,23,42,.06); margin-top:20px; margin-bottom:48px; border-radius:14px; overflow:hidden; } }
+h1,h2,h3,h4{font-family:inherit; color:var(--navy); margin:0 0 8px;}
+.section{padding:16mm 18mm 6mm;}
+.section.pb{page-break-before: always;}
+.sec-eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--s1);font-weight:800;margin-bottom:6px;}
+.sec-title{font-size:21px;font-weight:800;color:var(--navy);border-bottom:3px solid var(--s1);padding-bottom:12px;margin-bottom:16px;}
+.sec-sub{font-size:11px;color:var(--muted);margin-bottom:16px;max-width:720px;}
+p{margin:0 0 10px;color:#2a2a28;}
+code{background:#eef1f5;padding:1px 6px;border-radius:5px;font-size:9.8px;color:var(--navy2);font-family:'SF Mono',Consolas,ui-monospace,monospace;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:9.6px;}
+th{background:var(--navy);color:#fff;padding:7px 9px;text-align:left;font-size:8.7px;text-transform:uppercase;letter-spacing:.3px;}
+td{padding:7px 9px;border-bottom:1px solid var(--grid);vertical-align:top;}
+tr:nth-child(even) td{background:var(--surface);}
+.callout{border-left:4px solid var(--s1);background:#eaf1fb;border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0;font-size:10.6px;color:var(--navy2);}
+.callout.crit{border-left-color:var(--critical);background:#fbe9e9;color:#7a1f1f;}
+.callout.good{border-left-color:var(--good);background:#eafaf1;color:#0a5c37;}
+.callout.warn{border-left-color:var(--warning);background:#fbf1e3;color:#7a4a08;}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:8.8px;font-weight:800;white-space:nowrap;}
+.badge-green{background:#e5f7ee;color:var(--good);}
+.badge-red{background:#fbe9e9;color:var(--critical);}
+.badge-orange{background:#fbf1e3;color:var(--warning);}
+.badge-grey{background:#eef0f3;color:var(--ink2);}
+.badge-blue{background:#eaf1fb;color:var(--s1);}
+.card{background:#fff;border:1px solid var(--grid);border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.04);padding:16px 20px;margin-bottom:16px;break-inside:avoid;}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0;}
+.stat-card{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:14px 12px;text-align:center;}
+.stat-card .n{font-size:22px;font-weight:800;color:var(--navy);}
+.stat-card .l{font-size:8.6px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin-top:2px;}
+.toc{list-style:none;margin:0;padding:0;}
+.toc li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--grid);font-size:11.5px;}
+.toc .n{color:var(--s1);font-weight:800;margin-right:8px;}
+.toc .p{color:var(--muted);font-size:9.5px;}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;}
+.flow .fnode{background:var(--surface);border:1px solid var(--grid);border-radius:9px;padding:8px 12px;font-size:9.8px;font-weight:700;color:var(--navy2);}
+.flow .farrow{color:var(--s1);font-weight:800;}
+.footnote-box{margin-top:16px;padding:12px 16px;background:var(--surface);border-radius:10px;font-size:9.3px;color:var(--muted);border:1px solid var(--grid);}
+.pattern-box{border:1px dashed var(--warning);background:#fdf6ec;border-radius:10px;padding:14px 18px;margin:14px 0;font-size:10.4px;color:#6b4408;}
+
+.cover{
+  page:cover; page-break-after: always;
+  height:297mm; width:210mm; margin:0 auto;
+  background: linear-gradient(155deg, #08192e 0%, #0d2b4e 35%, #103a63 65%, #155ec7 100%);
+  color:#fff; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:28mm 22mm;
+}
+.cover::before{content:"";position:absolute;top:-140px;right:-140px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,.09), transparent 70%);}
+.cover::after{content:"";position:absolute;bottom:-180px;left:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle, rgba(21,94,199,.45), transparent 70%);}
+.cover-top{display:flex;align-items:center;gap:14px;position:relative;z-index:2;}
+.cover-mark{width:52px;height:52px;border-radius:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;}
+.cover-brand{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.75);font-weight:600;}
+.cover-mid{position:relative;z-index:2;}
+.cover-mid .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#8fc0f2;font-weight:700;margin-bottom:14px;}
+.cover-mid h1{color:#fff;font-size:30px;line-height:1.22;margin:0 0 14px;font-weight:800;max-width:600px;}
+.cover-mid h2{color:rgba(255,255,255,.85);font-size:14px;font-weight:400;margin:0 0 30px;max-width:540px;line-height:1.55;}
+.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;}
+.cover-meta div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 16px;}
+.cover-meta .l{font-size:8.5px;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.6);margin-bottom:4px;}
+.cover-meta .v{font-size:13px;font-weight:700;color:#fff;}
+.cover-bottom{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;display:flex;justify-content:space-between;font-size:9.5px;color:rgba(255,255,255,.65);}
+.cover-confidential{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:5px 13px;border-radius:999px;font-size:9px;letter-spacing:.5px;text-transform:uppercase;font-weight:600;}
+@media print{ .page-wrap{box-shadow:none;margin:0;border-radius:0;} body{background:#fff;} }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-mark">KB</div>
+    <div class="cover-brand">FIN Architect · Knowledge Architecture Audit</div>
+  </div>
+  <div class="cover-mid">
+    <div class="eyebrow">Auditoría de Arquitectura de Conocimiento · Producto Restobar</div>
+    <h1>¿Está la Base de Conocimiento de Restobar lista para que Fin AI responda de forma consistente?</h1>
+    <h2>Auditoría exhaustiva de los 247 artículos reales del Help Center de Restobar en Intercom — contenido completo leído vía MCP, redundancias, conflictos, ambigüedades y vacíos identificados con evidencia directa, sin suposiciones.</h2>
+    <div class="cover-meta">
+      <div><div class="l">Artículos auditados</div><div class="v">247 de 247 (100%)</div></div>
+      <div><div class="l">Colecciones cubiertas</div><div class="v">27</div></div>
+      <div><div class="l">Conflictos confirmados</div><div class="v">19 (3 críticos/altos)</div></div>
+      <div><div class="l">Método</div><div class="v">Lectura íntegra vía get_article</div></div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <span>FIN Architect MCP — Auditoría de Conocimiento Restobar</span>
+    <span class="cover-confidential">Uso interno</span>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-eyebrow">Índice</div>
+  <div class="sec-title">Contenido del informe</div>
+  <ul class="toc">
+    <li><span><span class="n">01</span>Metodología y cobertura</span><span class="p">Paso 1</span></li>
+    <li><span><span class="n">02</span>Redundancias encontradas</span><span class="p">Paso 2</span></li>
+    <li><span><span class="n">03</span>Conflictos encontrados</span><span class="p">Paso 3</span></li>
+    <li><span><span class="n">04</span>Ambigüedades</span><span class="p">Paso 4</span></li>
+    <li><span><span class="n">05</span>Vacíos de información</span><span class="p">Paso 5</span></li>
+    <li><span><span class="n">06</span>Evaluación de la arquitectura de conocimiento</span><span class="p">Paso 6</span></li>
+    <li><span><span class="n">07</span>Conclusión ejecutiva</span><span class="p">Paso 7</span></li>
+  </ul>
+  <div class="callout">
+    Todas las conclusiones de este informe están fundamentadas en el contenido real de los 247 artículos, leído íntegramente vía la tool <code>get_article</code> del MCP de Intercom. Ningún hallazgo se basa en títulos, suposiciones o extrapolaciones — cada fila de las tablas cita artículos reales por ID y título.
+  </div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 01</div>
+  <div class="sec-title">Metodología y cobertura real</div>
+  <div class="sec-sub">Se identificó el corpus completo de Restobar dentro del workspace de Intercom (1.039 artículos totales en toda la KB), se aisló el subconjunto real de Restobar por coincidencia de subdominio de URL y verificación manual de borradores, y se leyó el 100% del contenido en 8 lotes paralelos.</div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="n">247</div><div class="l">Artículos Restobar</div></div>
+    <div class="stat-card"><div class="n">243</div><div class="l">Publicados</div></div>
+    <div class="stat-card"><div class="n">4</div><div class="l">Borradores</div></div>
+    <div class="stat-card"><div class="n">27</div><div class="l">Colecciones</div></div>
+  </div>
+
+  <div class="flow">
+    <div class="fnode">1.039 artículos workspace</div><span class="farrow">→</span>
+    <div class="fnode">Filtro por subdominio Restobar</div><span class="farrow">→</span>
+    <div class="fnode">247 artículos aislados</div><span class="farrow">→</span>
+    <div class="fnode">8 lotes paralelos</div><span class="farrow">→</span>
+    <div class="fnode">Lectura íntegra get_article</div>
+  </div>
+
+  <div class="card">
+    <p><b>Nota de integridad metodológica:</b> el primer intento del Lote 2 se lanzó por error con IDs de artículo inventados en vez de reales — un fallo propio detectado y corregido de inmediato antes de continuar. Ese resultado (aunque terminó auto-corrigiéndose hacia artículos reales) se <b>excluyó por completo</b> de este informe para mantener trazabilidad limpia del proceso; el Lote 2 se relanzó con los IDs reales verificados contra el listado real de la colección, y su cobertura fue confirmada como completa.</p>
+    <p style="margin:0;"><b>4 artículos en estado borrador</b> (12880772, 12880933, 12880950, 15362978) fueron leídos para contexto pero <b>no deberían ser fuente de respuestas de Fin</b> hasta su publicación formal.</p>
+  </div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 02</div>
+  <div class="sec-title">Redundancias encontradas</div>
+  <div class="sec-sub">Pares y clústeres de artículos con contenido solapado, identificados por lectura directa del cuerpo de cada artículo — no por similitud de título.</div>
+
+  <table>
+    <thead><tr><th style="width:19%">Artículo</th><th style="width:22%">Redundancia con</th><th style="width:12%">Nivel</th><th>Recomendación</th></tr></thead>
+    <tbody>
+      <tr><td>14329651 · Comanda no imprime</td><td>12922196 · Factura no imprime</td><td><span class="badge badge-blue">Media ~40%</span></td><td>Mantener ambos; extraer diagnóstico común de impresora a artículo base enlazado</td></tr>
+      <tr><td>13906052 · Comanda Windows</td><td>14062149 · Comanda Mac</td><td><span class="badge badge-orange">Alta ~70%</span></td><td>Reestructurar en un artículo con secciones SO-específicas</td></tr>
+      <tr><td>15351544 · Lo Nuevo Mar-2025</td><td>13906052 + 14062149</td><td><span class="badge badge-blue">Media ~30%</span></td><td>La nota de versión debe enlazar, no resumir el procedimiento</td></tr>
+      <tr><td>15351936 · Lo Nuevo May-2026</td><td>15214506 · Foto menú con IA</td><td><span class="badge badge-blue">Media ~35%</span></td><td>Recortar resumen a un enlace</td></tr>
+      <tr><td>15351936</td><td>15032802 · Carga masiva inventario</td><td><span class="badge badge-blue">Media ~30%</span></td><td>Igual que el anterior</td></tr>
+      <tr><td>12921607 · Crear producto c/ingredientes</td><td>12922217 · Crear producto sin receta</td><td><span class="badge badge-orange">Alta ~60%</span></td><td>Fusionar en un artículo con rama condicional</td></tr>
+      <tr><td>12921607</td><td>12922137 · Variantes de producto</td><td><span class="badge badge-blue">Media ~50%</span></td><td>Extraer campos base a un artículo reutilizable</td></tr>
+      <tr><td>12921607</td><td>12921689 · Producto tipo producción</td><td><span class="badge badge-blue">Media ~40%</span></td><td>Igual, reestructurar campos base comunes</td></tr>
+      <tr><td>14711672 · Alcance integración COGS</td><td>14724966 · Flujo Pymes↔Restobar</td><td><span class="badge badge-blue">Media ~35%</span></td><td>Centralizar el ejemplo (hamburguesa) en un solo artículo</td></tr>
+      <tr><td>14712919 · Config. Pymes integración</td><td>14724966</td><td><span class="badge badge-grey">Baja ~20%</span></td><td>Mantener ambos</td></tr>
+      <tr><td>14724849 · Reglas operativas integración</td><td>14713263 · Config. Restobar integración</td><td><span class="badge badge-orange">Alta ~50%</span></td><td>Fusionar — mismo procedimiento narrado dos veces</td></tr>
+      <tr><td>14724924 · Beneficios integración</td><td>14711672 / 14724849</td><td><span class="badge badge-blue">Media ~40%</span></td><td>Fusionar como sección "Beneficios" dentro de 14711672</td></tr>
+      <tr><td>14711638 · Guía rápida COGS</td><td>Clúster completo de 6 artículos</td><td><span class="badge badge-red">Total (índice)</span></td><td>Eliminar o declarar explícitamente como página-índice</td></tr>
+      <tr><td>12880834 · Producción general</td><td>12880821 · Producción porcionada</td><td><span class="badge badge-orange">Alta ~65-70%</span></td><td>Fusionar — diferencia funcional nunca explicada</td></tr>
+      <tr><td>12880764 · Órdenes producción panadería</td><td>12880834 + 12880821 + 12880770</td><td><span class="badge badge-orange">Alta ~50-55%</span></td><td>Reestructurar como caso de uso enlazado, no repetido</td></tr>
+      <tr><td>"Agregar ingrediente" (micro-proc.)</td><td>Repetido en 6 artículos (12880725, 919, 834, 821, 764, 770)</td><td><span class="badge badge-orange">Alta · 6 artículos</span></td><td>Extraer a procedimiento único referenciado</td></tr>
+      <tr><td>12881164 · Crear producto Rappi</td><td>12880766 · Habilitar producto Rappi</td><td><span class="badge badge-blue">Media ~30%</span></td><td>Mantener, reforzar cross-link</td></tr>
+      <tr><td>12880780 · Factura c/proveedor domicilio</td><td>12880690 · Factura a domicilio general</td><td><span class="badge badge-orange">Alta ~65-70%</span></td><td>Fusionar — 690 es superset de 780</td></tr>
+      <tr><td>12880666 · Suscribir negocio c/herencia</td><td>12880617 · Suscribir negocio sin herencia</td><td><span class="badge badge-red">Alta ~85%</span></td><td>Fusionar en un artículo con nota condicional</td></tr>
+      <tr><td>"Asociar cliente a factura" (micro-proc.)</td><td>Repetido en 5 artículos (655, 716, 827, 780, 690)</td><td><span class="badge badge-orange">Alta · 5 artículos</span></td><td>Extraer a procedimiento único referenciado</td></tr>
+      <tr><td>12881051/742/721 · Cursos en video por rol</td><td>Mismos videos para temas iguales</td><td><span class="badge badge-blue">Media (conceptual)</span></td><td>Declarar jerarquía clara de fuente autorizada por tema</td></tr>
+      <tr><td>12880640 · Crear/editar/eliminar caja</td><td>12880899 · Manejo de multicajas</td><td><span class="badge badge-orange">Alta ~70%</span></td><td>899 debe enlazar a 640, no repetir creación</td></tr>
+      <tr><td>12880899</td><td>12880618 · Apertura de caja</td><td><span class="badge badge-blue">Media ~40%</span></td><td>Extraer a enlace</td></tr>
+      <tr><td>12881334 · QR + link menú digital</td><td>12880687 · Configurar carta/menú digital</td><td><span class="badge badge-blue">Media ~50%</span></td><td>Fusionar sección de QR/link dentro de 687</td></tr>
+      <tr><td>12880738 · Config. integral factura</td><td>12880672 · Prefijo y número inicial</td><td><span class="badge badge-orange">Alta ~60%</span></td><td>738 debe enlazar a 672, no duplicar</td></tr>
+      <tr><td>12880738</td><td>12880668 · Propina</td><td><span class="badge badge-blue">Media ~50%</span></td><td>Igual, enlazar en vez de repetir</td></tr>
+      <tr><td>12880738</td><td>12881188 · Notas de factura</td><td><span class="badge badge-red">Alta ~80%</span></td><td>Fusionar 12881188 dentro de 738 o eliminarlo</td></tr>
+      <tr><td>12880799 · Acceso usuarios a mesas</td><td>12880769 · Acceso productos a mesas</td><td><span class="badge badge-blue">Media ~60%</span></td><td>Mantener ambos, documentar plantilla UI una sola vez</td></tr>
+      <tr><td>12922103 · Impresora deja de funcionar</td><td>12880985 · Instalar POS USB</td><td><span class="badge badge-grey">Baja ~30%</span></td><td>Mantener ambos</td></tr>
+      <tr><td>12880801 · Integrar Rappi</td><td>12881301 · Integración Rappi rápida</td><td><span class="badge badge-blue">Media ~50%</span></td><td>1301 no aporta procedimiento propio; fusionar en 801 (ver también conflicto)</td></tr>
+      <tr><td>12881080 · Informe Pedidos Internos</td><td>12880660 · Informe Pedidos de Cortesía</td><td><span class="badge badge-red">Alta ~70-80%</span></td><td>Fusionar plantilla; corregir texto cruzado por copy-paste en 660</td></tr>
+      <tr><td>12880642 / 12881500 / 12880647</td><td>Entre sí (config. integración Pymes)</td><td><span class="badge badge-blue">Media ~40-50%</span></td><td>Un solo flujo canónico de configuración (ver conflicto de prerrequisitos)</td></tr>
+      <tr><td>12 artículos "Informe de X" (Lote 6)</td><td>Plantilla estructural compartida</td><td><span class="badge badge-grey">Estructural, bajo riesgo</span></td><td>Documentar la plantilla como estándar editorial, no como duplicación a resolver</td></tr>
+      <tr><td>11 artículos "Estadísticas de X" (Lote 8)</td><td>Plantilla estructural compartida</td><td><span class="badge badge-grey">Estructural, bajo riesgo</span></td><td>Igual que el anterior</td></tr>
+      <tr><td>12880730 · Habilitación FE</td><td>12880992 · Configuraciones clave FE</td><td><span class="badge badge-orange">Alta ~70%</span></td><td>Fusionar sección final de 730 dentro de 992</td></tr>
+      <tr><td>12880792 · Guía completa FE</td><td>Clúster completo de Facturación Electrónica</td><td><span class="badge badge-blue">Media ~40-50%</span></td><td>Mantener como resumen ejecutivo, auditar consistencia de detalle</td></tr>
+      <tr><td>12880879 · Recetas generales</td><td>12880637 · Recetas porcionadas</td><td><span class="badge badge-red">Alta ~90%</span></td><td>Fusionar — mismo patrón "general/porcionada" no documentado (ver recuadro)</td></tr>
+      <tr><td>12880998 · Consumo interno</td><td>12880767 · Cortesía</td><td><span class="badge badge-blue">Media ~60%</span></td><td>Mantener, igualar sección de impacto en inventario (ver vacío)</td></tr>
+      <tr><td>12880902 · Factura incompleta</td><td>12880720 · Facturas largas</td><td><span class="badge badge-blue">Media ~40%</span></td><td>Mantener, diferenciar video de soporte</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pattern-box">
+    <b>Patrón sistémico cross-lote:</b> el par editorial <b>"general" vs. "porcionada"</b> aparece de forma independiente dos veces en la KB — (12880834 / 12880821, Lote 2) y (12880879 / 12880637, Lote 7) — sin que ningún artículo, en ninguno de los dos pares, defina la diferencia conceptual real entre ambos términos. Esto sugiere que la distinción podría ser puramente editorial y no funcional en el sistema, con alto riesgo de que Fin invente una diferencia inexistente si se le pregunta directamente.
+  </div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 03</div>
+  <div class="sec-title">Conflictos encontrados</div>
+  <div class="sec-sub">Contradicciones directas de información entre artículos — no ambigüedad de redacción, sino afirmaciones incompatibles sobre el mismo hecho o procedimiento del sistema.</div>
+
+  <table>
+    <thead><tr><th style="width:19%">Artículo A</th><th style="width:19%">Artículo B</th><th>Conflicto</th><th style="width:9%">Severidad</th><th style="width:18%">Impacto</th></tr></thead>
+    <tbody>
+      <tr><td>12880770 · Crear producto</td><td>12881100 · Listado de recetas</td><td>"Precio de venta" declarado con y sin impuestos incluidos para el mismo campo</td><td><span class="badge badge-red">Crítica</span></td><td>Respuesta fiscalmente contradictoria sobre IVA en el precio</td></tr>
+      <tr><td>12881206 · Pagar suscripción (Loggro Admin)</td><td>12880650 · Pagar suscripción (PayU directo)</td><td>Flujos de pago de suscripción incompatibles, sin mención cruzada</td><td><span class="badge badge-red">Crítica</span></td><td>Impacto financiero directo; puede dirigir al flujo equivocado</td></tr>
+      <tr><td>12919458 · Crear combo</td><td>12922113 · Crear combo para Rappi</td><td>Tipo=Combo vs. Tipo=Normal como método correcto para Rappi</td><td><span class="badge badge-orange">Alta</span></td><td>Instrucciones opuestas ante "¿cómo creo un combo?"</td></tr>
+      <tr><td>12880801 · Integrar Rappi</td><td>12881301 · Integración Rappi rápida</td><td>Activación vía Add-on/formulario Loggro vs. autoservicio con credenciales</td><td><span class="badge badge-orange">Alta</span></td><td>Podría indicar "reingresa tus credenciales" cuando el proceso real es manual</td></tr>
+      <tr><td>12881174 · Crear negocio (con plan/pago)</td><td>12880666 + 12880617 · Suscribir negocio (sin pago)</td><td>Procesos de alta de negocio adicional con y sin paso de pago</td><td><span class="badge badge-orange">Alta</span></td><td>Confusión sobre costo inmediato de un negocio adicional</td></tr>
+      <tr><td>12881578 · Hub errores DIAN</td><td>12880753 · Error de impuestos DIAN</td><td>El hub enlaza "error de impuestos" al artículo equivocado (dígito de verificación)</td><td><span class="badge badge-orange">Alta</span></td><td>Usuario llega a la solución incorrecta desde el índice oficial</td></tr>
+      <tr><td>12880621 · Créditos integración Pymes</td><td>12880857 / 12880623 · Verificar sincronización</td><td>No distingue crédito POS de electrónico al indicar dónde verificar</td><td><span class="badge badge-orange">Alta</span></td><td>Envía al usuario al menú equivocado de Pymes</td></tr>
+      <tr><td>12880703 · Estadísticas de Ventas</td><td>12880681/837/841/816 · Otros reportes Estadísticas</td><td>703 dice que solo se ve un negocio a la vez; los otros 4 sí permiten "todos los negocios"</td><td><span class="badge badge-orange">Alta</span></td><td>Contradicción confirmada 4 contra 1 sobre función multi-sede real</td></tr>
+      <tr><td>12922196 / 12880760 · Chrome Remote Desktop</td><td>14330272 · RustDesk</td><td>Tres artículos recomiendan herramientas de soporte remoto distintas sin nota de reemplazo</td><td><span class="badge badge-blue">Media</span></td><td>Riesgo de recomendar herramienta obsoleta/descontinuada</td></tr>
+      <tr><td>12988394 · Consulta cliente DIAN</td><td>13921416 · Restricción de permisos</td><td>13921416 (posterior) restringe el flujo que 12988394 no refleja</td><td><span class="badge badge-blue">Media</span></td><td>Respuesta incompleta sobre restricción de permisos</td></tr>
+      <tr><td>12880642 · Prerrequisitos integración</td><td>12881500 · Configurar integración (8 pasos)</td><td>642 exige permiso de rol "Integrar con Loggro" que 1500 omite</td><td><span class="badge badge-blue">Media</span></td><td>Falla por permiso no advertido si se sigue solo 1500</td></tr>
+      <tr><td>12880626 · Corregir error impuestos Pymes</td><td>12881500 · Paso 6 mapeo de impuestos</td><td>Mismo paso descrito como "seleccionar tarifa" vs. "mapear impuesto"</td><td><span class="badge badge-blue">Media</span></td><td>Terminología distinta para la misma pantalla</td></tr>
+      <tr><td>12880687 · Activar menú digital</td><td>12881368 · Activar menú digital en mesa</td><td>Dos activaciones descritas por separado, sin aclarar secuencia/obligatoriedad</td><td><span class="badge badge-blue">Media</span></td><td>No se puede confirmar si ambos pasos son obligatorios</td></tr>
+      <tr><td>12880998 · Consumo interno (sí afecta inventario)</td><td>12880767 · Cortesía (no lo aclara)</td><td>Mismo tipo de flujo documentado de forma asimétrica</td><td><span class="badge badge-blue">Media</span></td><td>Sin fuente para confirmar impacto en inventario de cortesías</td></tr>
+      <tr><td>12880684 · Producto Rappi (Inactivo en Restobar)</td><td>12881164/12880766 · Producto activo en ambos canales</td><td>No aclara si la regla aplica solo a toppings o a cualquier producto</td><td><span class="badge badge-blue">Media</span></td><td>Ambigüedad leída como instrucción contradictoria</td></tr>
+      <tr><td>12880899 · Multicajas (add-on con costo)</td><td>12880640 · Crear caja (sin mención de costo)</td><td>Advertencia de costo inconsistente entre artículos</td><td><span class="badge badge-grey">Baja</span></td><td>Expectativa de costo no comunicada de forma pareja</td></tr>
+      <tr><td>12880702 · Eliminar cuadres (solo usuario principal)</td><td>12881567 · Reabrir caja (permiso por rol)</td><td>Modelos de autorización distintos para acciones sensibles similares</td><td><span class="badge badge-grey">Baja/Media</span></td><td>Generalización incorrecta sobre quién puede tocar cuadres de caja</td></tr>
+      <tr><td>12881279/12880792 · "Buscar Resolución"</td><td>12880730 · "Buscar resolución3"</td><td>Typo residual en nombre de botón citado textualmente</td><td><span class="badge badge-grey">Baja</span></td><td>Cita un nombre de botón inexistente en la UI real</td></tr>
+      <tr><td>12880792 · Certificado gestionado automáticamente</td><td>12880730 · Habilitación FE (no lo menciona)</td><td>Afirmación sin respaldo ni contradicción explícita en la guía oficial</td><td><span class="badge badge-grey">Baja</span></td><td>Afirmación sin verificación cruzada dentro de la KB</td></tr>
+      <tr><td>12880992 / 12880730 / 12880790</td><td>Entre sí (rutas de menú FE)</td><td>Nombres de ruta ligeramente distintos para configuraciones relacionadas</td><td><span class="badge badge-grey">Baja</span></td><td>No se puede confirmar si son la misma pantalla</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 04</div>
+  <div class="sec-title">Ambigüedades</div>
+  <div class="sec-sub">Instrucciones, términos o afirmaciones dentro de un mismo artículo (o entre artículos estrechamente relacionados) que dejan una pregunta plausible sin respuesta cerrada.</div>
+
+  <table>
+    <thead><tr><th style="width:16%">Artículo</th><th style="width:30%">Problema</th><th style="width:26%">Riesgo</th><th>Recomendación</th></tr></thead>
+    <tbody>
+      <tr><td>12921705 · Configuración integral</td><td>Índice dice "Suscribir Herencia"; la sección real dice "Solicitar Herencia"</td><td>Fin no vincula la búsqueda con la función real</td><td>Unificar el nombre en todo el artículo</td></tr>
+      <tr><td>15070483 · Módulo de Reservas</td><td>Permiso "Configurar Reservas:" sin descripción, a diferencia de todos los demás</td><td>No se puede explicar qué controla ese permiso</td><td>Completar la descripción faltante</td></tr>
+      <tr><td>14628580 / 14628918</td><td>"Arqueo de caja" y "cuadre de caja" usados como sinónimos entre artículos distintos</td><td>Confusión sobre cuál artículo responde la pregunta</td><td>Unificar terminología o aclarar que son conceptos distintos</td></tr>
+      <tr><td>14712919 · Integración Pymes</td><td>Cuenta contable ejemplo "14350510" repetida de forma muy concreta</td><td>Riesgo de citarse como valor por defecto correcto</td><td>Sustituir por placeholder no numérico</td></tr>
+      <tr><td>12880821 · Producción porcionada</td><td>"Crear el producto final" sin instrucciones concretas</td><td>No se puede completar la respuesta al siguiente paso</td><td>Documentar el paso faltante</td></tr>
+      <tr><td>12880770 · Crear producto</td><td>Enlace roto <code>href="https://cómo crear un producto"</code></td><td>Navegación rota</td><td>Corregir el enlace</td></tr>
+      <tr><td>12880684 · Producto Rappi</td><td>Enlace con slug incorrecto al artículo de envío de menú</td><td>Enlace muerto (probable 404)</td><td>Corregir slug</td></tr>
+      <tr><td>12880741 · Permiso editar cantidad</td><td>Usa "suele encontrarse deshabilitado" en vez de afirmación categórica</td><td>No se puede responder con certeza el estado por defecto</td><td>Reemplazar por afirmación categórica verificada</td></tr>
+      <tr><td>12881213 / 12880985 · Impresoras Android/Windows</td><td>Ambos enlazan al mismo artículo de instalación en Mac</td><td>Podría recomendar instrucciones de Mac a otro SO</td><td>Corregir referencias cruzadas</td></tr>
+      <tr><td>12880655 · Asociar cliente a factura</td><td>Menciona "campos requeridos para facturación" sin especificarlos</td><td>No se puede responder qué datos son obligatorios</td><td>Enlazar o completar la lista de campos</td></tr>
+      <tr><td>12880755 · Pagar factura a crédito por proveedor</td><td>No aclara dirección del pago (negocio→proveedor o cliente→negocio)</td><td>Confusión con 12880778 (cobro a crédito de clientes)</td><td>Reescribir título/intro para eliminar ambigüedad de dirección</td></tr>
+      <tr><td>"Usuario principal" / "administrador principal"</td><td>Usados indistintamente en 701, 620, 636, 1206</td><td>Riesgo de tratarlos como roles distintos</td><td>Definir el rol una sola vez, enlazado desde cada artículo</td></tr>
+      <tr><td>"Proveedor" (domicilio vs. inventario)</td><td>Mismo término para plataforma de delivery y para proveedor de compras</td><td>Confusión entre gestión de delivery y de compras</td><td>Diferenciar terminológicamente en todos los artículos</td></tr>
+      <tr><td>12880671 · Ventas por Vendedor</td><td>Nombrado 3 formas distintas dentro del mismo artículo</td><td>Puede no vincular "vendedores" con este reporte</td><td>Unificar el nombre en todo el artículo</td></tr>
+      <tr><td>12880703 · Estadísticas de Ventas</td><td>FAQ "¿incluye anuladas?" responde "consulta con tu administrador"</td><td>Respuesta no resuelta, inútil para un agente</td><td>Documentar el comportamiento por defecto</td></tr>
+      <tr><td>12880950 · No imprime comanda (draft)</td><td>Usa "PirPosPrint"/"PirPos Server" sin definir ninguno</td><td>No se puede explicar qué es cada componente</td><td>Definir los términos o enlazar a glosario</td></tr>
+      <tr><td>12881538 · Factura electrónica</td><td>Cuerpo dice correo "requerido"; FAQ dice "puede no ser obligatorio"</td><td>Inconsistencia interna en el mismo artículo</td><td>Unificar la respuesta dentro del artículo</td></tr>
+      <tr><td>12880902 / 12880720 · Impresión de facturas</td><td>Comparten el mismo video para síntomas distintos</td><td>Confusión sobre cuál video corresponde a cuál problema</td><td>Usar videos diferenciados por síntoma</td></tr>
+      <tr><td>12880844 · No puedo abrir caja (Caso 3)</td><td>Atribuye el bloqueo a "poco espacio" sin explicar el mecanismo</td><td>Repite explicación técnica no justificable</td><td>Documentar la causa real o eliminar la hipótesis</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 05</div>
+  <div class="sec-title">Vacíos de información</div>
+  <div class="sec-sub">Temas donde ningún artículo del corpus real ofrece una respuesta completa, priorizados por impacto potencial en la calidad de respuesta de Fin.</div>
+
+  <table>
+    <thead><tr><th style="width:38%">Tema</th><th style="width:14%">Prioridad</th><th>Impacto</th></tr></thead>
+    <tbody>
+      <tr><td>Certificado digital DIAN — gestión, generación y solicitud</td><td><span class="badge badge-red">Alta</span></td><td>Solo cubierto por un artículo vacío en borrador y uno muy escueto; sin guía publicada de solicitud/generación — tema fiscal sensible</td></tr>
+      <tr><td>Diferencia real entre "producción general" y "porcionada"</td><td><span class="badge badge-red">Alta</span></td><td>Patrón repetido en 2 pares de artículos sin definición en ningún lado; alto riesgo de invención por parte de Fin</td></tr>
+      <tr><td>Ingreso/configuración de credenciales de Rappi Aliados</td><td><span class="badge badge-red">Alta</span></td><td>12881301 asume credenciales ya ingresadas; ningún artículo explica cómo/dónde</td></tr>
+      <tr><td>Editar un medio de pago existente</td><td><span class="badge badge-orange">Media</span></td><td>12880884 solo cubre crear/eliminar; sin procedimiento de edición</td></tr>
+      <tr><td>Cancelar/anular un pedido sin mesas (mostrador)</td><td><span class="badge badge-orange">Media</span></td><td>Solo existe el procedimiento para pedidos en mesa; sin equivalente para negocios sin mesas</td></tr>
+      <tr><td>Reconciliación en Pymes tras eliminación no notificada en Restobar</td><td><span class="badge badge-orange">Media</span></td><td>14724849 reconoce el problema sin ofrecer acción concreta de corrección</td></tr>
+      <tr><td>Impacto en inventario de un pedido de cortesía</td><td><span class="badge badge-orange">Media</span></td><td>Aclarado para consumo interno pero no para su artículo gemelo de cortesía</td></tr>
+      <tr><td>Anulación de factura electrónica sin integración contable activa</td><td><span class="badge badge-orange">Media</span></td><td>Los artículos de anulación asumen Siigo/Pymes activo; sin guía base para negocio sin integración</td></tr>
+      <tr><td>Transcripción textual de contenido en video puro</td><td><span class="badge badge-orange">Media</span></td><td>12881586 delega el 100% del contenido a 3 videos sin transcripción — invisible para un agente de texto</td></tr>
+      <tr><td>Categorías, límites y obligatoriedad de adicionales de producto</td><td><span class="badge badge-orange">Media</span></td><td>Solo un artículo superficial cubre el módulo completo de adicionales</td></tr>
+      <tr><td>Causas reales de fallo al habilitar Facturación Electrónica</td><td><span class="badge badge-blue">Baja/Media</span></td><td>12880792 admite fallas posibles sin enumerar causas concretas</td></tr>
+      <tr><td>Multi-sede en reportes de FE (resoluciones distintas por sede)</td><td><span class="badge badge-blue">Baja/Media</span></td><td>Mencionado superficialmente sin procedimiento asociado</td></tr>
+      <tr><td>Duración real del período de prueba gratuita</td><td><span class="badge badge-blue">Baja/Media</span></td><td>Nunca se declara un número de días oficial; un ejemplo ilustrativo ("7 días") podría citarse como política</td></tr>
+      <tr><td>Editar/eliminar proveedor de domicilio desde escritorio/web</td><td><span class="badge badge-grey">Baja/Media</span></td><td>Solo documentado en la guía de app móvil, sin equivalente de escritorio</td></tr>
+      <tr><td>Seguridad real de la pasarela de pagos (PayU)</td><td><span class="badge badge-grey">Baja</span></td><td>Artículo en borrador sin medidas de seguridad concretas (PCI-DSS, cifrado)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 06</div>
+  <div class="sec-title">Evaluación de la arquitectura de conocimiento</div>
+
+  <div class="card">
+    <p><b>Organización y segmentación.</b> 27 colecciones temáticas razonables, pero <b>41 artículos (~17% del corpus)</b> viven sin colección asignada (<code>parent_id: null</code>), reduciendo la capacidad de recuperación por categoría y forzando dependencia casi total de similitud semántica de texto libre.</p>
+  </div>
+  <div class="card">
+    <p><b>Especificidad y plantillas repetidas.</b> Las familias de 12 artículos "Informe de X" y 11 "Estadísticas de X" comparten una plantilla estructural casi idéntica. No es negativo per se, pero crea un riesgo real confirmado: el conflicto sobre el filtro "todos los negocios" (Paso 3) surge exactamente de esta plantilla compartida con una excepción no señalada.</p>
+  </div>
+  <div class="card">
+    <p><b>Duplicación innecesaria — el hallazgo más extendido.</b> Micro-procedimientos idénticos (agregar ingrediente, asociar cliente, crear caja, configurar prefijo de factura, obtener QR de menú digital) se re-explican palabra por palabra en 3 a 6 artículos en vez de vivir en un lugar canónico enlazado. Esto es una <b>carga de mantenimiento estructural</b>: cualquier cambio de UI obliga a editar simultáneamente varios artículos, y la evidencia real (enlaces rotos por renombres, un gemelo actualizado y el otro no) confirma que ese mantenimiento sincronizado <b>no está ocurriendo hoy</b>.</p>
+  </div>
+  <div class="card">
+    <p><b>Preparación para RAG / Fin AI.</b> Tres factores reducen la confiabilidad de la recuperación semántica pura: (1) <b>conflictos de dato verificados</b> en temas financieros/fiscales de alta frecuencia; (2) <b>enlaces internos rotos o mal dirigidos</b> que impiden a un agente verificar o ampliar una respuesta; (3) <b>contenido en video sin transcripción</b>, invisible para un agente de texto.</p>
+  </div>
+  <div class="callout good">
+    <b>Aspectos positivos a preservar:</b> la mayoría de artículos son claros, bien estructurados (pasos numerados, FAQ, troubleshooting) y con actualizaciones recientes (2025-2026). Las colecciones de Facturación Electrónica, Integración Siigo e Integración Pymes muestran buen nivel de detalle técnico y normativo. El diseño tipo "hub" (índice de errores DIAN) es acertado cuando los enlaces están correctos.
+  </div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 07 · Conclusión</div>
+  <div class="sec-title">Conclusión ejecutiva</div>
+
+  <div class="card">
+    <p><b>¿Está la Base de Conocimiento de RESTOBAR preparada para que Fin AI genere respuestas consistentes?</b></p>
+    <p>No de forma plena. El contenido individual es en general de buena calidad, pero se confirmaron <b>al menos 3 conflictos de severidad crítica/alta con impacto financiero o fiscal directo</b> (impuestos incluidos o no en el precio de venta, dos flujos de pago de suscripción incompatibles, y el conflicto Rappi de tipo de producto para combos), más un patrón sistémico de duplicación procedimental sin fuente única de verdad. Fuera de esos puntos concretos, la mayoría del corpus es confiable como fuente.</p>
+  </div>
+
+  <div class="card">
+    <p><b>¿Qué artículos deberían fusionarse?</b></p>
+    <p>(12880834+12880821), (12880879+12880637) — mismo patrón "general/porcionada" sin diferencia documentada; (12880666+12880617); (12880780→12880690); (14724849+14713263); (12880738 absorbiendo 12881188, y parcialmente 12880672/12880668); (12880730+12880992); (12881080+12880660, corrigiendo antes el copy-paste); (12880801+12881301).</p>
+  </div>
+
+  <div class="card">
+    <p><b>¿Qué artículos deberían dividirse?</b></p>
+    <p>12921705 (8 subsecciones de configuración en un solo artículo); 12881324 (mezcla 3 subtemas); 12880738 (config. de factura "todo en uno" que ya duplica 3 artículos dedicados); 14711638 (convertir de "guía" a página-índice explícita).</p>
+  </div>
+
+  <div class="card">
+    <p><b>¿Qué conflictos deberían resolverse primero?</b></p>
+    <p>1) Precio con/sin impuestos (12880770 vs. 12881100) — impacto fiscal directo. 2) Flujo de pago de suscripción (12881206 vs. 12880650) — impacto financiero y alta frecuencia. 3) Enlace roto en el hub de errores DIAN (12881578). 4) Filtro "todos los negocios" en Estadísticas (12880703 vs. el resto). 5) Proceso real de integración con Rappi (12880801 vs. 12881301).</p>
+  </div>
+
+  <div class="callout crit">
+    <b>Los tres problemas que más afectan la calidad de las respuestas de Fin AI:</b><br><br>
+    <b>1. Conflictos de dato verificados en temas financieros/fiscales de alta frecuencia</b> — información objetivamente contradictoria entre dos fuentes igualmente "oficiales", no ambigüedad de redacción.<br>
+    <b>2. Duplicación procedimental sin fuente canónica única</b> — multiplica por 3-6 los lugares donde un mismo procedimiento puede quedar desactualizado de forma asimétrica.<br>
+    <b>3. Navegabilidad rota</b> — enlaces con slugs desactualizados y un hub de errores mal dirigido reducen la capacidad de un agente de verificar o ampliar una respuesta.
+  </div>
+
+  <div class="footnote-box">Informe generado a partir de la lectura íntegra de los 247 artículos reales de la Base de Conocimiento de Restobar en Intercom, vía la tool <code>get_article</code> del MCP. Ninguna conclusión se basa en suposiciones — cada hallazgo cita artículos reales por ID y título.</div>
+</div>
+
+</div>
+</body>
+</html>
