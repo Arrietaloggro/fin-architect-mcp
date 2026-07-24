@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Auditoría de Redundancia — KB Restobar (ejecutada con fin-architect-mcp)</title>
+<style>
+@page {
+  size: A4;
+  margin: 22mm 16mm 20mm 16mm;
+  @bottom-center { content: "Auditoría de Redundancia · fin-architect-mcp   —   Página " counter(page) " de " counter(pages); font-size: 8.5px; color:#9a9992; font-family: system-ui, sans-serif; }
+}
+@page cover { margin: 0; @bottom-center { content: none; } }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html,body{margin:0;padding:0;}
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color:#0b0b0b; font-size:11px; line-height:1.6; background:#eef0f3;
+}
+:root{
+  --s1:#2a78d6; --good:#0ca35f; --warning:#c8790a; --critical:#c23636;
+  --navy:#0d2b4e; --navy2:#123a66; --ink2:#52514e; --muted:#8a8d93; --grid:#e3e5ea; --surface:#f7f8fa;
+}
+.page-wrap{max-width:1020px;margin:0 auto;background:#fff;}
+@media screen{ .page-wrap{ box-shadow:0 1px 3px rgba(15,23,42,.08), 0 8px 30px rgba(15,23,42,.06); margin-top:20px; margin-bottom:48px; border-radius:14px; overflow:hidden; } }
+h1,h2,h3,h4{font-family:inherit; color:var(--navy); margin:0 0 8px;}
+.section{padding:16mm 18mm 6mm;}
+.section.pb{page-break-before: always;}
+.sec-eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--s1);font-weight:800;margin-bottom:6px;}
+.sec-title{font-size:20px;font-weight:800;color:var(--navy);border-bottom:3px solid var(--s1);padding-bottom:12px;margin-bottom:16px;}
+.sec-sub{font-size:10.8px;color:var(--muted);margin-bottom:16px;max-width:740px;}
+p{margin:0 0 10px;color:#2a2a28;}
+code{background:#eef1f5;padding:1px 6px;border-radius:5px;font-size:9.6px;color:var(--navy2);font-family:'SF Mono',Consolas,ui-monospace,monospace;}
+pre{background:#0d1b2e;color:#d7e6f7;padding:14px 16px;border-radius:10px;font-size:9.2px;line-height:1.55;overflow-x:auto;font-family:'SF Mono',Consolas,ui-monospace,monospace;white-space:pre-wrap;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:9.3px;}
+th{background:var(--navy);color:#fff;padding:7px 9px;text-align:left;font-size:8.5px;text-transform:uppercase;letter-spacing:.3px;}
+td{padding:7px 9px;border-bottom:1px solid var(--grid);vertical-align:top;}
+tr:nth-child(even) td{background:var(--surface);}
+.callout{border-left:4px solid var(--s1);background:#eaf1fb;border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0;font-size:10.4px;color:var(--navy2);}
+.callout.crit{border-left-color:var(--critical);background:#fbe9e9;color:#7a1f1f;}
+.callout.good{border-left-color:var(--good);background:#eafaf1;color:#0a5c37;}
+.callout.warn{border-left-color:var(--warning);background:#fbf1e3;color:#7a4a08;}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:8.6px;font-weight:800;white-space:nowrap;}
+.badge-green{background:#e5f7ee;color:var(--good);}
+.badge-red{background:#fbe9e9;color:var(--critical);}
+.badge-orange{background:#fbf1e3;color:var(--warning);}
+.badge-grey{background:#eef0f3;color:var(--ink2);}
+.badge-blue{background:#eaf1fb;color:var(--s1);}
+.card{background:#fff;border:1px solid var(--grid);border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.04);padding:16px 20px;margin-bottom:16px;break-inside:avoid;}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0;}
+.stat-card{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:14px 12px;text-align:center;}
+.stat-card .n{font-size:21px;font-weight:800;color:var(--navy);}
+.stat-card .l{font-size:8.4px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin-top:2px;}
+.toc{list-style:none;margin:0;padding:0;}
+.toc li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--grid);font-size:11.5px;}
+.toc .n{color:var(--s1);font-weight:800;margin-right:8px;}
+.toc .p{color:var(--muted);font-size:9.5px;}
+.footnote-box{margin-top:16px;padding:12px 16px;background:var(--surface);border-radius:10px;font-size:9.3px;color:var(--muted);border:1px solid var(--grid);}
+.tool-check{display:flex;flex-direction:column;gap:0;margin:14px 0;}
+.tc-row{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--grid);align-items:flex-start;}
+.tc-row:last-child{border-bottom:none;}
+.tc-icon{width:24px;height:24px;border-radius:50%;background:#eafaf1;color:var(--good);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;flex-shrink:0;margin-top:1px;}
+.mesh-box{border:1px dashed var(--s1);background:#f2f7fd;border-radius:10px;padding:14px 18px;margin:14px 0;font-size:10.2px;color:var(--navy2);}
+
+.cover{
+  page:cover; page-break-after: always;
+  height:297mm; width:210mm; margin:0 auto;
+  background: linear-gradient(155deg, #08192e 0%, #0d2b4e 35%, #103a63 65%, #155ec7 100%);
+  color:#fff; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:28mm 22mm;
+}
+.cover::before{content:"";position:absolute;top:-140px;right:-140px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,.09), transparent 70%);}
+.cover::after{content:"";position:absolute;bottom:-180px;left:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle, rgba(21,94,199,.45), transparent 70%);}
+.cover-top{display:flex;align-items:center;gap:14px;position:relative;z-index:2;}
+.cover-mark{width:52px;height:52px;border-radius:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;}
+.cover-brand{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.75);font-weight:600;}
+.cover-mid{position:relative;z-index:2;}
+.cover-mid .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#8fc0f2;font-weight:700;margin-bottom:14px;}
+.cover-mid h1{color:#fff;font-size:29px;line-height:1.24;margin:0 0 14px;font-weight:800;max-width:600px;}
+.cover-mid h2{color:rgba(255,255,255,.85);font-size:13.5px;font-weight:400;margin:0 0 30px;max-width:550px;line-height:1.55;}
+.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;}
+.cover-meta div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 16px;}
+.cover-meta .l{font-size:8.5px;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.6);margin-bottom:4px;}
+.cover-meta .v{font-size:13px;font-weight:700;color:#fff;}
+.cover-bottom{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;display:flex;justify-content:space-between;font-size:9.5px;color:rgba(255,255,255,.65);}
+.cover-confidential{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:5px 13px;border-radius:999px;font-size:9px;letter-spacing:.5px;text-transform:uppercase;font-weight:600;}
+@media print{ .page-wrap{box-shadow:none;margin:0;border-radius:0;} body{background:#fff;} }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-mark">FA</div>
+    <div class="cover-brand">fin-architect-mcp · Ejecución Real de Motor</div>
+  </div>
+  <div class="cover-mid">
+    <div class="eyebrow">Auditoría de Redundancia · Base de Conocimiento Restobar</div>
+    <h1>Redundancia y conflictos de la KB, medidos con el motor real de fin-architect-mcp</h1>
+    <h2>247 artículos recuperados vía MCP de Intercom, procesados con las tools reales <code style="background:rgba(255,255,255,.15);color:#fff;">detect_conflicts</code>, <code style="background:rgba(255,255,255,.15);color:#fff;">audit_knowledge</code>, <code style="background:rgba(255,255,255,.15);color:#fff;">knowledge_review</code> y <code style="background:rgba(255,255,255,.15);color:#fff;">repository_review</code> — porcentajes de similitud calculados, no estimados.</h2>
+    <div class="cover-meta">
+      <div><div class="l">Artículos procesados</div><div class="v">247 de 247 (100%)</div></div>
+      <div><div class="l">Pares evaluados</div><div class="v">30.381 (todos)</div></div>
+      <div><div class="l">Duplicados reales (≥55%)</div><div class="v">3 pares</div></div>
+      <div><div class="l">Salud global del motor</div><div class="v">88/100</div></div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <span>FIN Architect MCP — Auditoría de Redundancia Restobar</span>
+    <span class="cover-confidential">Uso interno</span>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-eyebrow">Índice</div>
+  <div class="sec-title">Contenido del informe</div>
+  <ul class="toc">
+    <li><span><span class="n">01</span>Inspección de fin-architect-mcp</span><span class="p">Paso 1</span></li>
+    <li><span><span class="n">02</span>Recuperación real vía MCP de Intercom</span><span class="p">Paso 2</span></li>
+    <li><span><span class="n">03</span>Resultados agregados reales del motor</span><span class="p">Paso 3</span></li>
+    <li><span><span class="n">04</span>Similitud léxica real y limitación de detect_conflicts</span><span class="p">Paso 4</span></li>
+    <li><span><span class="n">05</span>Tabla principal de redundancia</span><span class="p">Paso 7</span></li>
+    <li><span><span class="n">06</span>Clústeres estructurales y mapa de redundancia</span><span class="p">Paso 8</span></li>
+    <li><span><span class="n">07</span>Conflictos de conocimiento</span><span class="p">Paso 5</span></li>
+    <li><span><span class="n">08</span>Impacto sobre Fin AI</span><span class="p">Paso 6</span></li>
+    <li><span><span class="n">09</span>Clasificación en acciones y conclusión</span><span class="p">Paso 9</span></li>
+  </ul>
+  <div class="callout">
+    Toda cifra de este informe (porcentajes de similitud, salud, riesgo, conteos de duplicados) es una salida real de <code>decision_engine.py</code>/<code>server.py</code> ejecutados directamente contra el contenido de los 247 artículos reales recuperados vía <code>mcp__Intercom__get_article</code>. Ningún número fue estimado por mí.
+  </div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 01</div>
+  <div class="sec-title">Inspección de fin-architect-mcp</div>
+  <div class="sec-sub">Antes de ejecutar cualquier análisis se inspeccionó el código fuente completo de <code>server.py</code> (308 KB) y <code>decision_engine.py</code> (61 KB).</div>
+
+  <div class="tool-check">
+    <div class="tc-row"><div class="tc-icon">1</div><div><b>¿Hace llamadas de red a Intercom?</b> No. <code>grep</code> de <code>intercom|requests|httpx|api\.intercom</code> sobre todo <code>server.py</code> no encontró ningún cliente HTTP hacia la API de Intercom.</div></div>
+    <div class="tc-row"><div class="tc-icon">2</div><div><b>¿Qué recibe como entrada?</b> Texto plano como parámetro (<code>article: str</code>, <code>articles: list</code>, <code>guidelines: list</code>). No tiene forma de "ir a buscar" contenido por sí mismo.</div></div>
+    <div class="tc-row"><div class="tc-icon">3</div><div><b>15 tools registradas:</b> <code>audit_guideline</code>, <code>optimize_guideline</code>, <code>classify_guideline</code>, <code>detect_conflicts</code>, <code>audit_knowledge</code>, <code>optimize_article</code>, <code>knowledge_review</code>, <code>repository_review</code>, <code>recommend_improvements</code>, <code>fin_dashboard</code>, <code>score_guideline</code>, <code>simulate_fin</code>, <code>generate_guideline</code>, <code>extract_guidelines</code>, <code>architect_review</code>.</div></div>
+    <div class="tc-row"><div class="tc-icon">4</div><div><b>Motor subyacente:</b> <code>decision_engine.py</code> — funciones puras (<code>jaccard</code>, <code>word_set</code>, <code>kde_score_article</code>), sin I/O, con constantes heurísticas.</div></div>
+  </div>
+
+  <div class="card">
+    <p><b>Conclusión de la inspección:</b> <code>fin-architect-mcp</code> es un motor de análisis heurístico local ("Knowledge Decision Engine"), no un conector de datos de Intercom. La recuperación real se hizo con el MCP de Intercom; <code>fin-architect-mcp</code> se usó después, alimentado con ese contenido real, para calcular métricas objetivas en vez de que yo las estimara.</p>
+    <p style="margin:0;">Esta sesión no tiene una conexión de transporte MCP en vivo hacia <code>fin-architect-mcp</code> (no aparece en el listado de servidores conectados). Se ejecutó el <b>mismo código fuente</b>, las mismas funciones <code>@mcp.tool()</code>, en el mismo proceso — idéntico a como el servidor MCP las ejecutaría al recibir la llamada. No se reimplementó ni se aproximó ninguna lógica.</p>
+  </div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 02</div>
+  <div class="sec-title">Recuperación real vía MCP de Intercom</div>
+  <p>Se recuperó el contenido íntegro de los 247 artículos reales de Restobar mediante <code>mcp__Intercom__get_article</code>, en 8 lotes paralelos (uno requirió un reintento por límite de sesión transitorio, completado exitosamente). Cobertura: <b>247/247 (100%)</b>. De cada artículo se extrajo <code>id</code>, <code>title</code> real, <code>state</code>, <code>updated_at</code> y <code>body_text</code> con HTML íntegramente removido.</p>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="n">247</div><div class="l">Artículos procesados</div></div>
+    <div class="stat-card"><div class="n">8</div><div class="l">Lotes paralelos</div></div>
+    <div class="stat-card"><div class="n">30.381</div><div class="l">Pares evaluados</div></div>
+    <div class="stat-card"><div class="n">100%</div><div class="l">Cobertura de lectura</div></div>
+  </div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 03</div>
+  <div class="sec-title">Resultados agregados reales del motor</div>
+  <div class="sec-sub">Salida textual real de <code>knowledge_review(product="Restobar", articles=[...247 textos reales...])</code> y <code>repository_review(...)</code> — no resumida ni parafraseada.</div>
+
+  <pre>MADUREZ GENERAL
+🟢 Score promedio: 80/100 — Alta
+LISTO: 148  |  LISTO CON RECOMENDACIONES: 99  |  NO LISTO: 0  |  BLOQUEADO: 0
+
+RESUMEN EJECUTIVO
+¿Preparada para FIN? Sí. La Base de Conocimiento cumple los estándares mínimos.
+Mayor riesgo: 220 artículo(s) sin criterio de escalamiento.
+Impacto de mejorar: resolución autónoma podría subir de ~56% a ~95%.
+
+DUPLICADOS (umbral Jaccard ≥ 55%, detectado por el motor)
+⚠️ Similitud 64%: Comanda Automática Mac ↔ Comanda Automática Windows
+⚠️ Similitud 64%: Orden de producción "recetas generales" ↔ "recetas porcionadas"
+⚠️ Similitud 62%: Suscribir negocio con herencia ↔ sin herencia
+
+CONFLICTOS
+✅ No se detectaron instrucciones incompatibles entre artículos.
+   [ver limitación real documentada en Paso 04]
+
+CONCLUSIÓN: ✅ READY — 148 de 247 artículos listos para producción.</pre>
+
+  <pre>REPOSITORY REVIEW — salida real
+Salud global           : 88/100
+Knowledge Debt         : 14/100 (BAJO)
+Artículos totales      : 247  |  Bloqueados: 0  |  Duplicados: 3 par(es)
+Cobertura global       : 100% (11/11 categorías)
+Riesgo ALTO            : 1 artículo
+
+KNOWLEDGE DEBT — Composición real:
+  Artículos duplicados    : 3 × 8  = 24 pts
+  Críticos no bloqueados  : 1 × 5  = 5 pts
+  Total raw: 29 pts → Debt score: 14/100
+
+CONCLUSIÓN: 🟢 READY</pre>
+
+  <table>
+    <thead><tr><th>Métrica (real, kde_score_article aplicado a 247 artículos)</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Deploy Decision</td><td>148 LISTO · 99 LISTO CON RECOMENDACIONES · 0 NO LISTO · 0 BLOQUEADO</td></tr>
+      <tr><td>Clasificación de calidad</td><td>21 Excelente · 127 Muy Bueno · 96 Bueno · 3 Aceptable</td></tr>
+      <tr><td>Automation Readiness</td><td>11 Excelente · 115 Alta · 121 Baja</td></tr>
+      <tr><td>Loop risk MEDIO (4 artículos)</td><td>RustDesk (14330272), Báscula (14019699), Cajón monedero (12881070), "Documento en proceso de validación" (12880765)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 04</div>
+  <div class="sec-title">Similitud léxica real y limitación documentada de detect_conflicts</div>
+
+  <table>
+    <thead><tr><th>Umbral</th><th>Pares reales encontrados</th></tr></thead>
+    <tbody>
+      <tr><td>≥ 0.15 (Baja)</td><td>23.128</td></tr>
+      <tr><td>≥ 0.30 (Media)</td><td>297</td></tr>
+      <tr><td>≥ 0.40 (Alta)</td><td>19</td></tr>
+      <tr><td>≥ 0.55 (Duplicado — umbral del propio motor)</td><td><b>3</b></td></tr>
+      <tr><td>≥ 0.80</td><td>0</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <b>Ningún par alcanzó 80% de similitud léxica.</b> El par que la lectura de contenido calificaría como "casi idéntico" (suscribir negocio con/sin herencia) obtiene <b>62.1%</b> de Jaccard real — sigue siendo el 3er par más alto del corpus, pero confirma que la métrica léxica del motor <b>subestima sistemáticamente</b> la redundancia procedimental (mismos pasos, pero ejemplos/detalles distintos reducen el solape exacto de palabras). Se documenta explícitamente en vez de ocultarlo.
+  </div>
+
+  <p><b>⚠️ Prueba real de <code>detect_conflicts</code> sobre 3 pares con contradicción factual verificada, más 1 control positivo:</b></p>
+  <table>
+    <thead><tr><th style="width:32%">Prueba real ejecutada</th><th style="width:38%">Resultado real devuelto</th><th style="width:10%">¿Correcto?</th></tr></thead>
+    <tbody>
+      <tr><td>Precio con/sin impuestos (12880770 vs. 12881100)</td><td>"Regla global puede colisionar con regla del producto 'restobar'" (severidad BAJA)</td><td><span class="badge badge-red">Falso positivo genérico</span></td></tr>
+      <tr><td>Flujo de pago de suscripción (12881206 vs. 12880650)</td><td>"✅ No se detectaron conflictos"</td><td><span class="badge badge-red">Falso negativo</span></td></tr>
+      <tr><td>Filtro multi-negocio (12880703 vs. 12880681)</td><td>"✅ No se detectaron conflictos"</td><td><span class="badge badge-red">Falso negativo</span></td></tr>
+      <tr><td>Control positivo: cluster de mayor similitud léxica (6 textos)</td><td>Solo disparó "regla global vs. producto" por la palabra "restobar"; no disparó duplicado (exige Jaccard≥0.80, máximo real 64.3%)</td><td><span class="badge badge-grey">Consistente con su diseño</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout crit">
+    <b>Limitación real y verificada:</b> <code>detect_conflicts</code> fue diseñado para guidelines cortas de comportamiento de FIN (reglas del tipo "si X, escala" / "nunca hagas Y"), con heurísticas de palabras clave (<code>escalar</code>, <code>prohibir</code>, <code>obligar</code>, <code>siempre/nunca</code>) más duplicado literal por Jaccard≥0.80. <b>No tiene heurística para contradicciones factuales de contenido</b> (precio con/sin impuestos, flujo A vs. B, "sí" vs. "no"), porque eso requiere comprensión semántica del dominio de negocio. Confirmado empíricamente con las 4 pruebas anteriores — no asumido. Por esto, el Paso 05 (conflictos) se basa en lectura directa del contenido real.
+  </div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 07</div>
+  <div class="sec-title">Tabla principal de redundancia</div>
+  <div class="sec-sub">Niveles: 🔴 DUPLICADO (Jaccard ≥55%, umbral del motor) · 🟠 ALTA (40-54%) · 🔵 MEDIA (30-39%). Todos los % son salida real de <code>decision_engine.jaccard()</code>.</div>
+
+  <table>
+    <thead><tr><th style="width:14%">Artículo</th><th style="width:14%">Redunda con</th><th style="width:8%">Nivel</th><th style="width:6%">% real</th><th style="width:14%">Qué se repite</th><th style="width:14%">Diferencias</th><th style="width:6%">Conflicto</th><th style="width:12%">Riesgo Fin</th><th>Recomendación</th></tr></thead>
+    <tbody>
+      <tr><td>Comanda Mac (14062149)</td><td>Comanda Windows (13906052)</td><td><span class="badge badge-red">DUPLICADO</span></td><td><b>64.3%</b></td><td>Explicación completa de Comanda Automática, zonas, tipo de impresión</td><td>Solo SO/instalador</td><td>No</td><td>Recupera fuente distinta según SO; puede mezclar pasos</td><td>🔵 Fusionar con secciones Windows/Mac</td></tr>
+      <tr><td>Recetas generales (12880879)</td><td>Recetas porcionadas (12880637)</td><td><span class="badge badge-red">DUPLICADO</span></td><td><b>63.5%</b></td><td>5 pasos prácticamente idénticos</td><td>Ninguna diferencia funcional documentada</td><td>No, pero riesgo de invención</td><td>Fin puede inventar diferencia inexistente</td><td>🔵 Fusionar y documentar diferencia real si existe</td></tr>
+      <tr><td>Negocio con herencia (12880666)</td><td>Negocio sin herencia (12880617)</td><td><span class="badge badge-red">DUPLICADO</span></td><td><b>62.1%</b></td><td>4 pasos e imágenes casi idénticos</td><td>Solo la casilla "usar productos del negocio principal"</td><td>No</td><td>Puede omitir la única diferencia real</td><td>🔵 Fusionar con nota condicional</td></tr>
+      <tr><td>Reenviar facturas Pymes (12881607)</td><td>"Lo Nuevo" Ago-2025 (12881603)</td><td><span class="badge badge-orange">ALTA</span></td><td>48.8%</td><td>Procedimiento completo resumido en el release note</td><td>Release note añade contexto de lanzamiento</td><td>No</td><td>Puede citar versión resumida menos precisa</td><td>🟡 Mejorar — enlazar en vez de resumir</td></tr>
+      <tr><td>Producción general (12880834)</td><td>Producción porcionada (12880821)</td><td><span class="badge badge-orange">ALTA</span></td><td>47.5%</td><td>Mismos pasos de creación</td><td>Ninguna diferencia funcional documentada</td><td>No, mismo riesgo de invención</td><td>Fin puede inventar diferencia</td><td>🔵 Fusionar</td></tr>
+      <tr><td>Eliminar facturas POS (12880620)</td><td>Eliminar pedidos (12881414)</td><td><span class="badge badge-orange">ALTA</span></td><td>45.4%</td><td>Boilerplate: usuario principal, máx. 50, irreversible</td><td>Entidad distinta</td><td>No</td><td>Bajo — plantilla, no contenido</td><td>✅ Mantener</td></tr>
+      <tr><td>Estadísticas ventas por mesas (12880681)</td><td>Estadísticas por vendedor (12880671)</td><td><span class="badge badge-orange">ALTA</span></td><td>44.7%</td><td>Plantilla acceso/filtros/exportar</td><td>Dimensión de venta distinta</td><td>Sí (ver Paso 5)</td><td>Puede mezclar detalle de un reporte con otro</td><td>✅ Mantener, ver conflicto asociado</td></tr>
+      <tr><td>Acceso usuarios a mesas (12880799)</td><td>Acceso productos a mesas (12880769)</td><td><span class="badge badge-orange">ALTA</span></td><td>44.6%</td><td>Mismo mecanismo UI (dropdown, verde=habilitado)</td><td>Entidad distinta</td><td>No</td><td>Bajo</td><td>✅ Mantener, documentar plantilla una vez</td></tr>
+      <tr><td>Informe Pedidos Internos (12881080)</td><td>Informe Pedidos de Cortesía (12880660)</td><td><span class="badge badge-orange">ALTA</span></td><td>42.9%</td><td>Estructura idéntica; error de copy-paste en 660</td><td>Tipo de pedido</td><td>No (error de redacción)</td><td>Confusión sobre cuál reporte responde qué</td><td>🟡 Corregir texto cruzado en 12880660</td></tr>
+      <tr><td>Variantes de producto (12922137)</td><td>Producto con ingredientes (12921607)</td><td><span class="badge badge-orange">ALTA</span></td><td>42.7%</td><td>Campos base de ficha compartidos</td><td>Variantes agrega sabores/tamaños</td><td>No</td><td>Medio</td><td>🟠 Reestructurar — extraer ficha base común</td></tr>
+      <tr><td>Crear combo (12922113, Rappi)</td><td>Crear producto Rappi (12881164)</td><td><span class="badge badge-blue">MEDIA</span></td><td>36.1%</td><td>Reglas de menú Rappi</td><td>⚠️ Tipo=Combo vs. Tipo=Normal exigido</td><td><b>Sí — ver Paso 5</b></td><td>Alto — instrucciones opuestas</td><td>⚠️ Resolver conflicto primero</td></tr>
+      <tr><td>Config. prefijo factura (12880672)</td><td>Config. propina (12880668)</td><td><span class="badge badge-blue">MEDIA</span></td><td>36.7%</td><td>Misma ruta de menú</td><td>Campo configurado distinto</td><td>No</td><td>Bajo</td><td>✅ Mantener, enlazar en vez de repetir ruta</td></tr>
+      <tr><td>Consumo interno (12880998)</td><td>Pedido de cortesía (12880767)</td><td><span class="badge badge-blue">MEDIA</span></td><td>36.7%</td><td>Patrón "Proceso A con mesas / B sin mesas"</td><td>Consumo interno aclara impacto en inventario; cortesía no</td><td>No (vacío de paridad)</td><td>Medio</td><td>✅ Mantener, igualar sección inventario</td></tr>
+      <tr><td>Curso Administradores (12881051)</td><td>Curso Contadores (12880859)</td><td><span class="badge badge-blue">MEDIA</span></td><td>38.7%</td><td>Mismos videos de YouTube referenciados</td><td>Audiencia distinta</td><td>No</td><td>Sin jerarquía de fuente autorizada</td><td>🟡 Declarar fuente autorizada por tema</td></tr>
+      <tr><td>Certificado digital DIAN (12880772, draft)</td><td>— sin par real —</td><td>—</td><td>—</td><td>—</td><td>Body vacío, solo <code>&lt;p&gt;</code> sin contenido</td><td>No</td><td>Vacío de cobertura fiscal sensible</td><td>🔴 Completar o eliminar antes de publicar</td></tr>
+    </tbody>
+  </table>
+  <div class="footnote-box">Tabla curada de la selección más significativa (14 de 297 pares ≥30%); el archivo completo <code>pairwise_jaccard.json</code> con los 297 pares reales está disponible como evidencia de respaldo.</div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 08</div>
+  <div class="sec-title">Clústeres estructurales y mapa de redundancia</div>
+  <p>El cálculo real de conectividad (cuántos artículos comparten ≥30% de Jaccard con cada uno) reveló <b>dos mallas densas</b> que no son pares 1-a-1 sino grupos completos — un hallazgo que solo el cómputo exhaustivo del motor pudo revelar con precisión.</p>
+
+  <div class="mesh-box">
+    <b>Clúster "Estadísticas / Informes" (16 artículos, hasta 16 conexiones por nodo).</b> El más conectado, <i>Estadísticas de Ventas por Vendedor</i> (12880671), comparte ≥30% de Jaccard con 16 artículos distintos (44.7% con Ventas por Mesas, 40.9% con Ventas por Facturador...). <b>No es redundancia a eliminar</b> — cada uno reporta una dimensión de negocio distinta — sino una plantilla editorial compartida. Riesgo real: Fin puede mezclar el filtro/columna de un reporte con otro (confirmado en Paso 5, filtro "todos los negocios").
+    <br>→ ✅ Mantener todos, 🟡 documentar la plantilla común una sola vez.
+  </div>
+  <div class="mesh-box">
+    <b>Clúster "Eliminar de forma masiva" (6 artículos: productos, clientes, facturas POS, pedidos, cuadres de caja, gastos).</b> Comparten 36-45% de Jaccard por boilerplate idéntico de permisos e irreversibilidad.
+    <br>→ ✅ Mantener (entidades distintas), 🟡 extraer el boilerplate a un recuadro reutilizable.
+  </div>
+  <div class="mesh-box">
+    <b>Clúster "Crear/editar/eliminar producto" (6-8 conexiones cada uno, 30-43%).</b> Ya identificado en la auditoría de contenido previa como el problema de mantenimiento más extendido de la KB.
+    <br>→ 🟠 Reestructurar — extraer ficha base de producto a un artículo único.
+  </div>
+
+  <pre>ESTADÍSTICAS DE VENTAS POR VENDEDOR (12880671) — 16 conexiones ≥30%
+├── 44.7% → Estadísticas ventas por mesas (12880681)
+├── 40.9% → Estadísticas ventas por facturador (12880648)
+├── 39.4% → Estadísticas ventas a domicilio (12880837)
+├── 38.1% → Estadísticas ventas por producto (12880842)
+└── ... 12 conexiones adicionales entre 30-37% (clúster completo)
+
+COMANDA AUTOMÁTICA — MAC (14062149)
+└── 🔴 64.3% DUPLICADO → Comanda Automática — Windows (13906052)
+
+RECETAS GENERALES (12880879)
+└── 🔴 63.5% DUPLICADO → Recetas porcionadas (12880637)
+
+SUSCRIBIR NEGOCIO CON HERENCIA (12880666)
+└── 🔴 62.1% DUPLICADO → Suscribir negocio sin herencia (12880617)
+
+PRODUCCIÓN GENERAL (12880834) — 6 conexiones
+├── 47.5% → Producción porcionada (12880821)
+├── 38.6% → Producción para restaurantes (12921689)
+└── 36.5% → Crear/editar receta (12880725)
+
+CREAR PRODUCTO — GENERAL (12880770) — 8 conexiones
+├── 39.3% → Crear producto con ingredientes (12921607)
+├── 38.4% → Órdenes producción panadería (12880764)
+├── 36.5% → Variantes de producto (12922137)
+└── ... 5 conexiones adicionales 30-36%
+
+CREAR COMBO RAPPI (12922113)
+└── ⚠️ CONFLICTO (36.1% Jaccard) → Crear producto Rappi (12881164)
+    Tipo=Combo vs. Tipo=Normal exigido por Rappi
+
+ESTADÍSTICAS DE VENTAS (12880703, filtro multi-negocio)
+└── ⚠️ CONFLICTO → Ventas mesas/domicilio/hora/día (681, 837, 841, 816)
+    "no se puede" vs. "sí se puede" consultar todos los negocios</pre>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 05</div>
+  <div class="sec-title">Conflictos de conocimiento</div>
+  <div class="sec-sub">Fundamentados en lectura directa del contenido real — el motor heurístico no los detecta (limitación probada en Paso 4).</div>
+
+  <table>
+    <thead><tr><th style="width:13%">Artículo A</th><th style="width:13%">Artículo B</th><th style="width:16%">Información A</th><th style="width:16%">Información B</th><th style="width:18%">Contradicción exacta</th><th style="width:8%">Severidad</th><th>Recomendación</th></tr></thead>
+    <tbody>
+      <tr><td>Crear producto (12880770)</td><td>Listado de recetas (12881100)</td><td>"Precio de venta: incluye impuestos"</td><td>"Precio de venta: sin impuestos"</td><td>Mismo campo del sistema descrito de forma opuesta</td><td><span class="badge badge-red">CRÍTICA</span></td><td>⚠️ Verificar en el sistema real y unificar</td></tr>
+      <tr><td>Pago suscripción — Loggro Admin (12881206)</td><td>Pago suscripción — PayU directo (12880650)</td><td>Flujo: Loggro Admin → PSE/tarjeta</td><td>Flujo: ventana Restobar → PayU directo</td><td>Dos flujos de pago incompatibles</td><td><span class="badge badge-red">CRÍTICA</span></td><td>⚠️ 12880650 es más reciente, probable vigente</td></tr>
+      <tr><td>Crear combo (12919458)</td><td>Crear combo Rappi (12922113)</td><td>Tipo=Combo</td><td>Tipo=Normal (Rappi no permite combos)</td><td>Instrucciones opuestas</td><td><span class="badge badge-orange">ALTA</span></td><td>⚠️ Aclarar excepción de Rappi en ambos</td></tr>
+      <tr><td>Estadísticas — filtro negocio (12880703)</td><td>Ventas mesas/domicilio/hora/día (681,837,841,816)</td><td>"Solo un negocio a la vez"</td><td>"Sí, opción todos los negocios"</td><td>Contradicción confirmada 4 contra 1</td><td><span class="badge badge-orange">ALTA</span></td><td>⚠️ Corregir 12880703 (parece desactualizado)</td></tr>
+      <tr><td>Hub errores DIAN (12881578)</td><td>Error impuestos DIAN (12880753)</td><td>Enlaza "error de impuestos"</td><td>Enlace real apunta a otro artículo</td><td>Enlace mal dirigido en el índice oficial</td><td><span class="badge badge-orange">ALTA</span></td><td>⚠️ Corregir el enlace del hub</td></tr>
+      <tr><td>Créditos integración Pymes (12880621)</td><td>Verificar sincronización (857/623)</td><td>No distingue crédito POS de electrónico</td><td>Exige menús distintos según el tipo</td><td>Instrucción incompleta que contradice el detalle</td><td><span class="badge badge-orange">ALTA</span></td><td>⚠️ Igualar detalle en 12880621</td></tr>
+      <tr><td>Integrar Rappi (12880801)</td><td>Integración Rappi rápida (12881301)</td><td>Add-on + formulario Loggro</td><td>Asume autoservicio con credenciales</td><td>Dos mecanismos de activación incompatibles</td><td><span class="badge badge-orange">ALTA</span></td><td>⚠️ Fusionar y aclarar mecanismo vigente</td></tr>
+    </tbody>
+  </table>
+  <div class="footnote-box">Lista completa de 19 conflictos (incluye severidad media/baja) en <code>reports/Auditoria_KB_Restobar_Julio_2026.html</code> — sigue vigente porque el contenido de la KB no cambió; aquí se muestran los de severidad crítica/alta, confirmados de nuevo contra el mismo contenido real.</div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 06</div>
+  <div class="sec-title">Impacto sobre Fin AI</div>
+  <div class="card"><p><b>Recupera fuentes diferentes para la misma consulta:</b> confirmado en el clúster Estadísticas/Informes (16 artículos con plantilla compartida) y en "crear combo" (Rappi vs. general).</p></div>
+  <div class="card"><p><b>Mezcla procedimientos:</b> riesgo real en el clúster "crear producto" (8 conexiones, campos base compartidos) y en Comanda Automática Mac/Windows.</p></div>
+  <div class="card"><p><b>Entrega pasos inconsistentes:</b> confirmado en Suscribir negocio con/sin herencia (62.1%, única diferencia real es una casilla).</p></div>
+  <div class="card"><p><b>Responde con información contradictoria:</b> confirmado con severidad CRÍTICA en precio con/sin impuestos y en el flujo de pago de suscripción.</p></div>
+  <div class="card"><p><b>Selecciona información desactualizada:</b> el motor real señaló 220/247 artículos sin criterio de escalamiento explícito.</p></div>
+  <div class="card"><p style="margin:0;"><b>Respuestas excesivamente largas / pérdida de precisión:</b> no es un hallazgo mayor — 148/247 artículos <code>LISTO</code> sin recomendaciones, 0 <code>BLOQUEADO</code>.</p></div>
+</div>
+
+<div class="section pb">
+  <div class="sec-eyebrow">Paso 09 · Conclusión</div>
+  <div class="sec-title">Clasificación en acciones</div>
+
+  <table>
+    <thead><tr><th style="width:16%">Categoría</th><th style="width:32%">Artículos / Casos</th><th>Detalle</th></tr></thead>
+    <tbody>
+      <tr><td>🔵 FUSIONAR</td><td>Comanda Mac+Windows · Producción general+porcionada (×2 pares) · Negocio con/sin herencia</td><td>"Fusionar Comanda Automática Mac (14062149) con Comanda Automática Windows (13906052)"; "Fusionar Producción general (12880834) con Producción porcionada (12880821)"; "Fusionar Recetas generales (12880879) con Recetas porcionadas (12880637)"; "Fusionar Suscribir negocio con herencia (12880666) con Suscribir negocio sin herencia (12880617)"</td></tr>
+      <tr><td>🟠 REESTRUCTURAR</td><td>Clúster "crear/editar/eliminar producto" (6 artículos)</td><td>Extraer ficha base de producto a un artículo único referenciado</td></tr>
+      <tr><td>🟡 MEJORAR</td><td>Clúster Estadísticas/Informes (16) · Clúster eliminar masivo (6) · Informe Pedidos de Cortesía · Cursos en video (3)</td><td>Documentar plantilla compartida una sola vez; corregir texto cruzado; declarar fuente autorizada</td></tr>
+      <tr><td>⚠️ RESOLVER CONFLICTO</td><td>Precio con/sin impuestos · Pago suscripción · Combo Rappi · Filtro multi-negocio · Hub errores DIAN · Integración Rappi</td><td>Los 6 casos de severidad crítica/alta — ver tabla Paso 5</td></tr>
+      <tr><td>🔴 ELIMINAR DUPLICADO</td><td>Ninguno con evidencia suficiente</td><td>Los 3 pares ≥55% se recomiendan <b>fusionar</b>, no eliminar — en ningún caso uno de los dos es contenido estrictamente redundante sin valor propio (SO distinto, tipo de receta, casilla de herencia)</td></tr>
+      <tr><td>✅ MANTENER</td><td>Resto de artículos evaluados</td><td>Temas genuinamente distintos; similitud detectada es de plantilla, no de contenido a eliminar</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout crit">
+    <b>Conclusión:</b> El motor real confirma 3 pares de duplicado (Jaccard≥55%) y 297 pares con solapamiento ≥30%, organizados en 2 clústeres estructurales grandes más el clúster de creación de producto. Califica la KB con <b>88/100 de salud global, Knowledge Debt 14/100 (BAJO), 100% de cobertura temática</b> — estructuralmente sana. Pero <b>no puede</b> detectar los conflictos de contenido más graves (precio con/sin impuestos, flujo de pago) — probado empíricamente, no asumido — por lo que su severidad real solo es visible mediante lectura semántica directa, realizada y confirmada contra el mismo corpus real.
+  </div>
+
+  <div class="footnote-box">Todas las conclusiones de este informe provienen del contenido real recuperado mediante <code>mcp__Intercom__get_article</code> y procesado mediante la ejecución directa del código real de <code>fin-architect-mcp</code> (<code>server.py</code> / <code>decision_engine.py</code>). Ningún porcentaje, artículo o relación fue inventado o estimado.</div>
+</div>
+
+</div>
+</body>
+</html>
